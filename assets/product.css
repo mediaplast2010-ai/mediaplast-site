@@ -28,8 +28,14 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 
 .pgal{margin-top:14px}.pgal .lbl{font-weight:700;margin:0 0 8px}
 .pgal-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.pgal-g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:var(--bg);transition:transform .15s}
-.pgal-g a:hover img{transform:scale(1.04)}
+.pgal-g img{width:100%;aspect-ratio:3/5;object-fit:cover;border-radius:8px;display:block;background:var(--bg);transition:transform .15s}
+.pgal-g a{position:relative;z-index:1}.pgal-g a:hover{z-index:5}
+.pgal-g a:hover img{transform:scale(1.9);box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:12px 0 30px}
+.signs a{display:block;position:relative;z-index:1;transition:z-index 0s .2s}.signs a:hover{z-index:5;transition:none}
+.signs img{width:100%;height:auto;aspect-ratio:420/1005;display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s;transform-origin:center}
+.signs a:hover img{transform:scale(1.75);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+@media(hover:none){.signs a:hover img,.pgal-g a:hover img{transform:none}}
 .lbx{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:flex;align-items:center;justify-content:center}
 .lbx img{max-width:90vw;max-height:88vh;border-radius:6px}
 .lbx button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:32px;width:52px;height:52px;border-radius:50%;cursor:pointer}
