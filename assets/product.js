@@ -7,7 +7,7 @@ const fmt2=n=>cur==='eur'?(Math.round(n*100)/100).toLocaleString('en-GB',{minimu
 function val(n){const el=conf.elements[n]; if(!el) return ''; if(el instanceof RadioNodeList) return el.value; if(el.type==='checkbox') return el.checked; return el.value;}
 function txt(n){const el=conf.elements[n]; return el&&el.selectedOptions?el.selectedOptions[0].text:'';}
 let last='', row={};
-fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.eur_sale>20){P.rate=j.eur_sale;P.rate_date=j.date||'';calc();}}).catch(()=>{});
+fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
 function calc(){
   let w=+val('w')||0,h=+val('h')||0,q=Math.max(1,Math.round(+val('qty')||1));
   const ww=Math.min(Math.max(w,P.wmin),P.wmax), hh=Math.min(Math.max(h,P.hmin),P.hmax);

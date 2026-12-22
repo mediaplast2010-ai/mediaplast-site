@@ -17,9 +17,9 @@ jobs:
           import json, urllib.request, datetime
           d = json.load(urllib.request.urlopen("https://api.privatbank.ua/p24api/pubinfo?exchange&coursid=11", timeout=30))
           eur = next(x for x in d if x["ccy"] == "EUR")
-          sale = round(float(eur["sale"]), 4)
+          sale = round((float(eur["buy"]) + float(eur["sale"])) / 2, 4)
           assert 20 < sale < 200, sale
-          out = {"eur_sale": sale, "eur_buy": round(float(eur["buy"]), 4), "source": "PrivatBank, безготівковий курс (coursid=11)",
+          out = {"eur_rate": sale, "eur_buy": float(eur["buy"]), "eur_sale": float(eur["sale"]), "source": "PrivatBank, курс по картах (coursid=11), середній",
                  "date": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).strftime("%d.%m.%Y")}
           json.dump(out, open("assets/rate.json", "w"), ensure_ascii=False)
           print(out)
