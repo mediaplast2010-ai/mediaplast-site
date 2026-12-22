@@ -19,7 +19,8 @@ function calc(){
   k*=1+(P.glass[val('glass')]||0);
   const conv=cur==='eur'?1:P.rate;
   const unit=Math.round(P.base_eur*k*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
-  const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*conv*100)/100;
+  const lf={single:1,l15:1.5,double:2}[leaves];
+  const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*lf*conv*100)/100;
   const totNet=(unit+cas+ext)*q, totGross=totNet*(1+P.vat);
   conf.elements.leaves.value=T[leaves];
   const o=s=>conf.querySelector('[data-o="'+s+'"]'), set=(s,v)=>{const x=o(s);if(x)x.textContent=v;};
