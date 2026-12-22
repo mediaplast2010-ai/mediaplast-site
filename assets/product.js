@@ -19,18 +19,19 @@ function calc(){
   k*=1+(P.glass[val('glass')]||0);
   const conv=cur==='eur'?1:P.rate;
   const unit=Math.round(P.base_eur*k*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
-  const totNet=(unit+cas)*q, totGross=totNet*(1+P.vat);
+  const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*conv*100)/100;
+  const totNet=(unit+cas+ext)*q, totGross=totNet*(1+P.vat);
   conf.elements.leaves.value=T[leaves];
   const o=s=>conf.querySelector('[data-o="'+s+'"]'), set=(s,v)=>{const x=o(s);if(x)x.textContent=v;};
-  set('unit_net',fmt2(unit));set('unit_gross',fmt2(unit*(1+P.vat)));set('cas_net',fmt2(cas*q));set('qty',q);set('tot_net',fmt2(totNet));set('tot_gross',fmt2(totGross));
+  set('unit_net',fmt2(unit));set('unit_gross',fmt2(unit*(1+P.vat)));set('cas_net',fmt2(cas*q));set('ext_net',fmt2(ext*q));set('qty',q);set('tot_net',fmt2(totNet));set('tot_gross',fmt2(totGross));
   set('rate',P.rate.toFixed(2));set('rate_date',P.rate_date?('('+P.rate_date+')'):'');
-  o('cas_row').style.display=cas?'':'none';
+  o('cas_row').style.display=cas?'':'none';o('ext_row').style.display=ext?'':'none';
   conf.elements.w.classList.toggle('bad',w<P.wmin||w>P.wmax);conf.elements.h.classList.toggle('bad',h<P.hmin||h>P.hmax);
-  const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim());
+  const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim().replace(/\s*\(\+[^)]*\)/,''));
   const extras=[val('casing')!=='0'?((lang==='uk'?'лиштва ':'architrave ')+txt('casing')):'',...opts].filter(Boolean).join(', ');
   row={model:conf.dataset.model+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):txt('glass').replace(/^(Скло|Вузьке скло|Glass|Narrow glass) /,''),
        w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:lang==='uk'?'білий':'white',handle:lang==='uk'?'ручка':'handle',hcolor:T[val('handle')],
-       lock:val('lock')==='wc'?'WC':'PZ',extras:extras,qty:q,unit:unit+cas,sum:(unit+cas)*q};
+       lock:val('lock')==='wc'?'WC':'PZ',extras:extras,qty:q,unit:unit+cas+ext,sum:(unit+cas+ext)*q};
 }
 conf.addEventListener('input',calc);conf.addEventListener('change',calc);
 conf.querySelector('[data-add]').addEventListener('click',ev=>{calc();if(window.mpAddToBlank)window.mpAddToBlank(Object.assign({},row));
@@ -43,3 +44,15 @@ tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
 document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(a.dataset.tab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
 calc();
 })();
+
+document.querySelectorAll('a.lb').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();
+ const all=[...a.parentNode.querySelectorAll('a.lb')];let i=all.indexOf(a);
+ const o=document.createElement('div');o.className='lbx';o.innerHTML='<button class="x" aria-label="close">✕</button><button class="p">‹</button><img><button class="n">›</button>';
+ const im=o.querySelector('img'),show=()=>im.src=all[i].href;show();document.body.appendChild(o);
+ const close=()=>{o.remove();document.removeEventListener('keydown',kd)};
+ const kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'){i=(i+1)%all.length;show();}if(e.key==='ArrowLeft'){i=(i-1+all.length)%all.length;show();}};
+ document.addEventListener('keydown',kd);
+ o.onclick=e=>{if(e.target===o||e.target.classList.contains('x'))close();};
+ o.querySelector('.n').onclick=e=>{e.stopPropagation();i=(i+1)%all.length;show();};
+ o.querySelector('.p').onclick=e=>{e.stopPropagation();i=(i-1+all.length)%all.length;show();};
+}));
