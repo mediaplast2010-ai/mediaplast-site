@@ -1,6 +1,9 @@
 document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector('.req-form textarea');if(t){t.value=a.dataset.product+(t.value?'\n'+t.value:'');}}));
-document.querySelectorAll('.req-form').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();const d=new FormData(f);const ua=f.dataset.lang==='ua';
-const subj=(ua?'Запит ціни з сайту: ':'Quote request: ')+(d.get('name')||'');
-const body=[(ua?"Ім'я: ":'Name: ')+d.get('name'),(ua?'Телефон: ':'Phone: ')+d.get('phone'),'E-mail: '+(d.get('email')||''),'',d.get('msg')||''].join('\n');
-if(window.gtag)gtag('event','generate_lead');location.href='mailto:'+f.dataset.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);}));
+document.querySelectorAll('.req-form').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();const ua=f.dataset.lang==='ua';const b=f.querySelector('button');const st=f.querySelector('.st');
+const d=Object.fromEntries(new FormData(f));if(d._honey)return;
+const payload={"Ім'я / Name":d.name,"Телефон / Phone":d.phone,"E-mail":d.email||'',"Запит / Request":d.msg||'',"Сторінка / Page":location.href,_subject:(ua?'Заявка з сайту: ':'Website request: ')+d.name,_template:'table',_captcha:'false'};
+if(d.email)payload._replyto=d.email;b.disabled=true;st.textContent=ua?'Надсилаємо…':'Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/'+f.dataset.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});const j=await r.json();
+if(String(j.success)==='true'){f.reset();st.textContent=ua?'Дякуємо! Заявку отримано — зв\'яжемося з вами найближчим часом.':'Thank you! We have received your request and will contact you shortly.';if(window.gtag)gtag('event','generate_lead');}
+else throw 0;}catch(e){st.innerHTML=(ua?'Не вдалося надіслати. Напишіть нам у Viber або на ':'Could not send. Please message us on Viber or email ')+'<a href="mailto:'+f.dataset.email+'">'+f.dataset.email+'</a>';}b.disabled=false;}));
 document.querySelectorAll('a[href^="tel:"],a[href^="viber:"],a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','contact_click',{method:a.href.split(':')[0]});}));
