@@ -11,9 +11,14 @@
 .rm{border:0;background:#fee2e2;color:#b91c1c;border-radius:4px;margin-left:6px;cursor:pointer;font-size:11px}
 .terms{font-size:11.5px;margin:8px 0;padding-left:20px}.terms li{margin:1px 0}.sumv{color:var(--acc)}
 .empty{color:var(--mu);font-style:italic}
+.qin{width:56px;padding:2px 4px;font:inherit;border:1px solid #94a3b8;border-radius:4px}.qpr{display:none}
+.rm.cp{background:#e0f2fe;color:#0369a1}.pos{margin:0 0 6px;font-size:.95rem}
+.more{background:var(--bg);border-radius:8px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.more-r{display:flex;gap:8px;flex-wrap:wrap}.more select{flex:1;min-width:240px;font:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:8px}
 .blank-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .add-blank{background:var(--acc)}
 #print-root{display:none}
+#print-root .qpr{display:inline!important}
 .blank .pv{flex:1;min-width:80px;border-bottom:1px solid #000;padding:0 4px}
 @media print{
   @page{size:A4 landscape;margin:8mm}

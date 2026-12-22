@@ -12,7 +12,7 @@ const inp=(k)=>{const f=F.find(x=>x[0]===k);return `<label class="bf ${f[2]}"><s
 function total(){return rows.reduce((s,r)=>s+(r.sum||0),0);}
 function render(){
   const cols=T.cols; let body='';
-  rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td>${r.qty}</td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
+  rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td><input class="qin noprint" type="number" min="1" value="${r.qty}" data-q="${i}"><span class="qpr">${r.qty}</span></td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm cp noprint" data-dup="${i}" title="${esc(T.dup)}">⧉</button><button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
   const blanks=Math.max(0,5-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
   const tot=total(), vat=lang==='ua'?` &nbsp;(${fmt(tot*1.2)} грн ${T.vat})`:'';
   W.querySelector('#blank').innerHTML=`<img class="bh" src="${W.dataset.header}" alt="">
@@ -26,6 +26,9 @@ ${rows.length?'':`<p class="empty noprint">${esc(T.empty)}</p>`}
 <div class="brow sign">${inp('person')}<span class="bf w20"><span>${esc(T.signature)}:</span><i class="line"></i></span>${inp('date')}<span class="bf w10">${esc(T.mp)}</span></div>
 <div class="brow">${inp('docno')}${inp('consignee')}${inp('caddr')}${inp('cmob')}</div>`;
   W.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.rm,1);save(KEY,rows);render();});
+  W.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.dup+1,0,Object.assign({},rows[+b.dataset.dup]));save(KEY,rows);render();});
+  W.querySelectorAll('[data-q]').forEach(x=>x.onchange=()=>{const r=rows[+x.dataset.q],q=Math.max(1,Math.round(+x.value||1));r.qty=q;if(r.unit!=null)r.sum=r.unit*q;save(KEY,rows);render();});
+  W.querySelector('.posn').textContent=rows.length+' / '+rows.reduce((s,r)=>s+(+r.qty||0),0)+(lang==='ua'?' шт.':' pcs');
   W.querySelectorAll('[data-c]').forEach(x=>x.oninput=()=>{cust[x.dataset.c]=x.value;save(KC,cust);});
 }
 render();
@@ -37,7 +40,7 @@ function text(){const L=lang==='ua';
   return [(L?'ЗАМОВЛЕННЯ (бланк з сайту)':'ORDER (website form)'),'',...lines,'',(L?'Сума: ':'Total: ')+fmt(total())+(L?' грн без ПДВ / '+fmt(total()*1.2)+' грн з ПДВ':' € excl. VAT'),'',
    T.customer+': '+(cust.customer||''),T.phones+': '+(cust.phones||''),cust.email?'E-mail: '+cust.email:'',[cust.city,cust.region,cust.street].filter(Boolean).join(', '),cust.consignee?T.consignee+': '+cust.consignee:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');}
 function docHTML(){const b=W.querySelector('#blank').cloneNode(true);
-  b.querySelectorAll('.noprint').forEach(x=>x.remove());
+  b.querySelectorAll('.noprint').forEach(x=>x.remove());b.querySelectorAll('.qpr').forEach(x=>x.style.display='');
   b.querySelectorAll('input').forEach(x=>{const s=document.createElement('u');s.textContent=x.value||'\u00a0'.repeat(20);x.replaceWith(s);});
   b.querySelector('.bh').src=new URL(W.dataset.header,location.href).href; b.querySelector('.bh').setAttribute('width','1000');
   return `<html><head><meta charset="utf-8"><style>@page{size:29.7cm 21cm;margin:1cm}body{font:10pt Arial}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:3px;font-size:8.5pt;vertical-align:top}th{background:#eee}.bt{text-align:center;margin:6px 0}.bt span{display:block;text-align:right}.brow{margin:5px 0}.bf{margin-right:14px}.terms{font-size:8.5pt}</style></head><body>${b.innerHTML}</body></html>`;}
@@ -53,6 +56,7 @@ W.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>
   if(a==='share'){const f=new File([docBlob()],fname('.doc'),{type:'application/msword'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:T.file,text:text()});}catch(e){}}
     else{W.querySelector('[data-act=word]').click();}}
+  if(a==='go'){const v=W.querySelector('.mpick').value;if(v)location.href=v;return;}
   if(a==='clear'&&confirm(T.confirm_clear)){rows=[];save(KEY,rows);render();}
   if(window.gtag)gtag('event','order_blank_'+a);
 }));
@@ -61,7 +65,8 @@ W.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',async()=>
   const m=text(),enc=encodeURIComponent(m),ph=W.dataset.phone,via=b.dataset.via;
   try{await navigator.clipboard.writeText(m);}catch(e){}
   if(window.gtag)gtag('event','generate_lead',{method:via});
-  const u={viber:'viber://chat?number=%2B'+ph+'&draft='+enc,telegram:'https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+enc,
+  const u={viber:'viber://chat?number=%2B'+ph+'&draft='+enc,telegram:'https://t.me/'+W.dataset.tg+'?text='+enc,
    whatsapp:'https://wa.me/'+ph+'?text='+enc,email:'mailto:'+W.dataset.email+'?subject='+encodeURIComponent(T.file)+'&body='+enc}[via];
+  if(via==='telegram'||via==='viber')alert(T.pasted);
   if(via==='email'||via==='viber')location.href=u;else window.open(u,'_blank','noopener');}));
 })();
