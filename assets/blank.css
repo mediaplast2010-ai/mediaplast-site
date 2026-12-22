@@ -1,0 +1,25 @@
+.blank{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px}
+.blank .bh{width:100%;max-width:1100px;height:auto;display:block;margin-bottom:6px}
+.blank .bt{text-align:center;margin:6px 0 10px}.blank .bt b{font-size:15px}.blank .bt span{display:block;text-align:right;font-size:12px}
+.brow{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;align-items:flex-end}
+.bf{display:flex;gap:6px;align-items:flex-end;flex:1 1 auto}.bf>span{white-space:nowrap;font-weight:600}
+.bf input{flex:1;min-width:80px;border:0;border-bottom:1px solid #333;padding:2px 4px;font:inherit;background:transparent;border-radius:0}
+.w60{flex-basis:55%}.w40{flex-basis:35%}.w30{flex-basis:28%}.w25{flex-basis:22%}.w20{flex-basis:18%}.w15{flex-basis:12%}.w10{flex-basis:8%}
+.bf .line{flex:1;border-bottom:1px solid #333;min-width:80px;height:1em}
+.bt-tab{border-collapse:collapse;width:100%;min-width:980px;margin:8px 0}.bt-tab th,.bt-tab td{border:1px solid #444;padding:4px 5px;vertical-align:top;font-size:12px}
+.bt-tab th{background:#eef2f6;font-weight:600}.bt-tab tr.er td{height:22px}.bt-tab td:last-child{position:relative;white-space:nowrap}
+.rm{border:0;background:#fee2e2;color:#b91c1c;border-radius:4px;margin-left:6px;cursor:pointer;font-size:11px}
+.terms{font-size:11.5px;margin:8px 0;padding-left:20px}.terms li{margin:1px 0}.sumv{color:var(--acc)}
+.empty{color:var(--mu);font-style:italic}
+.blank-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.add-blank{background:var(--acc)}
+#print-root{display:none}
+.blank .pv{flex:1;min-width:80px;border-bottom:1px solid #000;padding:0 4px}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body.print-blank>*:not(#print-root){display:none!important}
+  body.print-blank #print-root{display:block}
+  #print-root .blank{border:0;padding:0;overflow:visible}
+  #print-root .bt-tab{min-width:0}#print-root .bt-tab th,#print-root .bt-tab td{font-size:9.5px;padding:2px 3px}
+  #print-root .terms{font-size:9.5px}#print-root .blank{font-size:11px}
+}

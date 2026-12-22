@@ -1,0 +1,67 @@
+(function(){
+const W=document.querySelector('.blank-wrap'); if(!W) return;
+const T=JSON.parse(W.dataset.txt), lang=W.dataset.lang, KEY='mp_order_v1', KC='mp_order_cust_v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('uk-UA',{minimumFractionDigits:lang==='en'?2:0,maximumFractionDigits:2}).replace(/\u00a0/g,' ');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let rows=load(KEY)||[], cust=load(KC)||{};
+const F=[['customer',T.customer,'w60'],['phones',T.phones,'w40'],['email',T.email,'w30'],['city',T.city,'w25'],['region',T.region,'w20'],['street',T.street,'w25'],
+ ['ready',T.date_ready,'w20'],['person',T.sign,'w40'],['date',T.date,'w20'],['docno',T.doc,'w20'],['consignee',T.consignee,'w30'],['caddr',T.addr,'w30'],['cmob',T.mob,'w20']];
+const inp=(k)=>{const f=F.find(x=>x[0]===k);return `<label class="bf ${f[2]}"><span>${esc(f[1])}:</span><input data-c="${k}" value="${esc(cust[k]||'')}"></label>`;};
+function total(){return rows.reduce((s,r)=>s+(r.sum||0),0);}
+function render(){
+  const cols=T.cols; let body='';
+  rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td>${r.qty}</td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
+  const blanks=Math.max(0,5-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
+  const tot=total(), vat=lang==='ua'?` &nbsp;(${fmt(tot*1.2)} грн ${T.vat})`:'';
+  W.querySelector('#blank').innerHTML=`<img class="bh" src="${W.dataset.header}" alt="">
+<div class="bt"><b>${esc(T.title)}</b><span>${esc(T.annex)}</span></div>
+<div class="brow">${inp('customer')}${inp('phones')}</div>
+<div class="brow">${inp('city')}${inp('region')}${inp('street')}${inp('email')}<span class="bf w15">${esc(T.naryad)}</span></div>
+<table class="bt-tab"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>
+${rows.length?'':`<p class="empty noprint">${esc(T.empty)}</p>`}
+<div class="brow"><span class="bf w60"><span>${esc(T.sum)}:</span><b class="sumv">${tot?fmt(tot)+(lang==='ua'?' грн без ПДВ':' € excl. VAT')+vat:''}</b></span>${inp('ready')}</div>
+<ol class="terms">${T.terms.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<div class="brow sign">${inp('person')}<span class="bf w20"><span>${esc(T.signature)}:</span><i class="line"></i></span>${inp('date')}<span class="bf w10">${esc(T.mp)}</span></div>
+<div class="brow">${inp('docno')}${inp('consignee')}${inp('caddr')}${inp('cmob')}</div>`;
+  W.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.rm,1);save(KEY,rows);render();});
+  W.querySelectorAll('[data-c]').forEach(x=>x.oninput=()=>{cust[x.dataset.c]=x.value;save(KC,cust);});
+}
+render();
+// add from configurator
+window.mpAddToBlank=function(row){rows.push(row);save(KEY,rows);render();};
+window.addEventListener('storage',ev=>{if(ev.key===KEY||ev.key===KC){rows=load(KEY)||[];cust=load(KC)||{};render();}});
+function text(){const L=lang==='ua';
+  const lines=rows.map((r,i)=>`${i+1}. ${r.model} — ${r.w}×${r.h} мм, ${r.open}, ${L?'скло':'glass'}: ${r.glass}, ${L?'поріг':'threshold'}: ${r.thr}, ${r.handle} ${r.hcolor}, ${r.lock}${r.extras?', '+r.extras:''} — ${r.qty} ${L?'шт.':'pcs'}${r.sum!=null?' = '+fmt(r.sum)+(L?' грн':' €'):''}`);
+  return [(L?'ЗАМОВЛЕННЯ (бланк з сайту)':'ORDER (website form)'),'',...lines,'',(L?'Сума: ':'Total: ')+fmt(total())+(L?' грн без ПДВ / '+fmt(total()*1.2)+' грн з ПДВ':' € excl. VAT'),'',
+   T.customer+': '+(cust.customer||''),T.phones+': '+(cust.phones||''),cust.email?'E-mail: '+cust.email:'',[cust.city,cust.region,cust.street].filter(Boolean).join(', '),cust.consignee?T.consignee+': '+cust.consignee:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');}
+function docHTML(){const b=W.querySelector('#blank').cloneNode(true);
+  b.querySelectorAll('.noprint').forEach(x=>x.remove());
+  b.querySelectorAll('input').forEach(x=>{const s=document.createElement('u');s.textContent=x.value||'\u00a0'.repeat(20);x.replaceWith(s);});
+  b.querySelector('.bh').src=new URL(W.dataset.header,location.href).href; b.querySelector('.bh').setAttribute('width','1000');
+  return `<html><head><meta charset="utf-8"><style>@page{size:29.7cm 21cm;margin:1cm}body{font:10pt Arial}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:3px;font-size:8.5pt;vertical-align:top}th{background:#eee}.bt{text-align:center;margin:6px 0}.bt span{display:block;text-align:right}.brow{margin:5px 0}.bf{margin-right:14px}.terms{font-size:8.5pt}</style></head><body>${b.innerHTML}</body></html>`;}
+function fname(ext){return T.file+'_'+new Date().toISOString().slice(0,10)+ext;}
+function docBlob(){return new Blob(['\ufeff',docHTML()],{type:'application/msword'});}
+W.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>{const a=b.dataset.act;
+  if(a==='print'){let pr=document.getElementById('print-root');if(!pr){pr=document.createElement('div');pr.id='print-root';document.body.appendChild(pr);}
+    pr.innerHTML='';const c=W.querySelector('#blank').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.noprint').forEach(x=>x.remove());
+    c.querySelectorAll('input').forEach(x=>{const s=document.createElement('span');s.className='pv';s.textContent=x.value||'\u00a0';x.replaceWith(s);});pr.appendChild(c);
+    document.body.classList.add('print-blank');const done=()=>{document.body.classList.remove('print-blank');pr.innerHTML='';window.removeEventListener('afterprint',done);};
+    window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(!matchMedia('print').matches)done();},1500);}
+  if(a==='word'){const u=URL.createObjectURL(docBlob());const l=document.createElement('a');l.href=u;l.download=fname('.doc');document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+  if(a==='share'){const f=new File([docBlob()],fname('.doc'),{type:'application/msword'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:T.file,text:text()});}catch(e){}}
+    else{W.querySelector('[data-act=word]').click();}}
+  if(a==='clear'&&confirm(T.confirm_clear)){rows=[];save(KEY,rows);render();}
+  if(window.gtag)gtag('event','order_blank_'+a);
+}));
+W.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',async()=>{
+  if(!cust.customer||!cust.phones){alert(T.need);return;}
+  const m=text(),enc=encodeURIComponent(m),ph=W.dataset.phone,via=b.dataset.via;
+  try{await navigator.clipboard.writeText(m);}catch(e){}
+  if(window.gtag)gtag('event','generate_lead',{method:via});
+  const u={viber:'viber://chat?number=%2B'+ph+'&draft='+enc,telegram:'https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+enc,
+   whatsapp:'https://wa.me/'+ph+'?text='+enc,email:'mailto:'+W.dataset.email+'?subject='+encodeURIComponent(T.file)+'&body='+enc}[via];
+  if(via==='email'||via==='viber')location.href=u;else window.open(u,'_blank','noopener');}));
+})();
