@@ -1,0 +1,31 @@
+name: Курс EUR ПриватБанку
+on:
+  schedule:
+    - cron: "15 5 * * *"     # щодня 07:15/08:15 за Києвом
+    - cron: "15 9 * * *"     # повторна перевірка вдень
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Отримати курс
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          d = json.load(urllib.request.urlopen("https://api.privatbank.ua/p24api/pubinfo?exchange&coursid=11", timeout=30))
+          eur = next(x for x in d if x["ccy"] == "EUR")
+          sale = round(float(eur["sale"]), 4)
+          assert 20 < sale < 200, sale
+          out = {"eur_sale": sale, "eur_buy": round(float(eur["buy"]), 4), "source": "PrivatBank, безготівковий курс (coursid=11)",
+                 "date": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).strftime("%d.%m.%Y")}
+          json.dump(out, open("assets/rate.json", "w"), ensure_ascii=False)
+          print(out)
+          PY
+      - name: Зберегти
+        run: |
+          git config user.name "rate-bot"; git config user.email "actions@users.noreply.github.com"
+          git add assets/rate.json
+          git diff --cached --quiet || (git commit -m "Курс EUR $(date +%d.%m.%Y)" && git push)
