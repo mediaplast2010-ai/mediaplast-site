@@ -65,6 +65,17 @@ document.querySelectorAll('.yt').forEach(y=>{y.addEventListener('click',()=>ytPl
 document.querySelectorAll('[data-dlg]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('dlg-'+b.dataset.dlg);if(d&&d.showModal){d.showModal();if(window.gtag)gtag('event','howto_'+b.dataset.dlg);}}));
 document.querySelectorAll('dialog.hdlg').forEach(d=>{d.querySelector('.hx').onclick=()=>d.close();d.addEventListener('click',ev=>{if(ev.target===d)d.close();});
   d.addEventListener('close',()=>d.querySelectorAll('.yt.on').forEach(ytReset));});
-(function(){const f=document.querySelector('form.conf'),s=document.querySelector('.howto .lr-svg');if(!f||!s)return;
- const upd=()=>{const v=f.elements.open.value;s.dataset.sel=v;};f.addEventListener('change',upd);upd();
- s.querySelectorAll('.q').forEach(q=>{q.style.cursor='pointer';q.addEventListener('click',()=>{const v=q.classList.contains('q-L')?'L':'R';[...f.elements.open].forEach(r=>r.checked=r.value===v);f.dispatchEvent(new Event('change',{bubbles:true}));});});})();
+document.querySelectorAll('.lr-svg').forEach(s=>{
+ const f=s.closest('.howto')?document.querySelector('form.conf'):null;
+ const show=k=>{s.classList.toggle('zoom',k!==null);s.querySelectorAll('.z').forEach(z=>z.classList.toggle('on',z.dataset.k===k));};
+ if(f){const upd=()=>{s.dataset.sel=f.elements.open.value;};f.addEventListener('change',upd);upd();}
+ const pick=q=>{show(q.dataset.k);if(!f)return;[...f.elements.open].forEach(r=>r.checked=r.value===q.dataset.side);f.dispatchEvent(new Event('change',{bubbles:true}));};
+ s.querySelectorAll('.q').forEach(q=>{
+  q.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')show(q.dataset.k);});
+  q.addEventListener('focus',()=>{if(q.matches(':focus-visible'))show(q.dataset.k);});
+  q.addEventListener('blur',()=>show(null));
+  q.addEventListener('click',()=>pick(q));
+  q.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(q);}});});
+ s.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')show(null);});
+ document.addEventListener('click',ev=>{if(!s.contains(ev.target))show(null);});
+});

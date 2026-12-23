@@ -48,6 +48,16 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 .lr-svg .hl{fill:none;stroke:transparent;stroke-width:3}
 .lr-svg[data-sel=L] .q-L .hl,.lr-svg[data-sel=R] .q-R .hl{stroke:var(--b);fill:rgba(0,110,190,.07)}
 .lr-svg[data-sel=L] .q-L text,.lr-svg[data-sel=R] .q-R text{fill:var(--b)}
+.lr-svg .q{cursor:pointer;outline:none;pointer-events:bounding-box}
+.lr-svg .hl{pointer-events:all}
+.lr-svg .base{transition:opacity .2s}.lr-svg.zoom .base{opacity:.3}
+.lr-svg .z{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.68);transition:transform .22s ease-out,opacity .15s,visibility .22s}
+.lr-svg .z.on{opacity:1;visibility:visible;transform:none}
+.lr-svg .zb{fill:#0b63b0}.lr-svg .z-R .zb{fill:#15803d}
+.lr-svg .zf{fill:none;stroke:#0b63b0;stroke-width:5}.lr-svg .z-R .zf{stroke:#15803d}
+.lr-svg .z text.zt{font-size:32px;fill:#fff;text-transform:uppercase}
+.lr-hint{font-size:.85rem;margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){.lr-svg .z,.lr-svg .base{transition:none}}
 .howto-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .hb{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:.85rem;line-height:1.2;text-align:center;padding:10px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);cursor:pointer}
 .hb:hover{background:var(--b);color:#fff}
