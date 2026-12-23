@@ -41,6 +41,21 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 .lbx button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:32px;width:52px;height:52px;border-radius:50%;cursor:pointer}
 .lbx .x{top:16px;right:16px;font-size:24px}.lbx .p{left:16px}.lbx .n{right:16px}
 @media(max-width:860px){.pgal-g{grid-template-columns:repeat(5,1fr);gap:5px}}
+
+/* Feature gallery */
+.fgallery{margin-top:32px}
+.fgallery .lbl{font-weight:700;margin:0 0 16px;font-size:1.1rem;color:var(--b)}
+.fg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fg-card{margin:0;position:relative}
+.fg-link{display:block;position:relative;z-index:1;border-radius:10px;overflow:hidden;text-decoration:none;transition:z-index 0s .2s,box-shadow .2s}
+.fg-link:hover{z-index:5;transition:none;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.fg-link img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .3s ease-out;transform-origin:center}
+.fg-link:hover img{transform:scale(1.15)}
+.fg-link figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));color:#fff;font-size:.85rem;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.fg-link:hover figcaption{opacity:1;transform:translateY(0)}
+@media(hover:none){.fg-link figcaption{opacity:1;transform:translateY(0);background:rgba(0,0,0,.7)}}
+@media(max-width:1000px){.fg-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.fg-grid{grid-template-columns:1fr}.fg-link img{aspect-ratio:3/2}}
 .howto{margin-top:16px}
 .howto .lbl{font-weight:700;margin:0 0 6px}
 .lr-svg{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
