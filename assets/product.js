@@ -57,6 +57,29 @@ document.querySelectorAll('a.lb').forEach(a=>a.addEventListener('click',ev=>{ev.
  o.querySelector('.n').onclick=e=>{e.stopPropagation();i=(i+1)%all.length;show();};
  o.querySelector('.p').onclick=e=>{e.stopPropagation();i=(i-1+all.length)%all.length;show();};
 }));
+
+document.querySelectorAll('.carousel').forEach(c=>{
+ const track=c.querySelector('.c-track'), slides=[...c.querySelectorAll('.c-slide')];
+ if(!track||slides.length<2) return;
+ const dots=c.querySelector('.c-dots'), prev=c.querySelector('.c-prev'), next=c.querySelector('.c-next');
+ const autoplay=parseInt(c.dataset.autoplay||'0',10), perSlide=parseInt(c.dataset.perSlide||'4',10);
+ let idx=0, timer=null, paused=false;
+ slides.forEach((_,i)=>{const d=document.createElement('button');d.className='c-dot'+(i===0?' active':'');d.dataset.slide=i;dots.appendChild(d);});
+ const dotBtns=[...dots.querySelectorAll('.c-dot')];
+ function go(i){idx=(i+slides.length)%slides.length;track.style.transform=`translateX(-${idx*100}%)`;dotBtns.forEach((d,k)=>d.classList.toggle('active',k===idx));}
+ function nextSlide(){go(idx+1);}
+ function start(){if(autoplay>0){timer=setInterval(nextSlide,autoplay);}}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ c.addEventListener('mouseenter',()=>{paused=true;stop();});
+ c.addEventListener('mouseleave',()=>{paused=false;start();});
+ c.addEventListener('touchstart',()=>{paused=true;stop();},{passive:true});
+ c.addEventListener('touchend',()=>{paused=false;start();});
+ prev.addEventListener('click',()=>{go(idx-1);stop();start();});
+ next.addEventListener('click',()=>{go(idx+1);stop();start();});
+ dots.addEventListener('click',e=>{const d=e.target.closest('.c-dot');if(d){go(+d.dataset.slide);stop();start();}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!paused)start();});
+ start();
+});
 function ytReset(y){y.classList.remove('on');y.innerHTML=y.dataset.html;}
 function ytPlay(y){if(y.classList.contains('on'))return;y.dataset.html=y.innerHTML;y.classList.add('on');
  y.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';

@@ -56,6 +56,25 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 @media(hover:none){.fg-link figcaption{opacity:1;transform:translateY(0);background:rgba(0,0,0,.7)}}
 @media(max-width:1000px){.fg-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.fg-grid{grid-template-columns:1fr}.fg-link img{aspect-ratio:3/2}}
+
+/* Carousel */
+.carousel{position:relative;margin-top:16px;overflow:hidden;border-radius:12px;background:var(--bg)}
+.c-track{display:flex;transition:transform .5s cubic-bezier(.25,.46,.45,.94);will-change:transform}
+.c-slide{flex:0 0 100%;display:flex;flex-direction:column;gap:12px;padding:8px;box-sizing:border-box}
+.c-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.c-row a{display:block;border-radius:8px;overflow:hidden;background:var(--bg);position:relative;z-index:1;transition:z-index 0s .2s,box-shadow .2s}
+.c-row a:hover{z-index:5;transition:none;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.c-row img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .25s ease-out;transform-origin:center}
+.c-row a:hover img{transform:scale(1.08)}
+@media(hover:none){.c-row a:hover img{transform:none}}
+.c-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#111;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;z-index:10;transition:background .2s,transform .2s}
+.c-btn:hover{background:#fff;transform:translateY(-50%) scale(1.05)}
+.c-prev{left:8px}.c-next{right:8px}
+.c-dots{display:flex;justify-content:center;gap:6px;margin-top:10px;padding-bottom:8px}
+.c-dot{width:10px;height:10px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;transition:background .2s,transform .2s}
+.c-dot.active{background:var(--b);transform:scale(1.2)}
+@media(max-width:1000px){.c-row{grid-template-columns:repeat(2,1fr)}.c-btn{width:36px;height:36px;font-size:20px}.c-prev{left:4px}.c-next{right:4px}}
+@media(max-width:640px){.c-row{grid-template-columns:repeat(2,1fr);gap:8px}.c-slide{padding:4px}}
 .howto{margin-top:16px}
 .howto .lbl{font-weight:700;margin:0 0 6px}
 .lr-svg{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
