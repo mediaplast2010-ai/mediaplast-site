@@ -10,6 +10,8 @@ let last='', row={};
 fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
 function calc(){
   let w=+val('w')||0,h=+val('h')||0,q=Math.max(1,Math.round(+val('qty')||1));
+  let base=P.base_eur;
+  if(P.variants){const v=P.variants[val('variant')],go=conf.elements.glass.querySelector('[value="vit"]');go.disabled=!v[1];if(!v[1]&&val('glass')==='vit')conf.elements.glass.value='none';base=val('glass')==='vit'?v[1]:v[0];}
   const ww=Math.min(Math.max(w,P.wmin),P.wmax), hh=Math.min(Math.max(h,P.hmin),P.hmax);
   let leaves='single',k=1;
   if(ww>P.leaf15_max){leaves='double';k*=1+P.leaf2;}
@@ -18,7 +20,7 @@ function calc(){
   if(hh>P.height_max)k*=1+P.height_extra;
   k*=1+(P.glass[val('glass')]||0);
   const conv=cur==='eur'?1:P.rate;
-  const unit=Math.round(P.base_eur*k*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
+  const unit=Math.round(base*k*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
   const lf={single:1,l15:1.5,double:2}[leaves];
   const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*lf*conv*100)/100;
   const totNet=(unit+cas+ext)*q, totGross=totNet*(1+P.vat);
@@ -28,9 +30,9 @@ function calc(){
   set('rate',P.rate.toFixed(2));set('rate_date',P.rate_date?('('+P.rate_date+')'):'');
   o('cas_row').style.display=cas?'':'none';o('ext_row').style.display=ext?'':'none';
   conf.elements.w.classList.toggle('bad',w<P.wmin||w>P.wmax);conf.elements.h.classList.toggle('bad',h<P.hmin||h>P.hmax);
-  const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim().replace(/\s*\(\+[^)]*\)/,''));
+  const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim().replace(/\s*\(+[^)]*\)/,''));
   const extras=[val('casing')!=='0'?((lang==='uk'?'лиштва ':'architrave ')+txt('casing')):'',...opts].filter(Boolean).join(', ');
-  row={model:conf.dataset.model+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):txt('glass').replace(/^(Скло|Вузьке скло|Glass|Narrow glass) /,''),
+  row={model:conf.dataset.model+(P.variants?' '+val('variant'):'')+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):txt('glass').replace(/^(Зі склом |Glazed |Скло|Вузьке скло|Glass|Narrow glass) /,''),
        w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:lang==='uk'?'білий':'white',handle:lang==='uk'?'ручка':'handle',hcolor:T[val('handle')],
        lock:val('lock')==='wc'?'WC':'PZ',extras:extras,qty:q,unit:unit+cas+ext,sum:(unit+cas+ext)*q};
 }
