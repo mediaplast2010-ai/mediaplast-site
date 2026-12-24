@@ -11,7 +11,10 @@ fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]
 function calc(){
   let w=+val('w')||0,h=+val('h')||0,q=Math.max(1,Math.round(+val('qty')||1));
   let base=P.base_eur;
-  if(P.variants){const v=P.variants[val('variant')],go=conf.elements.glass.querySelector('[value="vit"]');go.disabled=!v[1];if(!v[1]&&val('glass')==='vit')conf.elements.glass.value='none';base=val('glass')==='vit'?v[1]:v[0];}
+  if(P.variants){const v=P.variants[val('variant')];let gv=val('glass');
+    conf.querySelectorAll('input[name="glass"]').forEach(r=>{if(r.value!=='none')r.disabled=!v[1];});
+    if(gv!=='none'&&!v[1]){const n=conf.querySelector('input[name="glass"][value="none"]');if(n)n.checked=true;gv='none';}
+    base=(gv!=='none'?v[1]:v[0])+(P.color_eur?.[val('color')]||0);}
   const ww=Math.min(Math.max(w,P.wmin),P.wmax), hh=Math.min(Math.max(h,P.hmin),P.hmax);
   let leaves='single',k=1;
   if(ww>P.leaf15_max){leaves='double';k*=1+P.leaf2;}
@@ -25,6 +28,7 @@ function calc(){
   const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*lf*conv*100)/100;
   const totNet=(unit+cas+ext)*q, totGross=totNet*(1+P.vat);
   conf.elements.leaves.value=T[leaves];
+  if(P.variants){const lr=conf.querySelector('input[name="leafp"][value="'+leaves+'"]');if(lr)lr.checked=true;}
   const o=s=>conf.querySelector('[data-o="'+s+'"]'), set=(s,v)=>{const x=o(s);if(x)x.textContent=v;};
   set('unit_net',fmt2(unit));set('unit_gross',fmt2(unit*(1+P.vat)));set('cas_net',fmt2(cas*q));set('ext_net',fmt2(ext*q));set('qty',q);set('tot_net',fmt2(totNet));set('tot_gross',fmt2(totGross));
   set('rate',P.rate.toFixed(2));set('rate_date',P.rate_date?('('+P.rate_date+')'):'');
@@ -32,11 +36,12 @@ function calc(){
   conf.elements.w.classList.toggle('bad',w<P.wmin||w>P.wmax);conf.elements.h.classList.toggle('bad',h<P.hmin||h>P.hmax);
   const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim().replace(/\s*\(+[^)]*\)/,''));
   const extras=[val('casing')!=='0'?((lang==='uk'?'лиштва ':'architrave ')+txt('casing')):'',...opts].filter(Boolean).join(', ');
-  row={model:conf.dataset.model+(P.variants?' '+val('variant'):'')+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):txt('glass').replace(/^(Зі склом |Glazed |Скло|Вузьке скло|Glass|Narrow glass) /,''),
-       w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:lang==='uk'?'білий':'white',handle:lang==='uk'?'ручка':'handle',hcolor:T[val('handle')],
+  row={model:conf.dataset.model+(P.variants?' '+val('variant'):'')+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):((P.glass_names&&P.glass_names[val('glass')])||txt('glass').replace(/^(Зі склом |Glazed |Скло|Вузьке скло|Glass|Narrow glass) /,'')),
+       w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:(P.color_names&&P.color_names[val('color')])||(lang==='uk'?'білий':'white'),handle:lang==='uk'?'ручка':'handle',hcolor:T[val('handle')],
        lock:val('lock')==='wc'?'WC':'PZ',extras:extras,qty:q,unit:unit+cas+ext,sum:(unit+cas+ext)*q};
 }
 conf.addEventListener('input',calc);conf.addEventListener('change',calc);
+conf.querySelectorAll('input[name="leafp"]').forEach(r=>r.addEventListener('change',()=>{conf.elements.w.value=Math.max(+r.dataset.w,P.wmin);calc();}));
 conf.querySelector('[data-add]').addEventListener('click',ev=>{calc();if(window.mpAddToBlank)window.mpAddToBlank(Object.assign({},row));
   const b=ev.currentTarget,t0=b.textContent;b.textContent=lang==='uk'?'✓ Додано до бланку':'✓ Added to order form';setTimeout(()=>b.textContent=t0,1800);
   document.querySelectorAll('.tabs [data-tab]')[4].click();document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});});

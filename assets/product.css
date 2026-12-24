@@ -8,6 +8,8 @@
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{flex-direction:row}.seg input{display:none}.seg span{padding:8px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-weight:500}
 .seg input:checked+span{background:var(--b);color:#fff;border-color:var(--b)}
+.seg.pseg{gap:8px}.seg.pseg span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;min-width:72px;max-width:130px;font-size:.82rem;line-height:1.15}.seg.pseg img{width:50px;height:50px;object-fit:contain;border-radius:4px;background:#fff}
+.seg.pseg input:disabled+span{opacity:.35;cursor:not-allowed}
 .leaves{font-size:1.1rem;color:var(--b);font-weight:700}.muted{color:var(--mu);font-size:.85rem;font-weight:400;margin:0}
 fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:12px}legend{font-weight:700;padding:0 6px}
 .chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important}
