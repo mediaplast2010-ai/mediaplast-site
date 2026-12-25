@@ -152,10 +152,11 @@ F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change'
   if(pick){const box=F.querySelector('input[name="pmodel"][value="'+pick+'"]'); if(box) box.checked=true;} calc();
 }));
 function applyLimits(){
-  const code=val('pmodel'); const mm=(D.mins&&D.mins[code])||D.min||[0,0]; const w=F.elements.pw, l=F.elements.pl; if(!w||!l) return;
-  w.min=mm[0]; l.min=mm[1]; w.max=D.max[0]; l.max=D.max[1];
-  if(+w.value<mm[0]) w.value=mm[0]; if(+w.value>D.max[0]) w.value=D.max[0];
-  if(+l.value<mm[1]) l.value=mm[1]; if(+l.value>D.max[1]) l.value=D.max[1];
+  const code=val('pmodel'); const mm=(D.mins&&D.mins[code])||D.min||[0,0]; const mx=(D.maxs&&D.maxs[code])||D.max||[880,2050];
+  const w=F.elements.pw, l=F.elements.pl; if(!w||!l) return;
+  w.min=mm[0]; l.min=mm[1]; w.max=mx[0]; l.max=mx[1];
+  if(+w.value<mm[0]) w.value=mm[0]; if(+w.value>mx[0]) w.value=mx[0];
+  if(+l.value<mm[1]) l.value=mm[1]; if(+l.value>mx[1]) l.value=mx[1];
 }
 F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{
   const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; applyLimits(); calc();
