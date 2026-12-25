@@ -1,0 +1,92 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Блок переваг: 3 варіанти</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#1f2937}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px}
+h1{font-size:1.2rem;margin:0 0 4px}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:26px 0 10px;font-weight:700}
+.demo{background:#f4f8fc;border:1px solid #d9e6f2;border-radius:16px;padding:18px;position:relative}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#2f8ada,#0b5fa5);box-shadow:0 6px 12px rgba(11,95,165,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.ico svg{width:24px;height:24px}
+.ico.g{background:linear-gradient(150deg,#2fb98a,#0f7a52)}
+.ico.o{background:linear-gradient(150deg,#ffb84d,#c9760a)}
+.ico.v{background:linear-gradient(150deg,#a684ff,#5b37cf)}
+.ico.r{background:linear-gradient(150deg,#ff7a68,#c22a1d)}
+.chip{border:1px solid #d6e3f0;background:#fff;border-radius:10px;padding:14px}
+/* ---------- V1: сітка карток з іконками ---------- */
+.v1 .g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.v1 .chip{display:flex;flex-direction:column;gap:8px}
+.v1 b{font-size:.95rem}
+.v1 span{font-size:.82rem;color:#4b5563;line-height:1.35}
+/* ---------- V2: товар у центрі з виносками ---------- */
+.v2 .stage{display:grid;grid-template-columns:1fr 270px 1fr;gap:0;align-items:stretch}
+.v2 .imgcol{position:relative}
+.v2 .imgcol img{width:100%;border-radius:12px;display:block;box-shadow:0 12px 26px rgba(15,35,60,.16)}
+.v2 .stack{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0}
+.v2 .row{display:flex;align-items:center;gap:0;font-size:.84rem}
+.v2 .row .tx{flex:0 0 200px}
+.v2 .row b{display:block;font-size:.9rem}
+.v2 .row small{color:#64748b;font-size:.76rem}
+.v2 .row .ln{flex:1;height:0;border-top:2px dashed #9dc3e6}
+.v2 .row .dot{width:12px;height:12px;border-radius:50%;background:#1a7fd4;border:2px solid #fff;box-shadow:0 0 0 3px rgba(26,127,212,.22);flex:0 0 auto;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(26,127,212,.22)}50%{box-shadow:0 0 0 7px rgba(26,127,212,.07)}}
+.v2 .left .row{justify-content:flex-end}
+.v2 .left .tx{text-align:right;padding-right:10px}
+.v2 .right .tx{text-align:left;padding-left:10px}
+.v2 .right .row{justify-content:flex-start}
+@media(max-width:900px){.v2 .stage{grid-template-columns:1fr}}
+/* ---------- V3: bento-сітка ---------- */
+.v3 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:118px;gap:12px}
+.v3 .b{border-radius:14px;padding:14px;border:1px solid #d6e3f0;background:#fff;display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative}
+.v3 .b b{font-size:.95rem}
+.v3 .b span{font-size:.8rem;color:#4b5563;line-height:1.3}
+.v3 .b.big{grid-column:span 2;grid-row:span 2;padding:0;border:0;color:#fff}
+.v3 .b.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.v3 .b.big .ov{position:relative;padding:16px;background:linear-gradient(180deg,rgba(6,24,40,.05),rgba(6,24,40,.78));height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.v3 .b.big .ov b{font-size:1.16rem}
+.v3 .b.big .ov span{color:#e2eef9;font-size:.84rem}
+.v3 .b.w2{grid-column:span 2}
+.v3 .b.w2 .dots{display:flex;gap:6px;margin-top:4px}
+.v3 .b.w2 .dots i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid #cbd5e1}
+.v3 .b.acc{background:linear-gradient(150deg,#0b5fa5,#12833f);color:#fff;border:0}
+.v3 .b.acc span{color:#d9eef7}
+@media(max-width:900px){.v1 .g{grid-template-columns:repeat(2,1fr)}.v2 .stage{grid-template-columns:1fr}.v2 .stack{display:none}.v3 .bento{grid-template-columns:repeat(2,1fr)}.v3 .b.big{grid-column:span 2}}
+</style></head><body>
+<div class="wrap">
+<h1>Блок «Переваги сендвіч панелей ПВХ» — 3 варіанти оформлення</h1>
+
+<!-- ================= V1 ================= -->
+<h2 class="lbl">Варіант 1 — Сітка карток з іконками (4 колонки × 2 ряди)</h2>
+<div class="demo v1"><div class="g">
+ <div class="chip"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 4.5c-6 0-11.7 2.9-14.7 8.7L3 19.5l6.3-2.5c5.8-3 8.7-8.7 8.7-14.7z"/><path d="M5.5 16.5C8 12 11.5 9 16 7"/></svg></div><b>Легкість</b><span>Панель від 10 кг — достатньо двох завісів, двері служать довше.</span></div>
+ <div class="chip"><div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5l3 3L8 19l-3.5.5L5 16z"/><path d="M13 3.5l7.5 7.5"/><path d="M5 16l3 3"/></svg></div><b>Швидкий монтаж</b><span>У профіль Rehau, Veka, WDS, Aluplast, Salamander, KBE, Wintech.</span></div>
+ <div class="chip"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M15.5 12.2v-.4a1.5 1.5 0 1 0-1.5 1.5"/></svg></div><b>Універсальність</b><span>Вхідні, балконні та міжкімнатні двері.</span></div>
+ <div class="chip"><div class="ico v"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h17v7h-17z"/><path d="M7 8.5v7M11.5 8.5v7M16 8.5v7"/></svg></div><b>Товщина 24–48 мм</b><span>Стандартні варіанти або на замовлення.</span></div>
+ <div class="chip"><div class="ico r"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 2-1.8 0-1.6 1.3-1.7 2.4-1.7 2 0 4.1-.9 4.1-4.3A8.5 8.5 0 0 0 12 3.5z"/><circle cx="8" cy="10" r="1.1"/><circle cx="12" cy="7.6" r="1.1"/><circle cx="16" cy="9.6" r="1.1"/></svg></div><b>Кольори RAL/Renolit</b><span>Білий, золотий дуб, горіх, антрацит, темний дуб, махагон.</span></div>
+ <div class="chip"><div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c0-6 4-11 8.5-12 .5 6.5-3.5 11.5-8.5 12z"/><path d="M12 20.5C12 13.5 7.5 8 3.5 7.5 3 14 7 19 12 20.5z"/></svg></div><b>Екологічність</b><span>Без формальдегідів та азбесту.</span></div>
+ <div class="chip"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><b>Міцні та вологостійкі</b><span>Стійкі до ударів, вологи, морозу; вогнестійкість клас Г1.</span></div>
+ <div class="chip"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.3l.8 1.8 2 .3-1.4 1.4.3 2-1.7-.9-1.7.9.3-2L9.2 8.4l2-.3z"/><path d="M8.6 13.7L7 21l5-2.4 5 2.4-1.6-7.3"/></svg></div><b>Гарантія 5 років</b><span>Виготовлення 5 робочих днів, безкоштовне пакування й доставка.</span></div>
+</div></div>
+
+<!-- ================= V2 ================= -->
+<h2 class="lbl">Варіант 2 — Товар у центрі з виносками (Callouts / Hotspots)</h2>
+<div class="demo v2"><div class="stage">
+ <div class="stack left"><div class="row"><span class="tx"><b>Легкість</b><small>від 10 кг — 2 завіси</small></span><span class="ln"></span><span class="dot"></span></div><div class="row"><span class="tx"><b>Швидкий монтаж</b><small>у профіль Rehau, Veka, WDS…</small></span><span class="ln"></span><span class="dot"></span></div><div class="row"><span class="tx"><b>Товщина 24–48 мм</b><small>або на замовлення</small></span><span class="ln"></span><span class="dot"></span></div><div class="row"><span class="tx"><b>Гарантія 5 років</b><small>виготовлення 5 днів</small></span><span class="ln"></span><span class="dot"></span></div></div>
+ <div class="imgcol"><img src="img/pan-cat-diamant-1.webp" alt="Сендвіч-панель ПВХ Діамант"></div>
+ <div class="stack right"><div class="row"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Універсальність</b><small>вхідні, балконні, міжкімнатні</small></span></div><div class="row"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Кольори RAL/Renolit</b><small>6 декорів + білий</small></span></div><div class="row"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Екологічність</b><small>без формальдегідів</small></span></div><div class="row"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Міцність, Г1</b><small>волого- та вогнестійкі</small></span></div></div>
+</div></div>
+
+<!-- ================= V3 ================= -->
+<h2 class="lbl">Варіант 3 — Bento-сітка (асиметричні картки)</h2>
+<div class="demo v3"><div class="bento">
+ <div class="b big"><img src="img/pan-cat-diamant-1.webp" alt=""><div class="ov"><b>Легкість від 10 кг</b><span>Достатньо двох завісів — двері служать довше</span></div></div>
+ <div class="b"><div class="ico g" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5l3 3L8 19l-3.5.5L5 16z"/><path d="M13 3.5l7.5 7.5"/></svg></div><b>Швидкий монтаж</b><span>Rehau, Veka, WDS, Aluplast…</span></div>
+ <div class="b"><div class="ico o" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h17v7h-17z"/><path d="M7 8.5v7M11.5 8.5v7M16 8.5v7"/></svg></div><b>Товщина 24–48 мм</b><span>або на замовлення</span></div>
+ <div class="b w2"><b>Кольори RAL / Renolit</b><span>Білий RAL 9016, золотий дуб, горіх, антрацит, темний дуб, махагон, темна вишня</span>
+  <div class="dots"><i style="background:#e9e9e6"></i><i style="background:#3a3d41"></i><i style="background:#7a4b25"></i><i style="background:#b98d4b"></i><i style="background:#5b2a1c"></i><i style="background:#4a2a22"></i><i style="background:#3c2415"></i></div></div>
+ <div class="b acc"><b>Гарантія 5 років</b><span>Виготовлення 5 робочих днів · безкоштовне пакування й доставка</span></div>
+ <div class="b"><div class="ico g" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c0-6 4-11 8.5-12 .5 6.5-3.5 11.5-8.5 12z"/><path d="M12 20.5C12 13.5 7.5 8 3.5 7.5 3 14 7 19 12 20.5z"/></svg></div><b>Екологічність</b><span>без формальдегідів та азбесту</span></div>
+ <div class="b"><div class="ico" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.4-3.1 7.8-7.5 9-4.4-1.2-7.5-4.6-7.5-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><b>Міцність, Г1</b><span>волого- та вогнестійкі</span></div>
+ <div class="b"><div class="ico o" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M15.5 12.2v-.4a1.5 1.5 0 1 0-1.5 1.5"/></svg></div><b>Універсальні</b><span>вхідні, балконні, міжкімнатні</span></div>
+</div></div>
+</div></body></html>
