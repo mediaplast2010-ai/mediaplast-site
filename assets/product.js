@@ -1,6 +1,6 @@
 (function(){
 const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/\u00a0/g,' ');
-const conf=document.querySelector('form.conf'); if(!conf) return;
+const conf=document.querySelector('form.conf[data-pricing]'); if(!conf) return;
 const P=JSON.parse(conf.dataset.pricing), cur=conf.dataset.cur, lang=document.documentElement.lang;
 const T=lang==='uk'?{single:'Одинарні',l15:'Півторачка',double:'Подвійні',L:'ліві',R:'праві',yes:'так',no:'ні',white:'біла',ss:'нержавійка'}:{single:'Single',l15:'One-and-a-half',double:'Double',L:'left',R:'right',yes:'yes',no:'no',white:'white',ss:'stainless'};
 const fmt2=n=>cur==='eur'?(Math.round(n*100)/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(n);
@@ -109,3 +109,142 @@ document.querySelectorAll('.lr-svg').forEach(s=>{
  s.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')show(null);});
  document.addEventListener('click',ev=>{if(!s.contains(ev.target))show(null);});
 });
+(function(){
+const F=document.querySelector('form.pconf'); if(!F) return;
+const D=JSON.parse(F.dataset.panel), cur=F.dataset.cur, lang=F.dataset.lang;
+const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/\u00a0/g,' ');
+function val(n){const el=F.elements[n]; if(!el) return ''; if(el instanceof RadioNodeList) return el.value; if(el.type==='checkbox') return el.checked; return el.value;}
+function setText(s,v){const x=F.querySelector('[data-o="'+s+'"]'); if(x)x.textContent=v;}
+let rate=0, row={};
+fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{rate=j.eur_rate||j.eur_sale||48;setText('prate',Number(rate).toFixed(2));calc();}).catch(()=>{rate=48;calc();});
+function calc(){
+  const code=val('pmodel'), cat=val('pthick'); let p=D.models[code]||{}, base=p.std;
+  const thick=val('pthick'); const th=thick==='other'?+val('pthick_other')||0:+thick;
+  let k=1; if(th>=36) k=1.10;
+  if(base==null){setText('pu_net','—');setText('pu_gross','—');setText('ptot','—');return;}
+  let price=base*k;
+  const colour=val('pcolor'), variant=val('pvar');
+  if(colour!=='white'){
+    if(D.colors && D.colors.length){
+      const solid=(colour==='white');
+      // colour surcharge: with glass (vitrage) +110/+160; solid flat 200/250 (see table below)
+    }
+    // colour pricing per price list: glazed: +110 (1 side) / +160 (2 sides)
+    price += (variant==='one'?110:160)*k;
+  } else if(variant==='one'){ price -= 50*k; }
+  if(val('parm')) price+=100*k;
+  if(D.gold && val('pgold')) price+=60*k;
+  const qty=Math.max(1,Math.round(+val('pqty')||1));
+  const conv=cur==='eur'?1:rate;
+  const unit=Math.round(price*conv*100)/100, tot=unit*qty;
+  setText('pu_net',cur==='eur'?unit.toFixed(2):fmt(unit));
+  const x=F.querySelector('[data-o="pu_gross"]'); if(x) x.textContent=cur==='eur'?(unit*1.2).toFixed(2):fmt(unit*1.2);
+  setText('ptot',cur==='eur'?tot.toFixed(2):fmt(tot));
+  const g=val('pglass'); const gl=(g==='ton')?'тоноване':({'laguna':'лагуна','kora':'кора дуба','delta':'дельта','granit':'граніт','dali':'далі'}[g]||g);
+  row={model:code, glass:gl, w:val('pw'), l:val('pl'), color:{white:'білий',oak:'золотий дуб',mahagon:'махагон',gorih:'горіх',vyshnia:'темна вишня'}[colour]||colour,
+       thick:(thick==='other'?(val('pthick_other')||'інша'):thick), price:unit, qty:qty, sum:tot,
+       variant:(variant==='one'?'1 стор.':'2 стор.')};
+}
+F.addEventListener('change',calc); F.addEventListener('input',calc);
+F.querySelectorAll('input[name="pthick"]').forEach(r=>r.addEventListener('change',()=>{F.elements.pthick_other.style.display=r.value==='other'?'':'none';calc();}));
+F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change',()=>{
+  const pick=r.value==='half'?(D.half[0]||''):Object.keys(D.models).find(c=>!D.half.includes(c));
+  if(pick){const box=F.querySelector('input[name="pmodel"][value="'+pick+'"]'); if(box) box.checked=true;} calc();
+}));
+F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{
+  const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; calc();
+}));
+F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
+  if(window.mpAddPanel){window.mpAddPanel(Object.assign({},row));}
+  const b=ev.currentTarget, t0=b.textContent; b.textContent=F.dataset.lang==='ua'?'✓ Додано в бланк':'✓ Added';
+  setTimeout(()=>b.textContent=t0,1600);
+  document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.ptabs .tabs [data-ptab]')[3].click();});
+// tabs
+const tabs=[...document.querySelectorAll('.ptabs .tabs [data-ptab]')], panes=[...document.querySelectorAll('.ptabs .pane')];
+function openTab(i){tabs.forEach((b,k)=>b.classList.toggle('on',k==i));panes.forEach((p,k)=>p.classList.toggle('on',k==i));}
+tabs.forEach(b=>b.addEventListener('click',()=>openTab(+b.dataset.ptab)));
+document.querySelectorAll('a[data-ptab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(+a.dataset.ptab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
+calc();
+})();
+
+(function(){
+const W=document.querySelector('.pblank-wrap'); if(!W) return;
+const L=W.dataset.lang==='ua';
+const KEY='mp_panel_blank_v1', KC='mp_panel_cust_v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||null}catch(e){return null}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('uk-UA',{maximumFractionDigits:2}).replace(/\u00a0/g,' ');
+let rows=load(KEY)||[], cust=load(KC)||{};
+const T=L?{title:'ДОГОВІР-ЗАМОВЛЕННЯ №',on:'на виготовлення сендвіч-панелей дверних',annex:'Додаток 1',naryad:'Наряд №',decl:'Номер декларації',
+ name:'Повна назва',addr:'Точна адреса:',city:'місто',obl:'обл.',vul:'вул.',tel:'Телефони: код',work:'роб.',fax:'факс',mob:'моб.',src:'Джерело інформації',
+ cols:['№','МОДЕЛЬ','СКЛО / ВІТРАЖ (1 стор./2 стор.)','РОЗМІРИ ширина','довжина','КОЛІР (1 стор./2 стор.)','Товщина 24,32,42,44мм','ЦІНА'],
+ sum:'Сума замовлення',pay:'Дата проплати',ready:'Дата здачі',date:'Дата',cust:'Замовник',mp:'М.П.',pib:'Прізвище, ім\'я та по батькові',
+ saddr:'Та адреса особи, що одержуватиме багаж',smob:'Телефон мобільний',del:'✕',empty:'Бланк порожній — оберіть модель у конфігураторі та натисніть «Додати в бланк замовлення».'}
+ :{title:'ORDER AGREEMENT №',on:'for manufacturing of door sandwich panels',annex:'Annex 1',naryad:'Work order №',decl:'Declaration number',
+ name:'Full name',addr:'Exact address:',city:'city',obl:'region',vul:'street',tel:'Phones: code',work:'work',fax:'fax',mob:'mobile',src:'Source of information',
+ cols:['№','MODEL','GLASS / VITRAGE (1 side/2 sides)','SIZES width','length','COLOUR (1 side/2 sides)','Thickness 24,32,42,44mm','PRICE'],
+ sum:'Order total',pay:'Payment date',ready:'Ready date',date:'Date',cust:'Customer',mp:'Stamp',pib:'Full name',
+ saddr:'Address of the receiver',smob:'Mobile phone',del:'✕',empty:'The form is empty — choose a model in the configurator and press “Add to order form”.'};
+function field(k,lbl,w){return `<label class="pbf ${w}"><span>${esc(lbl)}:</span><input data-c="${k}" value="${esc(cust[k]||'')}"></label>`;}
+function render(){
+  let body='';
+  rows.forEach((r,i)=>{
+    body+=`<tr><td>${i+1}</td>
+    <td><input data-i="${i}" data-f="model" value="${esc(r.model||'')}"></td>
+    <td><input data-i="${i}" data-f="glass" value="${esc(r.glass||'')}"></td>
+    <td><input data-i="${i}" data-f="w" value="${esc(r.w||'')}"></td>
+    <td><input data-i="${i}" data-f="l" value="${esc(r.l||'')}"></td>
+    <td><input data-i="${i}" data-f="color" value="${esc(r.color||'')}"></td>
+    <td><input data-i="${i}" data-f="thick" value="${esc(r.thick||'')}"></td>
+    <td><input data-i="${i}" data-f="price" value="${r.price!=null?fmt(r.price):''}"><button type="button" class="rm noprint" data-rm="${i}">${T.del}</button></td></tr>`;
+  });
+  for(let k=rows.length;k<10;k++) body+=`<tr class="er"><td>${k+1}</td>${'<td></td>'.repeat(7)}</tr>`;
+  const tot=rows.reduce((s,r)=>s+(+r.price||0)*(+r.qty||1),0);
+  W.querySelector('#pblank').innerHTML=`<img class="pbh" src="${'../'.repeat(L?2:3)}assets/img/blank-header.png" alt="">
+  <div class="pbt">${esc(T.title)} <input style="width:80px"> <span style="float:right;font-size:12px">${esc(T.annex)}</span></div>
+  <div style="text-align:center;margin:-4px 0 8px">${esc(T.on)}</div>
+  <div class="pbr">${field('naryad',T.naryad,'')}${field('decl',T.decl,'')}</div>
+  <div class="pbr">${field('name',T.name,'w60')}</div>
+  <div class="pbr"><span class="pbf"><span>${esc(T.addr)}</span></span>${field('city',T.city,'')}${field('obl',T.obl,'')}${field('vul',T.vul,'w40')}</div>
+  <div class="pbr">${field('tel',T.tel,'')}${field('work',T.work,'')}${field('fax',T.fax,'')}${field('mob',T.mob,'')}</div>
+  <div class="pbr">${field('src',T.src,'w60')}</div>
+  <table class="pbtab"><thead><tr>${T.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>
+  ${rows.length?'':'<p class="empty noprint">'+esc(T.empty)+'</p>'}
+  <div class="pbr"><span class="pbf w60"><span>${esc(T.sum)}:</span><b class="sumv">${tot?fmt(tot)+(L?' € (без ПДВ)':' € (excl. VAT)'):''}</b></span>${field('pay',T.pay,'')}${field('ready',T.ready,'')}</div>
+  <ol class="terms">${(W.dataset.terms?JSON.parse(W.dataset.terms):[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <div class="pbr">${field('pib',T.pib,'w60')}</div>
+  <div class="pbr">${field('saddr',T.saddr,'w60')}${field('smob',T.smob,'')}</div>
+  <div class="pbr"><span class="pbf">${esc(T.date)}: <i style="border-bottom:1px solid #333;min-width:80px;display:inline-block">&nbsp;</i></span>
+  <span class="pbf">${esc(T.cust)}: <i style="border-bottom:1px solid #333;min-width:120px;display:inline-block">&nbsp;</i></span><span>${esc(T.mp)}</span></div>`;
+  W.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.rm,1);save(KEY,rows);render();});
+  W.querySelectorAll('[data-c]').forEach(x=>x.oninput=()=>{cust[x.dataset.c]=x.value;save(KC,cust);});
+  W.querySelectorAll('[data-i]').forEach(x=>{x.onchange=()=>{const r=rows[+x.dataset.i];if(!r)return;const f=x.dataset.f;r[f]=f==='price'?parseFloat(String(x.value).replace(',','.'))||0:x.value;save(KEY,rows);if(f==='price')render();};});
+}
+render();
+window.mpAddPanel=function(row){rows.push(row);save(KEY,rows);render();};
+window.addEventListener('storage',ev=>{if(ev.key===KEY||ev.key===KC){rows=load(KEY)||[];cust=load(KC)||{};render();}});
+function text(){const lines=rows.map((r,i)=>`${i+1}. ${r.model} — ${r.glass||''}, ${r.w}×${r.l} см, ${r.color}, ${r.thick} мм, ${r.variant||''}${r.price!=null?' — '+fmt(r.price)+(L?' €':' €'):''}`);
+  return [(L?'БЛАНК ЗАМОВЛЕННЯ (сендвіч-панелі)':'ORDER FORM (sandwich panels)'),'',...lines,'',(L?'Сума: ':'Total: ')+fmt(rows.reduce((s,r)=>s+(+r.price||0)*(+r.qty||1),0))+' €',
+   (L?'Замовник: ':'Customer: ')+(cust.name||''),(L?'Телефони: ':'Phones: ')+(cust.tel||'')+' '+(cust.mob||'')].join('\n');}
+W.querySelectorAll('[data-pban]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.pban;
+  if(a==='addrow'){rows.push({model:'',glass:'',w:'',l:'',color:'',thick:'',price:0,qty:1});save(KEY,rows);render();}
+  if(a==='clear'&&confirm(L?'Очистити всі позиції бланку?':'Clear all items?')){rows=[];save(KEY,rows);render();}
+  if(a==='print'){let pr=document.getElementById('print-root'); if(!pr){pr=document.createElement('div');pr.id='print-root';document.body.appendChild(pr);}
+    pr.innerHTML=''; const c=W.querySelector('#pblank').cloneNode(true); c.removeAttribute('id');
+    c.querySelectorAll('.noprint').forEach(x=>x.remove());
+    c.querySelectorAll('input').forEach(x=>{const s=document.createElement('span');s.textContent=x.value||'\u00a0';x.replaceWith(s);});
+    pr.appendChild(c); document.body.classList.add('print-blank');
+    const done=()=>{document.body.classList.remove('print-blank');pr.innerHTML='';window.removeEventListener('afterprint',done);};
+    window.addEventListener('afterprint',done); window.print(); setTimeout(()=>{if(!matchMedia('print').matches)done();},1500);}
+}));
+W.querySelectorAll('[data-pvia]').forEach(b=>b.addEventListener('click',async()=>{
+  if(!cust.name||!cust.mob){alert(L?'Заповніть поле «Повна назва» і телефон':'Please fill in Full name and phone');return;}
+  const m=text(), enc=encodeURIComponent(m), via=b.dataset.pvia;
+  try{await navigator.clipboard.writeText(m);}catch(e){}
+  const u={viber:'viber://chat?number=%2B'+W.dataset.phone+'&draft='+enc, telegram:'https://t.me/'+W.dataset.tg+'?text='+enc,
+   whatsapp:'https://wa.me/'+W.dataset.phone+'?text='+enc, email:'mailto:'+W.dataset.email+'?subject='+encodeURIComponent(L?'Замовлення сендвіч-панелей':'Sandwich panel order')+'&body='+enc}[via];
+  if(via==='email'||via==='viber') location.href=u; else window.open(u,'_blank','noopener');
+}));
+})();

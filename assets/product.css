@@ -110,3 +110,32 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 .hsec{padding:18px 0;border-bottom:1px solid var(--line)}.hnav{display:flex;flex-wrap:wrap;gap:8px}
 .hb .ic{width:18px;height:18px;flex:none}
 @media(max-width:860px){.meas{grid-template-columns:1fr}}
+.pconf .seg.pseg span{min-width:82px;max-width:150px}
+.pconf .res input{width:90px}
+.pgal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pgal.pg img{height:110px;width:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ptable{border-collapse:collapse;width:100%;max-width:860px;margin:12px 0;font-size:.95rem}
+.ptable th,.ptable td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.ptable th{background:var(--bg)}
+.ptable td:first-child,.ptable th:first-child{text-align:left}
+.ptable tr.halfrow td{background:#f8fafc;font-weight:400}
+.pblank{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px}
+.pblank .pbh{width:100%;max-width:1000px;display:block;margin-bottom:8px}
+.pblank .pbt{text-align:center;font-size:15px;font-weight:700;margin:6px 0}
+.pblank .pbr{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;align-items:flex-end}
+.pblank .pbf{display:flex;gap:6px;align-items:flex-end}.pblank .pbf>span{white-space:nowrap;font-weight:600}
+.pblank input{border:0;border-bottom:1px solid #333;padding:2px 4px;font:inherit;background:transparent;min-width:70px}
+.pbtab{border-collapse:collapse;width:100%;min-width:900px;margin:8px 0}
+.pbtab th,.pbtab td{border:1px solid #444;padding:4px 5px;font-size:12px;vertical-align:middle}
+.pbtab th{background:#eef2f6}
+.pbtab input{width:100%;border:0;font:inherit;background:transparent;padding:2px}
+.pbtab td:last-child{white-space:nowrap}
+.pblank .terms{font-size:11.5px;padding-left:22px}
+.pblank .terms li{margin:2px 0}
+#print-root{display:none}
+@media print{
+  body.print-blank>*:not(#print-root){display:none!important}
+  body.print-blank #print-root{display:block}
+  #print-root .pblank{border:0;padding:0;overflow:visible}
+  #print-root .pbtab{min-width:0}
+}
