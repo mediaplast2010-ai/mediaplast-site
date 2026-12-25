@@ -151,9 +151,16 @@ F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change'
   const pick=r.value==='half'?(D.half[0]||''):Object.keys(D.models).find(c=>!D.half.includes(c));
   if(pick){const box=F.querySelector('input[name="pmodel"][value="'+pick+'"]'); if(box) box.checked=true;} calc();
 }));
+function applyLimits(){
+  const code=val('pmodel'); const mm=(D.mins&&D.mins[code])||D.min||[0,0]; const w=F.elements.pw, l=F.elements.pl; if(!w||!l) return;
+  w.min=mm[0]; l.min=mm[1]; w.max=D.max[0]; l.max=D.max[1];
+  if(+w.value<mm[0]) w.value=mm[0]; if(+w.value>D.max[0]) w.value=D.max[0];
+  if(+l.value<mm[1]) l.value=mm[1]; if(+l.value>D.max[1]) l.value=D.max[1];
+}
 F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{
-  const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; calc();
+  const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; applyLimits(); calc();
 }));
+F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change',applyLimits));
 F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
   if(window.mpAddPanel){window.mpAddPanel(Object.assign({},row));}
   const b=ev.currentTarget, t0=b.textContent; b.textContent=F.dataset.lang==='ua'?'✓ Додано в бланк':'✓ Added';
@@ -166,6 +173,7 @@ function openTab(i){tabs.forEach((b,k)=>b.classList.toggle('on',k==i));panes.for
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(+b.dataset.ptab)));
 document.querySelectorAll('a[data-ptab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(+a.dataset.ptab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('a[data-smooth]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const el=document.querySelector(a.dataset.smooth);if(el)el.scrollIntoView({behavior:'smooth'});}));
+applyLimits();
 calc();
 })();
 
