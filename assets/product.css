@@ -112,6 +112,15 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 @media(max-width:860px){.meas{grid-template-columns:1fr}}
 .pconf .seg.pseg span{min-width:82px;max-width:150px}
 .pconf .res input{width:90px}
+.ppcar{margin:0 0 8px;background:var(--bg)}
+.ppcar .c-slide{padding:0;min-height:300px;align-items:center;justify-content:center}
+.ppcar .c-slide a{display:block;width:100%}
+.ppcar .c-slide img{width:100%;max-height:560px;object-fit:contain;display:block;background:#fff;border-radius:8px}
+.plive{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plive a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.plive img{width:100%;height:92px;object-fit:cover;display:block;transition:transform .25s ease-out}
+.plive a:hover img{transform:scale(1.06)}
+@media(max-width:640px){.plive img{height:82px}}
 .pgal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pgal.pg img{height:110px;width:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .ptable{border-collapse:collapse;width:100%;max-width:860px;margin:12px 0;font-size:.95rem}
