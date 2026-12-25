@@ -1,0 +1,104 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3 варіанти блоку з 5 плиток</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#1f2937}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px}
+h1{font-size:1.25rem;margin:0 0 6px}h2{font-size:1.05rem;margin:34px 0 10px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.demo{padding:26px 24px;border-radius:18px}
+/* ---------- icons ---------- */
+.ico{width:54px;height:54px;display:block}
+.ico svg{width:100%;height:100%;display:block}
+@keyframes float3d{0%,100%{transform:perspective(500px) rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:perspective(500px) rotateY(14deg) rotateX(-4deg) translateY(-7px)}}
+@keyframes spinY{0%,100%{transform:perspective(600px) rotateY(-20deg) rotateX(6deg) translateY(0)}50%{transform:perspective(600px) rotateY(20deg) rotateX(-4deg) translateY(-5px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shine{0%{transform:translateX(-130%) skewX(-18deg)}60%,100%{transform:translateX(230%) skewX(-18deg)}}
+@keyframes ring{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* ---------- VARIANT 1: dark glass 3D tiles ---------- */
+.v1{background:radial-gradient(900px 400px at 20% 0%,#123c63,#071826 70%)}
+.v1 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.v1 a{position:relative;display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:20px 18px 18px;border-radius:16px;text-decoration:none;color:#fff;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 18px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  transform:perspective(900px) rotateX(0) translateY(0);transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.v1 a::after{content:"";position:absolute;top:0;bottom:0;left:0;width:46%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 6s ease-in-out infinite;pointer-events:none}
+.v1 a:hover{transform:perspective(900px) rotateX(7deg) translateY(-6px);box-shadow:0 26px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);border-color:rgba(255,255,255,.45)}
+.v1 .ico{width:58px;height:58px;padding:11px;border-radius:15px;background:linear-gradient(145deg,#2a86d1,#0b5fa5);box-shadow:0 10px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5);animation:float3d 5.5s ease-in-out infinite}
+.v1 a:nth-child(2) .ico{background:linear-gradient(145deg,#2fb98a,#0f7a52);animation-delay:.5s}
+.v1 a:nth-child(3) .ico{background:linear-gradient(145deg,#ffb84d,#c9760a);animation-delay:1s}
+.v1 a:nth-child(4) .ico{background:linear-gradient(145deg,#a684ff,#5b37cf);animation-delay:1.5s}
+.v1 a:nth-child(5) .ico{background:linear-gradient(145deg,#ff7a68,#c22a1d);animation-delay:2s}
+.v1 b{font-size:.98rem;line-height:1.25}
+.v1 span.s{font-size:.8rem;color:#a9c6df;line-height:1.3}
+.v1 em{font-style:normal;margin-top:auto;font-size:.82rem;font-weight:700;color:#7fd0ff}
+
+/* ---------- VARIANT 2: light 3D keycaps ---------- */
+.v2{background:#f1f6fb}
+.v2 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.v2 a{--c1:#2f8ada;--c2:#0b5fa5;--sh:#073e69;position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:22px 14px 18px;border-radius:16px;text-decoration:none;color:#1f2937;background:linear-gradient(180deg,#fff,#eef4fa);
+  border:1px solid #dbe5ef;box-shadow:0 7px 0 var(--sh),0 16px 26px rgba(15,35,60,.14),inset 0 1px 0 #fff;
+  transform:translateY(0);transition:transform .18s ease,box-shadow .18s ease}
+.v2 a:hover{transform:translateY(-4px);box-shadow:0 11px 0 var(--sh),0 22px 32px rgba(15,35,60,.2),inset 0 1px 0 #fff}
+.v2 a:active{transform:translateY(4px);box-shadow:0 3px 0 var(--sh),0 8px 14px rgba(15,35,60,.18),inset 0 1px 0 #fff}
+.v2 a:nth-child(2){--c1:#2fb98a;--c2:#0f7a52;--sh:#0a5a3a}
+.v2 a:nth-child(3){--c1:#ffb84d;--c2:#c9760a;--sh:#8c5306}
+.v2 a:nth-child(4){--c1:#a684ff;--c2:#5b37cf;--sh:#3d2492}
+.v2 a:nth-child(5){--c1:#ff7a68;--c2:#c22a1d;--sh:#8a1a10}
+.v2 .ico{width:70px;height:70px;padding:14px;border-radius:50%;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 10px 18px rgba(15,35,60,.28),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.18);animation:bob 3.6s ease-in-out infinite}
+.v2 a .ico svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.v2 a:nth-child(2) .ico{animation-delay:.4s}.v2 a:nth-child(3) .ico{animation-delay:.8s}.v2 a:nth-child(4) .ico{animation-delay:1.2s}.v2 a:nth-child(5) .ico{animation-delay:1.6s}
+.v2 b{font-size:.95rem;line-height:1.25}
+.v2 span.s{font-size:.78rem;color:#64748b;line-height:1.3}
+.v2 em{font-style:normal;margin-top:auto;font-size:.8rem;font-weight:700;color:var(--c2)}
+
+/* ---------- VARIANT 3: isometric cards with orbit ---------- */
+.v3{background:linear-gradient(135deg,#eef5fc,#ffffff 45%,#eef9f3)}
+.v3 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.v3 a{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 18px 18px;border-radius:18px;text-decoration:none;color:#1f2937;background:#fff;border:1px solid #e2eaf2;
+  box-shadow:0 10px 24px rgba(15,35,60,.1);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease}
+.v3 a::before{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(140deg,var(--g1),transparent 55%);opacity:.9;pointer-events:none}
+.v3 a:hover{transform:perspective(900px) rotateY(-6deg) rotateX(5deg) translateY(-6px);box-shadow:0 22px 38px rgba(15,35,60,.18)}
+.v3 a{--g1:rgba(47,138,218,.16);--ac:#0b5fa5}
+.v3 a:nth-child(2){--g1:rgba(47,185,138,.18);--ac:#0f7a52}
+.v3 a:nth-child(3){--g1:rgba(255,184,77,.22);--ac:#c9760a}
+.v3 a:nth-child(4){--g1:rgba(166,132,255,.2);--ac:#5b37cf}
+.v3 a:nth-child(5){--g1:rgba(255,122,104,.2);--ac:#c22a1d}
+.v3 .icw{position:relative;width:74px;height:74px;margin-bottom:6px;display:grid;place-items:center;transform:translateZ(26px)}
+.v3 .icw::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed var(--ac);opacity:.4;animation:ring 14s linear infinite}
+.v3 .ico{width:54px;height:54px;padding:12px;border-radius:16px;background:linear-gradient(150deg,#fff,#f2f6fb);border:1px solid #e2eaf2;box-shadow:0 12px 18px rgba(15,35,60,.16),inset 0 1px 0 #fff;animation:spinY 5s ease-in-out infinite;transform-style:preserve-3d}
+.v3 .ico svg{filter:drop-shadow(0 2px 1px rgba(15,35,60,.18))}
+.v3 b{font-size:.96rem;line-height:1.25;position:relative}
+.v3 span.s{font-size:.78rem;color:#64748b;line-height:1.3;position:relative}
+.v3 em{font-style:normal;margin-top:auto;font-size:.8rem;font-weight:700;color:var(--ac);position:relative}
+@media(max-width:960px){.v1 .row,.v2 .row,.v3 .row{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="wrap">
+<h1>5 плиток замість 4 банерів: три варіанти дизайну</h1>
+<p style="color:#64748b;margin:0">Каталоги · Сертифікати · Інформація для скачування · Партнерська програма · Замовити зразки безкоштовно</p>
+
+<h2>Варіант 1 — темне «скло» з 3D-іконками, що погойдуються та відблиском</h2>
+<div class="demo v1"><div class="row">
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7h7M9 10.5h5"/></svg></div><b>Каталоги</b><span class="s">PDF-каталоги сендвіч-панелей ПВХ, Hi-TEC і дверей</span><em>Завантажити →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.4 2.1L12 11l-1.9 1 .4-2.1L9 8.4l2.1-.3z"/><path d="M8.5 13.8L7 21l5-2.4L17 21l-1.5-7.2"/></svg></div><b>Сертифікати</b><span class="s">Відповідність, якість і гарантія 5 років</span><em>Дивитись →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.5A2 2 0 0 0 6 21h12a2 2 0 0 0 2-2v-1.5"/></svg></div><b>Інформація для скачування</b><span class="s">Цінники, бланки замовлень, інструкції</span><em>Скачати →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5l4-3.5 4 3 4-3 6 5"/><path d="M7 9l-4 4 3 3.5 3-2.5"/><path d="M17 9l4 4-3 3.5-3-2.5"/><path d="M8 5.5h8"/></svg></div><b>Партнерська програма</b><span class="s">Умови співпраці для дилерів і партнерів</span><em>Детальніше →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M3.5 12h17"/><path d="M12 8v11.5"/><path d="M12 8c-1.2-2.6-4.8-3.4-5.4-1.4C6 8 8.8 8 12 8zm0 0c1.2-2.6 4.8-3.4 5.4-1.4C18 8 15.2 8 12 8z"/></svg></div><b>Замовити зразки безкоштовно</b><span class="s">Каталоги, зразки панелей і двері-кут — безкоштовно</span><em>Замовити →</em></a>
+</div></div>
+
+<h2>Варіант 2 — світлі 3D-клавіші (як у меню), іконки піднімаються</h2>
+<div class="demo v2"><div class="row">
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7h7M9 10.5h5"/></svg></div><b>Каталоги</b><span class="s">PDF-каталоги панелей і дверей</span><em>Завантажити →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.4 2.1L12 11l-1.9 1 .4-2.1L9 8.4l2.1-.3z"/><path d="M8.5 13.8L7 21l5-2.4L17 21l-1.5-7.2"/></svg></div><b>Сертифікати</b><span class="s">Відповідність, якість, гарантія 5 років</span><em>Дивитись →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.5A2 2 0 0 0 6 21h12a2 2 0 0 0 2-2v-1.5"/></svg></div><b>Інформація для скачування</b><span class="s">Цінники, бланки, інструкції</span><em>Скачати →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5l4-3.5 4 3 4-3 6 5"/><path d="M7 9l-4 4 3 3.5 3-2.5"/><path d="M17 9l4 4-3 3.5-3-2.5"/><path d="M8 5.5h8"/></svg></div><b>Партнерська програма</b><span class="s">Умови для дилерів і партнерів</span><em>Детальніше →</em></a>
+<a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M3.5 12h17"/><path d="M12 8v11.5"/><path d="M12 8c-1.2-2.6-4.8-3.4-5.4-1.4C6 8 8.8 8 12 8zm0 0c1.2-2.6 4.8-3.4 5.4-1.4C18 8 15.2 8 12 8z"/></svg></div><b>Замовити зразки безкоштовно</b><span class="s">Каталоги, зразки панелей, кут дверей</span><em>Замовити →</em></a>
+</div></div>
+
+<h2>Варіант 3 — ізометричні картки з 3D-іконкою в орбіті та нахилом</h2>
+<div class="demo v3"><div class="row">
+<a href="#"><div class="icw"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0b5fa5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7h7M9 10.5h5"/></svg></div></div><b>Каталоги</b><span class="s">PDF-каталоги панелей і дверей</span><em>Завантажити →</em></a>
+<a href="#"><div class="icw"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0f7a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.4 2.1L12 11l-1.9 1 .4-2.1L9 8.4l2.1-.3z"/><path d="M8.5 13.8L7 21l5-2.4L17 21l-1.5-7.2"/></svg></div></div><b>Сертифікати</b><span class="s">Відповідність, якість, гарантія 5 років</span><em>Дивитись →</em></a>
+<a href="#"><div class="icw"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#c9760a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5v1.5A2 2 0 0 0 6 21h12a2 2 0 0 0 2-2v-1.5"/></svg></div></div><b>Інформація для скачування</b><span class="s">Цінники, бланки, інструкції</span><em>Скачати →</em></a>
+<a href="#"><div class="icw"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#5b37cf" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5l4-3.5 4 3 4-3 6 5"/><path d="M7 9l-4 4 3 3.5 3-2.5"/><path d="M17 9l4 4-3 3.5-3-2.5"/><path d="M8 5.5h8"/></svg></div></div><b>Партнерська програма</b><span class="s">Умови для дилерів і партнерів</span><em>Детальніше →</em></a>
+<a href="#"><div class="icw"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#c22a1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M3.5 12h17"/><path d="M12 8v11.5"/><path d="M12 8c-1.2-2.6-4.8-3.4-5.4-1.4C6 8 8.8 8 12 8zm0 0c1.2-2.6 4.8-3.4 5.4-1.4C18 8 15.2 8 12 8z"/></svg></div></div><b>Замовити зразки безкоштовно</b><span class="s">Каталоги, зразки панелей, кут дверей</span><em>Замовити →</em></a>
+</div></div>
+</div></body></html>
