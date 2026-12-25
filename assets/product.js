@@ -151,6 +151,10 @@ F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change'
   const pick=r.value==='half'?(D.half[0]||''):Object.keys(D.models).find(c=>!D.half.includes(c));
   if(pick){const box=F.querySelector('input[name="pmodel"][value="'+pick+'"]'); if(box) box.checked=true;} calc();
 }));
+function setMain(code){
+  const f=(D.cp||{})[code]; const a=document.querySelector('.prod .prod-img a.pmain'); if(!f||!a) return;
+  const u=(D.pre||'')+f+'.webp'; a.setAttribute('href',u); const im=a.querySelector('img'); if(im){im.src=u;}
+}
 function applyLimits(){
   const code=val('pmodel'); const mm=(D.mins&&D.mins[code])||D.min||[0,0]; const mx=(D.maxs&&D.maxs[code])||D.max||[880,2050];
   const w=F.elements.pw, l=F.elements.pl; if(!w||!l) return;
@@ -159,7 +163,7 @@ function applyLimits(){
   if(+l.value<mm[1]) l.value=mm[1]; if(+l.value>mx[1]) l.value=mx[1];
 }
 F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{
-  const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; applyLimits(); calc();
+  const lf=D.half.includes(r.value)?'half':'single'; const lb=F.querySelector('input[name="pleaf"][value="'+lf+'"]'); if(lb) lb.checked=true; setMain(r.value); applyLimits(); calc();
 }));
 F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change',applyLimits));
 F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
@@ -174,6 +178,7 @@ function openTab(i){tabs.forEach((b,k)=>b.classList.toggle('on',k==i));panes.for
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(+b.dataset.ptab)));
 document.querySelectorAll('a[data-ptab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(+a.dataset.ptab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('a[data-smooth]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const el=document.querySelector(a.dataset.smooth);if(el)el.scrollIntoView({behavior:'smooth'});}));
+setMain(val('pmodel'));
 applyLimits();
 calc();
 })();
