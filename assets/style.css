@@ -111,14 +111,17 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 @media(max-width:1100px){.ptiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.ptiles{grid-template-columns:repeat(2,1fr)}.sform .srow{grid-template-columns:1fr}}
 @media(max-width:420px){.ptiles{grid-template-columns:1fr}}
-.advcard{background:linear-gradient(180deg,#f3f9ff,#e6f1fb);border:1px solid #d2e3f3;box-shadow:none;grid-column:span 3}
-.advcard .card-b{display:block;padding:14px 16px}
-.advcard .card-b h3{font-size:1.04rem;margin:0 0 8px}
-.advcard .ticks{font-size:.92rem;line-height:1.4;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
-.advcard .ticks li{padding:4px 0 4px 22px}
-.advcard .card-b{display:block}
-@media(max-width:1000px){.advcard{grid-column:span 2}}
-@media(max-width:700px){.advcard{grid-column:1/-1}.advcard .ticks{grid-template-columns:1fr 1fr;font-size:.88rem}}
+.bens{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px}
+.bencard{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bencard b{font-size:.95rem;line-height:1.25}
+.bencard>span:last-child{font-size:.82rem;color:var(--mu);line-height:1.35}
+.benico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#2f8ada,#0b5fa5);box-shadow:0 6px 12px rgba(11,95,165,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.benico svg{width:24px;height:24px}
+.benico.g{background:linear-gradient(150deg,#2fb98a,#0f7a52)}
+.benico.o{background:linear-gradient(150deg,#ffb84d,#c9760a)}
+.benico.v{background:linear-gradient(150deg,#a684ff,#5b37cf)}
+.benico.r{background:linear-gradient(150deg,#ff7a68,#c22a1d)}
+@media(max-width:900px){.bens{grid-template-columns:repeat(2,1fr)}}
 /* --- 3D header --- */
 .top-in{flex-direction:column;align-items:stretch;gap:0;min-height:0}
 .top-up{display:flex;align-items:center;gap:14px;min-height:62px}
