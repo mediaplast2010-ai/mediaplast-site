@@ -65,6 +65,11 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .sprice b{font-size:1.1rem;color:var(--acc)}
 .sprice s{color:var(--mu);font-size:.82rem}
 .sprice .disc{background:#fee2e2;color:#b91c1c;font-weight:700;font-size:.76rem;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.nav3d .nav-grp.g4 .nav-sub{left:auto;right:0}
+.nav3d .nav-grp.g4 .nav-b{background:linear-gradient(180deg,#ff6d5c,#cb2c1f);box-shadow:0 4px 0 #8a1a10,0 8px 16px rgba(15,35,60,.2),inset 0 1px 0 rgba(255,255,255,.4)}
+.nav3d .nav-grp.g4 .nav-b:hover{box-shadow:0 7px 0 #8a1a10,0 14px 22px rgba(15,35,60,.26),inset 0 1px 0 rgba(255,255,255,.55)}
+.saletabs .stab{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem;color:var(--tx);text-decoration:none}
+.saletabs .stab.on{background:var(--b);color:#fff;border-color:var(--b)}
 /* --- 3D header --- */
 .top-in{flex-direction:column;align-items:stretch;gap:0;min-height:0}
 .top-up{display:flex;align-items:center;gap:14px;min-height:62px}
