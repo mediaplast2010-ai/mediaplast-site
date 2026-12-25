@@ -1,0 +1,82 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Компактний блок: 3 варіанти</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#1f2937}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
+h1{font-size:1.15rem;margin:0 0 4px}
+h2.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:22px 0 8px}
+.box{background:#f4f8fc;border:1px solid #dbe6f1;border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:1.02rem}
+.box p{margin:0 0 8px;font-size:.92rem;color:#334155}
+.box p:last-child{margin-bottom:0}
+.ticks{list-style:none;padding:0;margin:0;font-size:.9rem}
+.ticks li{padding:3px 0 3px 22px;position:relative}
+.ticks li:before{content:"✓";position:absolute;left:0;color:#1a7fd4;font-weight:700}
+.btn{display:inline-block;padding:7px 14px;border-radius:8px;background:#1a7fd4;color:#fff;text-decoration:none;font-size:.86rem;font-weight:600}
+/* V1: два блоки в одному рядку */
+.v1 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.v1 h3{font-size:.98rem}
+.v1 .ticks{columns:2;column-gap:18px}
+.v1 .ticks li{break-inside:avoid}
+/* V2: короткий текст + згорнутий список */
+.v2 p{max-width:80ch}
+.v2 details{margin-top:10px;border-top:1px solid #dbe6f1;padding-top:8px}
+.v2 summary{cursor:pointer;font-weight:700;font-size:.9rem;color:#1a7fd4}
+.v2 .ticks{margin-top:8px;columns:2;column-gap:20px}
+/* V3: плашки-чіпи */
+.v3 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v3 .chip{background:#fff;border:1px solid #cfe0f0;border-radius:99px;padding:5px 11px;font-size:.82rem;color:#1e3a5f}
+@media(max-width:640px){
+ body{font-size:14px}
+ .wrap{padding:14px 12px}
+ .v1 .grid{grid-template-columns:1fr;gap:6px}
+ .v1 .ticks{columns:2;font-size:.82rem;column-gap:12px}
+ .v1 .btn{display:none}
+ .v2 .ticks{columns:1}
+ .box{padding:14px}
+ .box p{font-size:.88rem}
+}
+</style></head><body>
+<div class="wrap">
+<h1>Перші 2 текстові блоки → 1 компактний блок: 3 варіанти</h1>
+
+<h2 class="lbl">Варіант 1 — один блок, текст + переваги в 2 колонки (моб: текст зверху, переваги 2×4 дрібним)</h2>
+<div class="box v1"><div class="grid">
+ <div><h3>Що таке декоративні сендвіч-панелі</h3>
+  <p>Багатошарове заповнення для вхідних металопластикових і алюмінієвих дверей: два листи твердого ПВХ SIMONA (Німеччина) 1,5 мм з об’ємним візерунком і пінополіуретановий утеплювач. Встановлюється у профіль замість склопакета — Rehau, Veka, WDS, Aluplast, Salamander, KBE, Wintech.</p>
+  <p><a class="btn" href="#">Серії панелей →</a></p></div>
+ <div><h3>Переваги сендвіч панелей ПВХ</h3>
+  <ul class="ticks">
+   <li>Легкі — від 10 кг, два завіси</li><li>Швидкий монтаж у будь-який профіль</li>
+   <li>Вхідні, балконні, міжкімнатні двері</li><li>Товщина 24–48 мм або на замовлення</li>
+   <li>Кольори RAL/Renolit</li><li>Екологічні — без формальдегідів</li>
+   <li>Міцні, волого- та вогнестійкі (Г1)</li><li>Гарантія 5 років · 5 роб. днів · доставка</li>
+  </ul></div>
+</div></div>
+
+<h2 class="lbl">Варіант 2 — короткий текст (2 рядки) + «Переваги» згорнуті (details), за замовчуванням згорнуто</h2>
+<div class="box v2">
+ <h3>Сендвіч-панелі ПВХ</h3>
+ <p>Двошаровий ПВХ SIMONA (Німеччина) 1,5 мм з об’ємним візерунком і пінополіуретановий утеплювач. Монтуються у профіль замість склопакета за 5 робочих днів.</p>
+ <details><summary>Переваги сендвіч панелей ПВХ (8)</summary>
+  <ul class="ticks">
+   <li>Легкі — від 10 кг, два завіси</li><li>Швидкий монтаж у будь-який профіль</li>
+   <li>Вхідні, балконні, міжкімнатні двері</li><li>Товщина 24–48 мм або на замовлення</li>
+   <li>Кольори RAL/Renolit</li><li>Екологічні — без формальдегідів</li>
+   <li>Міцні, волого- та вогнестійкі (Г1)</li><li>Гарантія 5 років · 5 роб. днів · доставка</li>
+  </ul></details>
+</div>
+
+<h2 class="lbl">Варіант 3 — короткий текст + переваги плашками-чіпами (компактно, без списку)</h2>
+<div class="box v3">
+ <h3>Що таке декоративні сендвіч-панелі</h3>
+ <p>Багатошарове заповнення для вхідних дверей: два листи твердого ПВХ SIMONA 1,5 мм з об’ємним візерунком і пінополіуретановий утеплювач. Встановлюється у профіль замість склопакета.</p>
+ <div class="chips">
+  <span class="chip">✓ Легкі — від 10 кг</span><span class="chip">✓ Монтаж у будь-який профіль</span>
+  <span class="chip">✓ Товщина 24–48 мм</span><span class="chip">✓ Кольори RAL/Renolit</span>
+  <span class="chip">✓ Екологічні</span><span class="chip">✓ Міцні та вологостійкі</span>
+  <span class="chip">✓ Вогнестійкість Г1</span><span class="chip">✓ Гарантія 5 років</span>
+ </div>
+ <p style="margin-top:10px"><a class="btn" href="#">Серії панелей →</a></p>
+</div>
+</div></body></html>
