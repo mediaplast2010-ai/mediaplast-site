@@ -111,12 +111,14 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 @media(max-width:1100px){.ptiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.ptiles{grid-template-columns:repeat(2,1fr)}.sform .srow{grid-template-columns:1fr}}
 @media(max-width:420px){.ptiles{grid-template-columns:1fr}}
-.advcard{background:linear-gradient(180deg,#f3f9ff,#e6f1fb);border:1px solid #d2e3f3;box-shadow:none}
-.advcard .card-b{padding-top:12px}
-.advcard .card-b h3{font-size:.98rem;margin:0 0 6px}
-.advcard .ticks{font-size:.8rem;line-height:1.32}
-.advcard .ticks li{padding:3px 0 3px 20px}
-@media(max-width:600px){.advcard .ticks{font-size:.86rem}}
+.advcard{background:linear-gradient(180deg,#f3f9ff,#e6f1fb);border:1px solid #d2e3f3;box-shadow:none;grid-column:span 3}
+.advcard .card-b{display:block;padding:14px 16px}
+.advcard .card-b h3{font-size:1.04rem;margin:0 0 8px}
+.advcard .ticks{font-size:.92rem;line-height:1.4;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+.advcard .ticks li{padding:4px 0 4px 22px}
+.advcard .card-b{display:block}
+@media(max-width:1000px){.advcard{grid-column:span 2}}
+@media(max-width:700px){.advcard{grid-column:1/-1}.advcard .ticks{grid-template-columns:1fr 1fr;font-size:.88rem}}
 /* --- 3D header --- */
 .top-in{flex-direction:column;align-items:stretch;gap:0;min-height:0}
 .top-up{display:flex;align-items:center;gap:14px;min-height:62px}
