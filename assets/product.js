@@ -149,6 +149,7 @@ function calc(){
        variant:(variant==='one'?'1 стор.':'2 стор.')};
 }
 F.addEventListener('change',calc); F.addEventListener('input',calc);
+F.addEventListener('change',setColorPhoto);
 F.querySelectorAll('input[name="pthick"]').forEach(r=>r.addEventListener('change',()=>{F.elements.pthick_other.style.display=r.value==='other'?'':'none';calc();}));
 F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change',()=>{
   const pick=r.value==='half'?(D.half[0]||''):Object.keys(D.models).find(c=>!D.half.includes(c));
@@ -157,6 +158,14 @@ F.querySelectorAll('input[name="pleaf"]').forEach(r=>r.addEventListener('change'
 function setMain(code){
   const f=(D.cp||{})[code]; const a=document.querySelector('.prod .prod-img a.pmain'); if(!f||!a) return;
   const u=(D.pre||'')+f+'.webp'; a.setAttribute('href',u); const im=a.querySelector('img'); if(im){im.src=u;}
+}
+function setColorPhoto(){
+  const a=document.querySelector('.prod .prod-img a.pmain'); if(!a||!D.ib) return;
+  const im=a.querySelector('img'); if(!im) return;
+  const base=(D.pre||'')+D.ib+'.webp', c=val('pcolor')||'white';
+  const u=(c==='white')?base:(D.pre||'')+D.ib+'-'+c+'.webp';
+  im.onerror=()=>{im.onerror=null;im.src=base;a.setAttribute('href',base);};
+  im.src=u; a.setAttribute('href',u);
 }
 function applyLimits(){
   const code=val('pmodel'); const mm=(D.mins&&D.mins[code])||D.min||[0,0]; const mx=(D.maxs&&D.maxs[code])||D.max||[880,2050];
@@ -182,6 +191,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>openTab(+b.dataset.ptab)));
 document.querySelectorAll('a[data-ptab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(+a.dataset.ptab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('a[data-smooth]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const el=document.querySelector(a.dataset.smooth);if(el)el.scrollIntoView({behavior:'smooth'});}));
 setMain(val('pmodel'));
+setColorPhoto();
 applyLimits();
 calc();
 })();
@@ -286,6 +296,14 @@ function glassChips(){
   const cur=F.querySelector('input[name="pglass"]:checked');
   if((!cur||cur.disabled)&&firstAvail) firstAvail.checked=true;
 }
+function setColorPhoto(){
+  const a=document.querySelector('.prod .prod-img a.pmain'); if(!a||!D.ib) return;
+  const im=a.querySelector('img'); if(!im) return;
+  const base=(D.pre||'')+D.ib+'.webp', c=val('pcolor')||'white';
+  const u=(c==='white')?base:(D.pre||'')+D.ib+'-'+c+'.webp';
+  im.onerror=()=>{im.onerror=null;im.src=base;a.setAttribute('href',base);};
+  im.src=u; a.setAttribute('href',u);
+}
 function applyLimits(){
   const w=F.elements.pw, l=F.elements.pl; if(!w||!l) return;
   const mn=D.min||[100,500], mx=(val('pcolor')==='antracit'?D.animax:D.max)||[950,2150];
@@ -314,7 +332,7 @@ function calc(){
 F.addEventListener('change',calc); F.addEventListener('input',calc);
 F.querySelectorAll('input[name="pthick"]').forEach(r=>r.addEventListener('change',()=>{F.elements.pthick_other.style.display=r.value==='other'?'':'none';calc();}));
 F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{glassChips();applyLimits();calc();}));
-F.querySelectorAll('input[name="pcolor"]').forEach(r=>r.addEventListener('change',()=>{applyLimits();calc();}));
+F.querySelectorAll('input[name="pcolor"]').forEach(r=>r.addEventListener('change',()=>{setColorPhoto();applyLimits();calc();}));
 F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
   if(window.mpAddPanel){window.mpAddPanel(Object.assign({},row));}
   const b=ev.currentTarget, t0=b.textContent; b.textContent=F.dataset.lang==='ua'?'✓ Додано в бланк':'✓ Added';
@@ -325,7 +343,7 @@ const tabs=[...document.querySelectorAll('.ptabs .tabs [data-ptab]')], panes=[..
 function openTab(i){tabs.forEach((b,k)=>b.classList.toggle('on',k==i));panes.forEach((p,k)=>p.classList.toggle('on',k==i));}
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(+b.dataset.ptab)));
 document.querySelectorAll('a[data-ptab]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openTab(+a.dataset.ptab);document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});}));
-glassChips(); applyLimits(); calc();
+glassChips(); setColorPhoto(); applyLimits(); calc();
 })();
 
 (function(){
