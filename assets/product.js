@@ -159,7 +159,7 @@ F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
   const b=ev.currentTarget, t0=b.textContent; b.textContent=F.dataset.lang==='ua'?'✓ Додано в бланк':'✓ Added';
   setTimeout(()=>b.textContent=t0,1600);
   document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});
-  document.querySelectorAll('.ptabs .tabs [data-ptab]')[4].click();});
+  document.querySelectorAll('.ptabs .tabs [data-ptab]')[5].click();});
 // tabs
 const tabs=[...document.querySelectorAll('.ptabs .tabs [data-ptab]')], panes=[...document.querySelectorAll('.ptabs .pane')];
 function openTab(i){tabs.forEach((b,k)=>b.classList.toggle('on',k==i));panes.forEach((p,k)=>p.classList.toggle('on',k==i));}
