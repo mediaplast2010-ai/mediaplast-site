@@ -112,6 +112,8 @@ fieldset{border:1px solid #dbe3ea;border-radius:10px;padding:12px 14px;display:f
 @media(max-width:860px){.meas{grid-template-columns:1fr}}
 .pconf .seg.pseg span{min-width:82px;max-width:150px}
 .pconf .res input{width:90px}
+.pmain{display:block;margin-bottom:10px}
+.pmain img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
 .ppcar{margin:0 0 8px;background:var(--bg)}
 .ppcar .c-slide{padding:0;min-height:300px;align-items:center;justify-content:center}
 .ppcar .c-slide a{display:block;width:100%}
