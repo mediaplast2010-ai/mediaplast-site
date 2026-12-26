@@ -169,6 +169,15 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .top-r{display:flex;gap:12px;align-items:center;white-space:nowrap}
 .top-r .tel{display:inline;font-weight:700;color:var(--tx);text-decoration:none;font-size:.95rem}
 .top-r .lang{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:600;text-decoration:none;background:#fff}
+.top-r .soc{display:flex;gap:6px;align-items:center}
+.top-r .soc a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.top-r .soc a svg{width:15px;height:15px;fill:currentColor}
+.top-r .soc a.soc-yt{background:#e5322d}.top-r .soc a.soc-fb{background:#1877f2}
+.top-r .soc a.soc-ig{background:radial-gradient(circle at 28% 110%,#fdf497 0%,#fd5949 45%,#d6249f 62%,#285AEB 95%)}
+.top-r .soc a:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(15,40,80,.22)}
+.top-r .tels{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.top-r .tel2{font-size:.82rem;font-weight:600;opacity:.8}
+@media(max-width:760px){.top-r .soc a{width:25px;height:25px}.top-r .soc a svg{width:13px;height:13px}}
 .nav.nav3d{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;flex:initial;padding:6px 0 12px;position:static;background:none;border:0;box-shadow:none}
 .nav3d>a,.nav3d .nav-b{--c1:#4a9fe0;--c2:#0b5fa5;--sh:#073e69;position:relative;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:0;cursor:pointer;font:inherit;font-size:.86rem;font-weight:600;line-height:1.2;color:#fff;padding:10px 15px;border-radius:12px;text-decoration:none;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 4px 0 var(--sh),0 8px 16px rgba(15,35,60,.2),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
 .nav3d>a:hover,.nav3d .nav-b:hover,.nav3d .nav-grp.open .nav-b{color:#fff;transform:perspective(600px) translateY(-3px) rotateX(8deg);box-shadow:0 7px 0 var(--sh),0 14px 22px rgba(15,35,60,.26),inset 0 1px 0 rgba(255,255,255,.55);filter:saturate(1.08)}
