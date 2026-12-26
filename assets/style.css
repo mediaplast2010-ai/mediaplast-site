@@ -145,6 +145,8 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .how-media img{-webkit-user-drag:none}
 @media(max-width:900px){.how-steps{display:flex;overflow-x:auto;gap:12px;padding-bottom:6px}.how-steps:before{display:none}.how-step{min-width:118px}
 .how-stage{grid-template-columns:1fr}.how-copy{order:-1}.how-media{aspect-ratio:16/10}}
+.ct-route-btn{display:inline-flex;align-items:center;gap:9px}
+.ct-route-btn .ic{width:18px;height:18px}
 .ct-msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
 .ct-msg{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(11,60,110,.07);text-decoration:none;color:var(--txt);transition:.18s}
 .ct-msg:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,60,110,.14)}
