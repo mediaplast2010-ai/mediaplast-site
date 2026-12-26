@@ -206,3 +206,26 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
  .nav3d .nav-sub{position:static;border:0;box-shadow:none;padding:6px 0 0;border-radius:0;align-items:center;width:100%}
 }
 @media(max-width:560px){.top-r .tel{display:none}}
+/* ---------- «Де застосовують» карусель (3 колонки) ---------- */
+.usec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.usec-head h2{margin:0}
+.usec-arrows{display:flex;gap:8px}
+.usec-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1;color:var(--b)}
+.usec-arrows button:hover{background:#eff6fd}
+.usec-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.usec-track::-webkit-scrollbar{display:none}
+.usec-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#f6fafe,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.usec-num{position:absolute;top:12px;left:12px;z-index:2;font-style:normal;font-weight:800;font-size:.78rem;background:var(--b);color:#fff;border-radius:99px;padding:4px 9px}
+.usec-img{aspect-ratio:16/10;overflow:hidden;background:#eef2f7}
+.usec-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.usec-card:hover .usec-img img{transform:scale(1.05)}
+.usec-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.usec-body h3{margin:0;font-size:1.06rem;line-height:1.25}
+.usec-body p{margin:0;font-size:.88rem;color:#475569}
+.usec-more{margin-top:auto;font-size:.85rem;font-weight:600;color:var(--b);text-decoration:none}
+.usec-more:hover{text-decoration:underline}
+.usec progress{display:block;width:100%;height:4px;appearance:none;-webkit-appearance:none;border:0;margin-top:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.usec progress::-webkit-progress-bar{background:#e2e8f0;border-radius:99px}
+.usec progress::-webkit-progress-value{background:var(--b);border-radius:99px}
+.usec progress::-moz-progress-bar{background:var(--b);border-radius:99px}
+@media(max-width:860px){.usec-card{flex:0 0 84%}.usec-head h2{font-size:1.2rem}}
