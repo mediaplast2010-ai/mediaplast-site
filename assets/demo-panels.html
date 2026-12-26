@@ -21,8 +21,9 @@ h1.pg{font-size:1.15rem;margin:0 0 4px}
 .v1 li{display:flex;gap:10px;align-items:center;font-size:.92rem}
 .v1 .cta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 /* --- V2 full-bleed video hero --- */
-.v2{position:relative;border-radius:18px;overflow:hidden;min-height:430px;display:flex;align-items:center}
-.v2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.v2{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;min-height:430px;display:flex;align-items:center;background:#041626}
+.v2 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none}
+@media(max-width:900px){.v2{aspect-ratio:auto;min-height:520px}}
 .v2 .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,22,40,.92) 0%,rgba(4,22,40,.72) 45%,rgba(4,22,40,.15) 100%);z-index:1}
 .v2 .tx{position:relative;z-index:2;padding:30px 32px;max-width:640px;color:#fff}
 .v2 h2{font-size:1.7rem;line-height:1.18;margin:0 0 10px}
@@ -65,7 +66,7 @@ h1.pg{font-size:1.15rem;margin:0 0 4px}
 <!-- ================= V2 ================= -->
 <h2 class="lbl">Варіант 2 — Відео на весь екран (hero) з темним градієнтом</h2>
 <div class="v2">
- <video autoplay muted loop playsinline preload="metadata" poster="video/pan-dveri-poster.jpg"><source src="video/pan-dveri.mp4" type="video/mp4"></video>
+ <iframe src="https://www.youtube-nocookie.com/embed/03Mw27c3B6o?autoplay=1&mute=1&loop=1&playlist=03Mw27c3B6o&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="Сендвіч-панелі ПВХ — Медіа-Пласт" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
  <div class="ov"></div>
  <div class="tx">
   <h2>Вхідні ПВХ-двері з сендвіч-панелями для приватних будинків</h2>
