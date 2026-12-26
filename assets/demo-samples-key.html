@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квадратна клавіша «Отримати зразки безкоштовно» — 3 варіанти</title>
+<style>
+*{box-sizing:border-box}
+:root{--b:#0b5fa5;--b2:#0a4a80;--acc:#16a34a;--tx:#1f2937;--mu:#6b7280;--bg:#f5f8fb;--line:#e5e7eb}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+h1.pg{font-size:1.12rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.9rem;margin:0 0 10px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);font-weight:800;margin:30px 0 10px}
+/* мок першого блоку розділу */
+.phead{background:var(--bg);border-bottom:1px solid var(--line);padding:34px 0}
+.phead .in{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:28px;align-items:flex-end}
+.phead h2{margin:0 0 10px;font-size:1.95rem;line-height:1.15}
+.phead p{margin:0;color:var(--mu);font-size:1rem;max-width:760px}
+.pcol{flex:1 1 auto;min-width:0}
+.kcol{flex:0 0 auto}
+
+/* спільне для клавіші */
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:222px;aspect-ratio:1/1;
+     border-radius:20px;text-align:center;text-decoration:none;padding:18px;font-weight:800;text-transform:uppercase;
+     letter-spacing:.02em;line-height:1.15;font-size:.95rem;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer;border:0}
+.key svg{width:46px;height:46px;flex:0 0 auto}
+.key:hover{transform:translateY(-3px)}
+.key:focus-visible{outline:3px solid #0b5fa5;outline-offset:3px}
+.key .sub{font-weight:600;text-transform:none;letter-spacing:0;font-size:.76rem;opacity:.85}
+.key .tag{position:absolute;top:14px;right:14px;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
+
+/* V1 — синій градієнт */
+.k1{position:relative;background:linear-gradient(150deg,#0f6fc0,#0b5fa5 55%,#0a4a80);color:#fff;box-shadow:0 14px 28px rgba(11,95,165,.28)}
+.k1:hover{box-shadow:0 20px 36px rgba(11,95,165,.38)}
+.k1 .tag{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.k1:hover svg{transform:scale(1.06)}
+
+/* V2 — біла з обводкою і 3D-гранню */
+.k2{position:relative;background:#fff;color:var(--b);border:2px solid var(--b);box-shadow:0 6px 0 #c7ddf2,0 12px 24px rgba(11,60,110,.12)}
+.k2:hover{background:#f2f8ff;box-shadow:0 4px 0 #c7ddf2,0 16px 26px rgba(11,60,110,.18);transform:translateY(-1px)}
+.k2 .ico{width:64px;height:64px;border-radius:16px;background:#e6f1fc;display:grid;place-items:center}
+.k2 svg{width:36px;height:36px;color:var(--b)}
+
+/* V3 — зелений акцент */
+.k3{position:relative;background:linear-gradient(150deg,#1cb15a,#16a34a 55%,#0e8440);color:#fff;box-shadow:0 14px 28px rgba(22,163,74,.28)}
+.k3:hover{box-shadow:0 20px 36px rgba(22,163,74,.4)}
+.k3 .ico{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;border:1px solid rgba(255,255,255,.35)}
+.k3 svg{width:36px;height:36px}
+.k3 .tag{display:none}
+
+@media(max-width:820px){
+ .phead .in{flex-direction:column;align-items:flex-start;gap:16px}
+ .phead h2{font-size:1.5rem}
+ .key{width:100%;max-width:250px;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;padding:16px 18px;border-radius:18px}
+ .key svg{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="pg">Перший блок розділу: замість кнопки «Отримати ціну» — велика квадратна клавіша «ОТРИМАТИ ЗРАЗКИ БЕЗКОШТОВНО»</h1>
+<p class="note">Клавіша стоїть справа в кінці тексту (вирівняна по низу ліда) і веде на форму замовлення зразків — <b>/samples/</b>. Нижче 3 варіанти оформлення; на мобільних клавіша стає горизонтальною плашкою на всю ширину (до 250 px).</p>
+
+<!-- ===== V1 ===== -->
+<h2 class="lbl">Варіант 1 — синій градієнт (у стилі кнопок сайту) з тегом «0 грн»</h2>
+<section class="phead">
+  <div class="in">
+    <div class="pcol">
+      <h2>Медичні двері ПВХ для лікарень і клінік</h2>
+      <p>Легкі, міцні та вологостійкі двері з антибактеріальною поверхнею, що витримують щоденну обробку дезінфікуючими засобами. Поставляються готовим дверним блоком — коробка, петлі, замок, ручка вже змонтовані.</p>
+    </div>
+    <div class="kcol">
+      <a class="key k1" href="#samples" aria-label="Отримати зразки безкоштовно">
+        <span class="tag">0 грн</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"/><path d="M8 6.1l8.5 4.2"/></svg>
+        <span>Отримати зразки<br>безкоштовно</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== V2 ===== -->
+<h2 class="lbl">Варіант 2 — біла «клавіша» з 3D-гранню (як 5 плиток у сендвіч-панелях)</h2>
+<section class="phead">
+  <div class="in">
+    <div class="pcol">
+      <h2>Медичні двері ПВХ для лікарень і клінік</h2>
+      <p>Легкі, міцні та вологостійкі двері з антибактеріальною поверхнею, що витримують щоденну обробку дезінфікуючими засобами. Поставляються готовим дверним блоком — коробка, петлі, замок, ручка вже змонтовані.</p>
+    </div>
+    <div class="kcol">
+      <a class="key k2" href="#samples" aria-label="Отримати зразки безкоштовно">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"/><path d="M8 6.1l8.5 4.2"/></svg></span>
+        <span>Отримати зразки<br>безкоштовно</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== V3 ===== -->
+<h2 class="lbl">Варіант 3 — зелений акцент + підпис «доставка Новою поштою»</h2>
+<section class="phead">
+  <div class="in">
+    <div class="pcol">
+      <h2>Медичні двері ПВХ для лікарень і клінік</h2>
+      <p>Легкі, міцні та вологостійкі двері з антибактеріальною поверхнею, що витримують щоденну обробку дезінфікуючими засобами. Поставляються готовим дверним блоком — коробка, петлі, замок, ручка вже змонтовані.</p>
+    </div>
+    <div class="kcol">
+      <a class="key k3" href="#samples" aria-label="Отримати зразки безкоштовно">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"/><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"/><path d="M8 6.1l8.5 4.2"/></svg></span>
+        <span>Отримати зразки<br>безкоштовно</span>
+        <span class="sub">доставка Новою поштою</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
