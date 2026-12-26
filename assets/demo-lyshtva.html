@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лиштва для дверей — 3 варіанти сторінки (демо)</title>
+<style>
+*{box-sizing:border-box}
+:root{--b:#0b5fa5;--b2:#0a4a80;--acc:#16a34a;--tx:#1f2937;--mu:#6b7280;--bg:#f5f8fb;--line:#e5e7eb;--r:12px}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 70px}
+.pg{font-size:1.1rem;margin:6px 0 2px}
+.note{color:var(--mu);font-size:.9rem;margin:0 0 8px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);font-weight:800;margin:34px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;border:0;font-size:.95rem;cursor:pointer}
+.btn:hover{background:var(--b2)}
+.btn-gh{background:#fff;color:var(--b);border:2px solid var(--b)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 26px rgba(11,60,110,.06)}
+
+/* ============ V1 — класична сторінка товару ============ */
+.v1{}
+.v1-hero{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;align-items:center;padding:26px}
+.v1-hero h1{margin:0 0 10px;font-size:2rem;line-height:1.15}
+.v1-hero .lead{color:var(--mu);margin:0 0 16px;font-size:1rem}
+.v1-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.v1-facts li{position:relative;padding-left:28px;font-size:.9rem}
+.v1-facts li:before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#e3f0fb;border:2px solid var(--b)}
+.v1-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.v1-cta .price{font-weight:800;font-size:1.25rem;color:var(--b);margin-right:6px}
+.v1-cta .price small{font-weight:600;color:var(--mu);font-size:.72rem;display:block}
+.v1-photo{background:linear-gradient(160deg,#eaf3fd,#fff 60%);border-radius:16px;padding:18px;display:grid;place-items:center;border:1px solid var(--line)}
+.v1-photo img{max-height:420px;width:auto;object-fit:contain}
+.v1-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.v1-c{overflow:hidden;text-align:center;padding-bottom:14px}
+.v1-c img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.v1-c b{display:block;margin:10px 0 2px}
+.v1-c small{color:var(--mu);font-size:.78rem;display:block}
+.v1-c .p{font-weight:800;color:var(--b);margin-top:6px}
+.v1-kit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.v1-kit .card{padding:18px 20px}
+.v1-kit h3{margin:0 0 8px;font-size:1.05rem}
+.v1-kit ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.v1-kit li{position:relative;padding-left:24px;font-size:.9rem;color:#374151}
+.v1-kit li:before{content:"✓";position:absolute;left:0;color:var(--b);font-weight:800}
+.v1-adv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.v1-adv .card{padding:16px}
+.v1-adv b{display:block;font-size:.98rem;margin-bottom:4px}
+.v1-adv span{font-size:.85rem;color:var(--mu)}
+
+/* ============ V2 — «картки товару» ============ */
+.v2-head h1{margin:0 0 8px;font-size:1.8rem}
+.v2-head p{margin:0;color:var(--mu);max-width:820px}
+.v2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.v2-t{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.v2-t img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
+.v2-t .b{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.v2-t b{font-size:.95rem}
+.v2-t small{color:var(--mu);font-size:.76rem}
+.v2-t .p{font-weight:800;color:var(--b);font-size:1.15rem;margin-top:auto;padding-top:6px}
+.v2-t .p em{font-style:normal;font-weight:600;color:var(--mu);font-size:.72rem;display:block}
+.v2-tab{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px;font-size:.9rem}
+.v2-tab th,.v2-tab td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.v2-tab th{width:38%;background:#f1f7fd;font-weight:700;color:#0b4f89}
+.v2-tab tr:last-child th,.v2-tab tr:last-child td{border-bottom:0}
+.v2-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.v2-two .card{padding:18px 20px}
+.v2-two h3{margin:0 0 6px;font-size:1rem}
+.v2-two p{margin:0 0 8px;color:var(--mu);font-size:.88rem}
+.v2-two ul{margin:0;padding-left:18px;font-size:.9rem;color:#374151}
+
+/* ============ V3 — банер ============ */
+.v3-ban{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,#0a3f73,#0b5fa5 45%,#16a34a);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:26px 28px}
+.v3-ban:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.09)}
+.v3-ban h1{margin:0 0 10px;font-size:2.05rem;line-height:1.1}
+.v3-ban p{margin:0 0 18px;opacity:.92;font-size:.98rem;max-width:560px}
+.v3-ban .ph{position:relative;z-index:2;display:grid;place-items:center}
+.v3-ban .ph img{max-height:330px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.35));border-radius:12px;background:#fff;padding:8px}
+.v3-pills{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px;padding:0;list-style:none}
+.v3-pills li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;backdrop-filter:blur(4px)}
+.v3-ban .btn{background:#fff;color:var(--b)}
+.v3-ban .btn.gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.v3-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.v3-sw .card{padding:14px;text-align:center}
+.v3-sw .dot{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 6px 14px rgba(11,60,110,.14)}
+.v3-sw b{font-size:.86rem;display:block}
+.v3-sw small{font-size:.72rem;color:var(--mu);display:block;min-height:28px}
+.v3-sw .pr{font-weight:800;color:var(--b);font-size:.95rem;margin-top:6px}
+.v3-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.v3-row .card{padding:18px 20px}
+.v3-row h3{margin:0 0 8px;font-size:1.02rem}
+.v3-row ul{margin:0;padding-left:18px;font-size:.9rem;color:#374151}
+@media(max-width:900px){
+.v1-hero,.v3-ban,.v3-row,.v1-kit,.v2-two{grid-template-columns:1fr}
+.v1-cols,.v2-grid{grid-template-columns:1fr 1fr}
+.v1-adv{grid-template-columns:1fr 1fr}
+.v3-sw{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:560px){.v1-cols,.v2-grid,.v3-sw{grid-template-columns:1fr 1fr}.v1-adv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="pg">Лиштва (налічник) для дверей — 3 варіанти сторінки</h1>
+<p class="note">Дані з mediaplast.com.ua/lyshtva-dlya-dverej: МДФ + ламінація ПП/ПВХ/АБС, обладнання DUSPOHL (Німеччина), декори: білий RAL 9016, золотий дуб 2178001-167, махагон 2097013-167, венге, натуральний дуб; розмір 65 × 2200 мм; 288 грн/шт; складська програма та знижки; зразки безкоштовно.</p>
+
+<!-- ================= V1 ================= -->
+<h2 class="lbl">Варіант 1 — класична сторінка товару: hero-двоколонка + 3 кольори + комплекти + переваги</h2>
+<section class="v1">
+  <div class="card v1-hero">
+    <div>
+      <h1>Лиштва (налічник) для дверей</h1>
+      <p class="lead">Власне виробництво Медіа-Пласт Україна: МДФ із ламінацією ПП, ПВХ та АБС-плівками німецьких виробників на клей-розплав. Готові декори на складі та ламінація будь-якої конфігурації під замовлення.</p>
+      <ul class="v1-facts">
+        <li>Розмір рейки 65 × 2200 мм</li>
+        <li>Обладнання DUSPOHL (Німеччина)</li>
+        <li>Стійкість до тертя та вологи</li>
+        <li>Зразки — безкоштовно</li>
+      </ul>
+      <div class="v1-cta">
+        <span class="price">288 грн<small>за штуку</small></span>
+        <a class="btn" href="#order">Замовити лиштву</a>
+        <a class="btn btn-gh" href="#samples">Отримати зразки</a>
+      </div>
+    </div>
+    <div class="v1-photo"><img src="img/lyshtva-white.webp" alt="Лиштва для дверей 65×2200 мм, біла" width="600" height="600"></div>
+  </div>
+
+  <div class="v1-cols">
+    <div class="card v1-c"><img src="img/lyshtva-white.webp" alt="Біла лиштва"><b>Білий</b><small>RAL 9016</small><div class="p">288 грн</div></div>
+    <div class="card v1-c"><img src="img/lyshtva-oak.webp" alt="Золотий дуб"><b>Золотий дуб</b><small>RENOLIT 2178001-167</small><div class="p">288 грн</div></div>
+    <div class="card v1-c"><img src="img/lyshtva-mahagon.webp" alt="Махагон"><b>Махагон</b><small>RENOLIT 2097013-167</small><div class="p">288 грн</div></div>
+  </div>
+
+  <div class="v1-kit">
+    <div class="card">
+      <h3>Малий комплект — для одностулкових дверей</h3>
+      <ul>
+        <li>2 рейки 2200 мм × 65 мм (на одну сторону)</li>
+        <li>1 рейка 1100 мм × 65 мм</li>
+        <li>Комплект на одну сторону прорізу</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Великий комплект — для двостулкових дверей</h3>
+      <ul>
+        <li>3 рейки 2200 мм × 65 мм (на одну сторону)</li>
+        <li>Підрізка в розмір на місці монтажу</li>
+        <li>Комплект на одну сторону прорізу</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="v1-adv">
+    <div class="card"><b>МДФ + німецькі плівки</b><span>ПП, ПВХ, АБС на клей-розплав — стійкі до механічних і атмосферних впливів.</span></div>
+    <div class="card"><b>DUSPOHL</b><span>Лінія виготовлення погонажу на німецькому обладнанні.</span></div>
+    <div class="card"><b>5 декорів на складі</b><span>Золотий дуб, махагон, венге, натуральний дуб, білий — і будь-який інший під замовлення.</span></div>
+    <div class="card"><b>Складська програма</b><span>Система знижок для оптових і повторних замовлень, зразки безкоштовно.</span></div>
+  </div>
+</section>
+
+<!-- ================= V2 ================= -->
+<h2 class="lbl">Варіант 2 — «магазин»: картки товару з ціною, таблиця характеристик, комплекти</h2>
+<section class="v2">
+  <div class="v2-head">
+    <h1>Лиштва для дверей 65 × 2200 мм</h1>
+    <p>Виробляємо самі: МДФ, ламінований ПП, ПВХ та АБС-плівками німецьких постачальників на обладнанні DUSPOHL. Колір у наявності на складі. Під замовлення — інші декори та погонаж будь-якої конфігурації.</p>
+  </div>
+  <div class="v2-grid">
+    <div class="card v2-t"><img src="img/lyshtva-white.webp" alt="Білий"><div class="b"><b>Лиштва 65×2200, білий</b><small>RAL 9016 · в наявності</small><div class="p">288 грн<em>за штуку</em></div></div></div>
+    <div class="card v2-t"><img src="img/lyshtva-oak.webp" alt="Золотий дуб"><div class="b"><b>Лиштва 65×2200, золотий дуб</b><small>RENOLIT 2178001-167 · в наявності</small><div class="p">288 грн<em>за штуку</em></div></div></div>
+    <div class="card v2-t"><img src="img/lyshtva-mahagon.webp" alt="Махагон"><div class="b"><b>Лиштва 65×2200, махагон</b><small>RENOLIT 2097013-167 · в наявності</small><div class="p">288 грн<em>за штуку</em></div></div></div>
+  </div>
+
+  <table class="v2-tab card">
+    <tr><th>Розмір</th><td>65 × 2200 мм (ширина × довжина)</td></tr>
+    <tr><th>Матеріал</th><td>МДФ + ламінація ПП (поліпропілен), ПВХ, АБС — клей-розплав</td></tr>
+    <tr><th>Обладнання</th><td>Німецька лінія DUSPOHL</td></tr>
+    <tr><th>Декори на складі</th><td>Білий (RAL 9016), золотий дуб (2178001-167), махагон (2097013-167), венге, натуральний дуб</td></tr>
+    <tr><th>Під замовлення</th><td>Ламінація іншими декорами, погонажні вироби будь-якої конфігурації</td></tr>
+    <tr><th>Ціна</th><td><b>288 грн</b> / шт · складська програма та система знижок</td></tr>
+    <tr><th>Зразки</th><td>Надаються безкоштовно</td></tr>
+  </table>
+
+  <div class="v2-two">
+    <div class="card">
+      <h3>Малий комплект · одностулкові двері</h3>
+      <p>На одну сторону дверного прорізу:</p>
+      <ul><li>2 рейки 2200 × 65 мм</li><li>1 рейка 1100 × 65 мм</li></ul>
+    </div>
+    <div class="card">
+      <h3>Великий комплект · двостулкові двері</h3>
+      <p>На одну сторону дверного прорізу:</p>
+      <ul><li>3 рейки 2200 × 65 мм</li><li>колір у тон полотна або контрастний</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V3 ================= -->
+<h2 class="lbl">Варіант 3 — акцентний банер: градієнт, фото, пігулки-факти, свотчі кольорів</h2>
+<section class="v3">
+  <div class="v3-ban">
+    <div>
+      <h1>Лиштва, яка тримає вигляд роками</h1>
+      <p>МДФ із ламінацією німецькими ПП/ПВХ/АБС-плівками на клей-розплав — стійка до подряпин, чищення й вологи. Виготовлено на DUSPOHL, з власного складу в Лужанах.</p>
+      <ul class="v3-pills">
+        <li>65 × 2200 мм</li>
+        <li>288 грн / шт</li>
+        <li>5 декорів на складі</li>
+        <li>Зразки безкоштовно</li>
+        <li>Знижки за обсяг</li>
+      </ul>
+      <div class="v1-cta">
+        <a class="btn" href="#order">Підібрати колір</a>
+        <a class="btn gh" href="#samples">Замовити зразок</a>
+      </div>
+    </div>
+    <div class="ph"><img src="img/lyshtva-oak.webp" alt="Лиштва золотий дуб" width="600" height="600"></div>
+  </div>
+
+  <div class="v3-sw">
+    <div class="card"><div class="dot" style="background:#fff"></div><b>Білий</b><small>RAL 9016</small><div class="pr">288 грн</div></div>
+    <div class="card"><div class="dot" style="background:#c9963f"></div><b>Золотий дуб</b><small>2178001-167</small><div class="pr">288 грн</div></div>
+    <div class="card"><div class="dot" style="background:#6b3a2a"></div><b>Махагон</b><small>2097013-167</small><div class="pr">288 грн</div></div>
+    <div class="card"><div class="dot" style="background:#4a3327"></div><b>Венге</b><small>під замовлення</small><div class="pr">288 грн</div></div>
+    <div class="card"><div class="dot" style="background:#c8a35e"></div><b>Натуральний дуб</b><small>під замовлення</small><div class="pr">288 грн</div></div>
+  </div>
+
+  <div class="v3-row">
+    <div class="card">
+      <h3>Комплекти (на одну сторону прорізу)</h3>
+      <ul>
+        <li><b>Малий</b> — одностулкові двері: 2 рейки 2200 мм + 1 рейка 1100 мм</li>
+        <li><b>Великий</b> — двостулкові двері: 3 рейки 2200 мм</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Чому наша лиштва</h3>
+      <ul>
+        <li>Власне виробництво, без посередників</li>
+        <li>Плівки німецьких виробників на клей-розплав</li>
+        <li>Складська програма та система знижок</li>
+        <li>Ламінуємо погонаж будь-якої конфігурації під замовлення</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
