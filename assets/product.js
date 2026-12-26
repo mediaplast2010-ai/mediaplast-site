@@ -8,7 +8,7 @@ function val(n){const el=conf.elements[n]; if(!el) return ''; if(el instanceof R
 function txt(n){const el=conf.elements[n]; return el&&el.selectedOptions?el.selectedOptions[0].text:'';}
 let last='', row={};
 fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
-function flipMain(){const im=document.querySelector('.prod-img>img');if(im)im.classList.toggle('flip',val('open')==='L');}
+function flipMain(){const im=document.querySelector('.prod-img>img');if(im)im.classList.toggle('flip',val('open')===conf.dataset.flip);}
 conf.addEventListener('change',flipMain);conf.addEventListener('input',flipMain);
 function calc(){
   flipMain();
