@@ -57,12 +57,10 @@ document.querySelectorAll('a[href^="tel:"],a[href^="viber:"],a[href^="mailto:"]'
     root.querySelectorAll('[data-i]').forEach(function(el){
       el.addEventListener('click', function(){ show(parseInt(el.dataset.i,10)); t0=performance.now(); });
     });
-    root.addEventListener('mouseenter', function(){ hover=true; });
-    root.addEventListener('mouseleave', function(){ hover=false; t0=performance.now(); });
     show(0);
     if(auto){
       function tick(){
-        if(hover||document.hidden) return;
+        if(document.hidden) return;
         var r=root.getBoundingClientRect();
         if(r.bottom<60||r.top>innerHeight-60){ t0=performance.now(); return; }
         if(performance.now()-t0>=auto){ show(cur+1); t0=performance.now(); }
