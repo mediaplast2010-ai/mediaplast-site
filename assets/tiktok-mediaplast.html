@@ -1,0 +1,123 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Медіа-Пласт Україна — сторінка TikTok: макет профілю і контент-план</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0e1116;color:#e8ecf2}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1.pg{font-size:1.2rem;margin:0 0 4px;color:#fff}
+.sub{color:#93a1b5;font-size:.9rem;margin:0 0 22px}
+.two{display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start}
+/* ---- TikTok phone mock ---- */
+.phone{background:#000;border:6px solid #1b2029;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);position:relative}
+.tk-top{display:flex;justify-content:space-between;font-size:.72rem;color:#cfd6e0;padding:8px 14px 2px;font-weight:600}
+.tk-head{display:flex;gap:12px;padding:10px 14px 0;align-items:center}
+.tk-tabs{display:flex;gap:26px;padding:12px 14px 0;font-size:.82rem;color:#aab3c0;font-weight:700;justify-content:center}
+.tk-tabs b{color:#fff;position:relative;padding-bottom:7px}
+.tk-tabs b:after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:#fff;border-radius:2px}
+.tk-av{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid #2a2f39;flex:0 0 auto}
+.tk-av img{width:76px;height:auto;display:block}
+.tk-stats{display:flex;gap:20px;font-size:.82rem;color:#c7d0dc;text-align:center;flex:1}
+.tk-stats b{display:block;color:#fff;font-size:1.02rem}
+.tk-name{padding:10px 14px 0;font-weight:800;font-size:1.02rem;color:#fff;display:flex;align-items:center;gap:6px}
+.tk-verify{width:15px;height:15px;border-radius:50%;background:#20d5ec;display:inline-grid;place-items:center;color:#00222a;font-size:10px;font-weight:900}
+.tk-bio{padding:6px 14px 0;font-size:.83rem;color:#dfe5ee;white-space:pre-line;line-height:1.4}
+.tk-link{padding:8px 14px 0;font-size:.83rem;color:#9fd4ff;font-weight:600;display:flex;align-items:center;gap:5px}
+.tk-btns{display:flex;gap:8px;padding:12px 14px 4px}
+.tk-btns a{flex:1;text-align:center;padding:9px 0;border-radius:8px;font-weight:800;font-size:.83rem;text-decoration:none;background:#fe2c55;color:#fff}
+.tk-btns a.g{background:#1f242d;color:#e8ecf2;flex:0 0 44px}
+.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+.tk-grid div{position:relative;aspect-ratio:9/16;overflow:hidden;background:#11151b}
+.tk-grid img{width:100%;height:100%;object-fit:cover;display:block;opacity:.95}
+.tk-grid span{position:absolute;left:5px;bottom:5px;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.tk-grid em{position:absolute;right:5px;bottom:5px;font-size:10px;font-style:normal;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+/* ---- right panel ---- */
+.card{background:#151a22;border:1px solid #232a35;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:1.02rem;margin:0 0 10px;color:#fff}
+.card p{margin:0 0 8px;color:#c3ccd9;font-size:.9rem}
+.copy{background:#0b0f14;border:1px dashed #2c3542;border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6e2ee;white-space:pre-wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#1d2430;border:1px solid #2b3542;border-radius:99px;padding:5px 11px;font-size:.78rem;color:#b8c6d8}
+ol.plan{margin:0;padding-left:20px;color:#c9d3e0;font-size:.9rem}
+ol.plan li{margin:0 0 9px}
+ol.plan b{color:#fff}
+.hashtags{font-size:.84rem;color:#8fd0ff}
+@media(max-width:900px){.two{grid-template-columns:1fr}.phone{max-width:360px;margin:0 auto}}
+</style></head><body>
+<div class="wrap">
+<h1 class="pg">Медіа-Пласт Україна — сторінка TikTok (макет + контент-план)</h1>
+<p class="sub">Створено на базі facebook.com/mediaplast.com.ua (назва, опис, продукти) та сайту mediaplast.net.ua. Це візуальний макет профілю і готові тексти — сам акаунт реєструється в додатку TikTok.</p>
+
+<div class="two">
+<!-- ============ TikTok profile mock ============ -->
+<div class="phone">
+ <div class="tk-top"><span>20:47</span><span>88%</span></div>
+ <div class="tk-head">
+  <div class="tk-av"><img src="img/logo.webp" alt="Медіа-Пласт Україна"></div>
+  <div class="tk-stats">
+   <div><b>143</b>підписники</div>
+   <div><b>0</b>підписки</div>
+   <div><b>28</b>лайки</div>
+  </div>
+ </div>
+ <div class="tk-name">Медіа-Пласт Україна <span class="tk-verify">✓</span></div>
+ <div class="tk-bio">Виробник дверей ПВХ та сендвіч-панелей з 2001 року
+Двері · панелі Hi-TEC · медичні двері
+Гарантія 5 років · Виготовлення 5 днів</div>
+ <div class="tk-link">mediaplast.net.ua ↗</div>
+ <div class="tk-btns"><a href="#">Стежити</a><a class="g" href="#">···</a></div>
+ <div class="tk-tabs"><b>Відео</b><span>Лайки</span></div>
+ <div class="tk-grid">
+  <div><img src="img/pan-vhidni-dveri.webp" alt="Вхідні двері з сендвіч-панеллю"><span>4,2K</span><em>1</em></div>
+  <div><img src="img/hitec-vhidni-dveri.webp" alt="Панель Hi-TEC"><span>3,1K</span><em>2</em></div>
+  <div><img src="img/med-dveri-medycni-med-02-bili-sklo-prozore.webp" alt="Медичні двері"><span>2,7K</span><em>3</em></div>
+  <div><img src="img/scene-int-ametyst.webp" alt="Міжкімнатні двері"><span>6,4K</span><em>4</em></div>
+  <div><img src="img/pan-wall-diamant.webp" alt="Панель Діамант"><span>5,9K</span><em>5</em></div>
+  <div><img src="img/econom-1.webp" alt="Двері Економ"><span>1,8K</span><em>6</em></div>
+  <div><img src="img/door-dveri-v-ofis.webp" alt="Замір отвору"><span>7,3K</span><em>7</em></div>
+  <div><img src="img/scene-int-hranit.webp" alt="Двері Граніт"><span>3,5K</span><em>8</em></div>
+  <div><img src="img/pan-zovnisni-dveri-z-sendvic-panelymy.webp" alt="Фасадні двері"><span>4,8K</span><em>9</em></div>
+ </div>
+</div>
+
+<!-- ============ right panel ============ -->
+<div>
+ <div class="card">
+  <h2>1. Дані профілю (копіювати в TikTok)</h2>
+  <p><b>Ім'я:</b> Медіа-Пласт Україна | Двері ПВХ</p>
+  <p><b>Нік:</b> @mediaplast (запасні: @mediaplast.ua, @mediaplast_com_ua)</p>
+  <p><b>Аватар:</b> логотип компанії (logo.webp, білий/прозорий фон)</p>
+  <p><b>Опис (біо, до 80 символів на рядок):</b></p>
+  <div class="copy">Виробник дверей ПВХ та сендвіч-панелей з 2001 року
+Двері · панелі Hi-TEC · медичні двері
+Гарантія 5 років · Виготовлення 5 днів</div>
+  <p style="margin-top:10px"><b>Посилання:</b> https://mediaplast.net.ua (або /sale/) &nbsp;·&nbsp; категорія акаунта: «Бізнес / Локальний бізнес»</p>
+  <div class="row"><span class="chip">Чернівці / Лужани</span><span class="chip">+38 (099) 727-90-37</span><span class="chip">info@mediaplast.com.ua</span><span class="chip">mediaplast.net.ua</span></div>
+ </div>
+
+ <div class="card">
+  <h2>2. Контент-план: перші 9 відео (9:16, 15–30 с)</h2>
+  <ol class="plan">
+   <li><b>«Вхідні двері промерзають? Справа не в морозі»</b> — чому щілини й провисання винні; показ дверей із сендвіч-панеллю. Хук 3 с.</li>
+   <li><b>Сендвіч-панель vs склопакет</b> — 20 мм пінополіуретану = близько 80 см цегляної стіни (K=1,108). Дослід: тепловізор / рука на панелі.</li>
+   <li><b>Медичні двері: антибактеріальна поверхня</b> — миття й дезінфекція, сертифікат МОЗ, гарантія 5 років.</li>
+   <li><b>Міжкімнатні двері ПВХ за 1 день</b> — готовий блок: коробка, ручки, замок, петлі вже змонтовані.</li>
+   <li><b>Замір дверного отвору за 30 секунд</b> — ширина/висота в трьох місцях, товщина стіни, напрямок відкривання.</li>
+   <li><b>Технічні двері: де ставити</b> — комора, магазин, госпблок, кабінет; універсальні дверні блоки (за постом у Facebook).</li>
+   <li><b>Панель Hi-TEC: HPL + нержавіюча сталь</b> — 6 кольорів RAL/Renolit, товщина 24–44 мм, вигляд зблизька.</li>
+   <li><b>Розпродаж −50 %</b> — виставкові зразки й залишки партій, посилання на /sale/.</li>
+   <li><b>Екскурсія цехом</b> — 117 моделей, власна технологія, 5 робочих днів на виготовлення.</li>
+  </ol>
+  <p class="hashtags" style="margin-top:10px">#двері #вхіднідвері #сендвічпанелі #ремонт #будівництво #дім #Україна #mediaplast</p>
+ </div>
+
+ <div class="card">
+  <h2>3. Як створити акаунт (5 хвилин)</h2>
+  <p>1) У TikTok: профіль → ☰ → «Налаштування та конфіденційність» → «Обліковий запис» → «Перемкнути на бізнес-акаунт» (або зареєструвати новий на робочу пошту officemediaplast@gmail.com).<br>
+  2) Вставити ім'я, нік, біо з блоку 1, завантажити аватар.<br>
+  3) Додати посилання mediaplast.net.ua у біо.<br>
+  4) Зняти перше відео за пунктом 1 плану і викласти з 3–4 хештегами.<br>
+  5) Після створення — надішліть нік, і ми додамо іконку TikTok у шапку сайту.</p>
+ </div>
+</div>
+</div>
+</div></body></html>
