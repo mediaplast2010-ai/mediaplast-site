@@ -147,6 +147,21 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .how-stage{grid-template-columns:1fr}.how-copy{order:-1}.how-media{aspect-ratio:16/10}}
 .ct-route-btn{display:inline-flex;align-items:center;gap:9px}
 .ct-route-btn .ic{width:18px;height:18px}
+.phead-in{display:flex;gap:28px;align-items:flex-end}
+.phead-tx{flex:1 1 auto;min-width:0}
+.phead-k{flex:0 0 auto}
+.skey{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:222px;aspect-ratio:1/1;
+ border-radius:20px;text-align:center;text-decoration:none;padding:18px;color:#fff;font-weight:800;text-transform:uppercase;
+ letter-spacing:.02em;line-height:1.15;font-size:.95rem;background:linear-gradient(150deg,#1cb15a,#16a34a 55%,#0e8440);
+ box-shadow:0 14px 28px rgba(22,163,74,.28);transition:transform .18s ease,box-shadow .18s ease}
+.skey:hover{transform:translateY(-3px);box-shadow:0 20px 36px rgba(22,163,74,.4)}
+.skey:focus-visible{outline:3px solid #0b5fa5;outline-offset:3px}
+.skey .ico{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.skey .ico svg{width:36px;height:36px}
+.skey .sub{font-weight:600;text-transform:none;letter-spacing:0;font-size:.76rem;opacity:.88}
+@media(max-width:820px){.phead-in{flex-direction:column;align-items:flex-start;gap:16px}
+ .skey{width:100%;max-width:270px;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;text-align:left;padding:15px 18px;border-radius:18px;gap:14px}
+ .skey .ico{width:48px;height:48px;flex:0 0 auto}.skey .ico svg{width:28px;height:28px}.skey .sub{display:none}}
 .ly-ban{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,#0a3f73,#0b5fa5 45%,#16a34a);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:26px 28px;margin-top:10px}
 .ly-ban h2{margin:0 0 10px;font-size:1.85rem;line-height:1.15;color:#fff}
 .ly-ban p{margin:0 0 16px;opacity:.93;font-size:.96rem;max-width:560px}
