@@ -106,6 +106,10 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .phero-art{margin:9px 0 0;font-size:.84rem}.phero-art a{color:#bcd8f2}.phero-art .sep{opacity:.6;margin:0 5px}
 @media(max-width:900px){.phero-b{display:block;height:auto;min-height:0}.phero-vid{position:static;width:100%;height:auto;display:block}
 .phero-ov{display:none}.phero-tx{max-width:none;padding:16px 18px}}
+.steps{counter-reset:st;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:st;position:relative;padding:12px 16px 12px 54px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;color:#334155}
+.steps li b{color:var(--tx)}
+.steps li:before{content:counter(st);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
 .info-page{max-width:980px}
 .info-page img{max-width:100%;height:auto;border-radius:10px;margin:10px 0}
 .info-page h2,.info-page h3{margin:22px 0 8px}
