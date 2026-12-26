@@ -220,7 +220,7 @@ function render(){
   });
   for(let k=rows.length;k<10;k++) body+=`<tr class="er"><td>${k+1}</td>${'<td></td>'.repeat(7)}</tr>`;
   const tot=rows.reduce((s,r)=>s+(+r.price||0)*(+r.qty||1),0);
-  W.querySelector('#pblank').innerHTML=`<img class="pbh" src="${'../'.repeat(L?2:3)}assets/img/blank-header.png" alt="">
+  W.querySelector('#pblank').innerHTML=`<img class="pbh" src="${W.dataset.header||'../'.repeat(L?2:3)+'assets/img/blank-header.png'}" alt="">
   <div class="pbt">${esc(T.title)} <input style="width:80px"> <span style="float:right;font-size:12px">${esc(T.annex)}</span></div>
   <div style="text-align:center;margin:-4px 0 8px">${esc(T.on)}</div>
   <div class="pbr">${field('naryad',T.naryad,'')}${field('decl',T.decl,'')}</div>
@@ -362,7 +362,7 @@ function render(){
   });
   for(let k=rows.length;k<10;k++) body+=`<tr class="er"><td>${k+1}</td>${'<td></td>'.repeat(7)}</tr>`;
   const tot=rows.reduce((s,r)=>s+(+r.price||0)*(+r.qty||1),0);
-  W.querySelector('#pblank').innerHTML=`<img class="pbh" src="${'../'.repeat(L?2:3)}assets/img/blank-header.png" alt="">
+  W.querySelector('#pblank').innerHTML=`<img class="pbh" src="${W.dataset.header||'../'.repeat(L?2:3)+'assets/img/blank-header.png'}" alt="">
   <div class="pbt">${esc(T.title)} <input style="width:80px"> <span style="float:right;font-size:12px">${esc(T.annex)}</span></div>
   <div style="text-align:center;margin:-4px 0 8px">${esc(T.on)}</div>
   <div class="pbr">${field('naryad',T.naryad,'')}${field('decl',T.decl,'')}</div>
