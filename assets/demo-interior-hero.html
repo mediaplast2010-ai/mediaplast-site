@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Міжкімнатні двері — перший блок: 3 варіанти</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#fff}
+.wrapd{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1.pg{font-size:1.12rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.9rem;margin:0 0 8px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);font-weight:800;margin:30px 0 10px}
+.ih{position:relative;border-radius:18px;overflow:hidden;background:#041626;min-height:376px;display:flex;align-items:center}
+.ih-img{position:absolute;top:0;right:0;height:100%;width:56%;object-fit:cover;object-position:right center;z-index:0;max-width:none}
+.ih-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,22,40,.97) 0%,rgba(4,22,40,.93) 22%,rgba(4,22,40,.82) 38%,rgba(4,22,40,.62) 52%,rgba(4,22,40,.38) 64%,rgba(4,22,40,.18) 76%,rgba(4,22,40,.06) 88%,rgba(4,22,40,0) 100%)}
+.ih-tx{position:relative;z-index:3;padding:18px 28px;max-width:640px;color:#fff}
+.ih-tx h2{margin:0 0 8px;font-size:1.48rem;line-height:1.17;color:#fff}
+.ih-sub{font-size:.92rem;color:#d3e2f0;margin:0 0 12px}
+.adv6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 13px;padding:0;list-style:none;max-width:560px}
+.adv6 li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:6px 8px;border-radius:11px;
+ background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10));color:#fff;font-size:.78rem;font-weight:700;line-height:1.15;
+ border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ box-shadow:0 3px 0 rgba(255,255,255,.16),0 8px 16px rgba(2,16,30,.30),inset 0 1px 0 rgba(255,255,255,.45);
+ transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;cursor:pointer;user-select:none;text-shadow:0 1px 2px rgba(2,16,30,.35)}
+.adv6 li:hover{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.22));border-color:rgba(255,255,255,.75);transform:translateY(-2px);
+ box-shadow:0 5px 0 rgba(255,255,255,.22),0 12px 20px rgba(2,16,30,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.adv6 li:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.18),0 3px 6px rgba(2,16,30,.3)}
+.ih-cta{display:flex;gap:10px;flex-wrap:wrap}
+.ih-cta .btn.smp3d{background:linear-gradient(180deg,#2b93df,#0b5fa5);color:#fff;border:0;font-weight:800;
+ box-shadow:0 5px 0 #073e69,0 10px 18px rgba(2,16,30,.32);transition:transform .15s ease,box-shadow .15s ease}
+.ih-cta .btn.smp3d:hover{transform:translateY(-2px);box-shadow:0 7px 0 #073e69,0 14px 20px rgba(2,16,30,.38)}
+.ih-cta .btn.smp3d:active{transform:translateY(2px);box-shadow:0 2px 0 #073e69}
+
+/* ===== V2: фото ліворуч, текст праворуч (дзеркально) ===== */
+.v2 .ih-img{right:auto;left:0;object-position:left center}
+.v2 .ih-ov{background:linear-gradient(270deg,rgba(4,22,40,.97) 0%,rgba(4,22,40,.93) 22%,rgba(4,22,40,.82) 38%,rgba(4,22,40,.62) 52%,rgba(4,22,40,.38) 64%,rgba(4,22,40,.18) 76%,rgba(4,22,40,.06) 88%,rgba(4,22,40,0) 100%)}
+.v2 .ih{justify-content:flex-end}
+.v2 .ih-tx{padding-right:26px}
+
+/* ===== V3: фото на весь блок, текст знизу ===== */
+.v3 .ih{display:block;min-height:420px}
+.v3 .ih-img{width:100%;right:0;object-position:center 35%}
+.v3 .ih-ov{background:linear-gradient(0deg,rgba(4,22,40,.96) 0%,rgba(4,22,40,.84) 34%,rgba(4,22,40,.42) 62%,rgba(4,22,40,.05) 100%)}
+.v3 .ih-tx{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:20px 24px}
+.v3 .adv6{max-width:760px}
+.v3 .ih-tx h2{max-width:820px}
+
+@media(max-width:900px){
+ .adv6{grid-template-columns:1fr 1fr}
+ .ih{display:block;min-height:0}
+ .ih-img{position:static;width:100%;height:auto;display:block;object-position:center}
+ .ih-ov{display:none}
+ .ih-tx{max-width:none;padding:16px 18px;background:#041626}
+ .v3 .ih-tx{position:relative;background:#041626}
+ .ih-tx h2{font-size:1.28rem}
+}
+@media(max-width:480px){.adv6{grid-template-columns:1fr}.adv6 li{min-height:36px;font-size:.76rem}}
+</style>
+</head>
+<body>
+<div class="wrapd">
+<h1 class="pg">Міжкімнатні двері — перший блок (заголовок + переваги) у стилі «Панелі Hi-TEC»: 3 варіанти</h1>
+<p class="note">Замість двох перших блоків (заголовок із лідом + 3 колонки). У всіх — 6 прозорих плашок і 2 кнопки («Підібрати модель» + синя 3D «Замовити зразки безкоштовно» → /samples/).</p>
+
+<!-- ===== V1 ===== -->
+<h2 class="lbl">Варіант 1 — фото праворуч, текст і плашки ліворуч (як зараз на сайті)</h2>
+<section class="phero v1"><div class="ih">
+  <img class="ih-img" src="img/door-seriy-ametyst.webp" alt="Міжкімнатні двері ПВХ">
+  <div class="ih-ov"></div>
+  <div class="ih-tx">
+    <h2>Міжкімнатні двері ПВХ</h2>
+    <p class="ih-sub">17 моделей міжкімнатних дверей ПВХ для квартир, будинків, офісів і готелів. Відкрийте модель, оберіть варіант, розмір і скло — ціна порахується одразу.</p>
+    <ul class="adv6">
+      <li>Вологостійкі</li><li>Антибактеріальна поверхня</li><li>Полотно 40 мм</li>
+      <li>До 1780 × 2120 мм</li><li>8 видів скла (вітражі)</li><li>Гарантія 5 років</li>
+    </ul>
+    <div class="ih-cta">
+      <a class="btn" href="#classic">Підібрати модель</a>
+      <a class="btn smp3d" href="samples/index.html">Замовити зразки безкоштовно</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== V2 ===== -->
+<h2 class="lbl">Варіант 2 — дзеркально: фото ліворуч, текст і плашки праворуч</h2>
+<section class="phero v2"><div class="ih">
+  <img class="ih-img" src="img/door-seriy-hranit.webp" alt="Міжкімнатні двері ПВХ">
+  <div class="ih-ov"></div>
+  <div class="ih-tx">
+    <h2>Міжкімнатні двері ПВХ</h2>
+    <p class="ih-sub">17 моделей міжкімнатних дверей ПВХ для квартир, будинків, офісів і готелів. Відкрийте модель, оберіть варіант, розмір і скло — ціна порахується одразу.</p>
+    <ul class="adv6">
+      <li>Вологостійкі</li><li>Антибактеріальна поверхня</li><li>Полотно 40 мм</li>
+      <li>До 1780 × 2120 мм</li><li>8 видів скла (вітражі)</li><li>Гарантія 5 років</li>
+    </ul>
+    <div class="ih-cta">
+      <a class="btn" href="#classic">Підібрати модель</a>
+      <a class="btn smp3d" href="samples/index.html">Замовити зразки безкоштовно</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== V3 ===== -->
+<h2 class="lbl">Варіант 3 — фото на весь блок, текст і плашки знизу</h2>
+<section class="phero v3"><div class="ih">
+  <img class="ih-img" src="img/door-seriy-sapfir.webp" alt="Міжкімнатні двері ПВХ">
+  <div class="ih-ov"></div>
+  <div class="ih-tx">
+    <h2>Міжкімнатні двері ПВХ</h2>
+    <p class="ih-sub">17 моделей міжкімнатних дверей ПВХ для квартир, будинків, офісів і готелів. Відкрийте модель, оберіть варіант, розмір і скло — ціна порахується одразу.</p>
+    <ul class="adv6">
+      <li>Вологостійкі</li><li>Антибактеріальна поверхня</li><li>Полотно 40 мм</li>
+      <li>До 1780 × 2120 мм</li><li>8 видів скла (вітражі)</li><li>Гарантія 5 років</li>
+    </ul>
+    <div class="ih-cta">
+      <a class="btn" href="#classic">Підібрати модель</a>
+      <a class="btn smp3d" href="samples/index.html">Замовити зразки безкоштовно</a>
+    </div>
+  </div>
+</div></section>
+
+</div>
+</body>
+</html>
