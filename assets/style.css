@@ -96,6 +96,10 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .phero-b{position:relative;border-radius:18px;overflow:hidden;min-height:376px;display:flex;align-items:center;background:#041626}
 .phero-vid{position:absolute;top:0;right:0;height:100%;width:auto;aspect-ratio:16/9;object-fit:cover;z-index:0;pointer-events:none}
 .phero-img{position:absolute;top:0;right:0;height:100%;width:56%;max-width:none;object-fit:cover;object-position:right center;z-index:0;pointer-events:none}
+.phero-b.mirror{justify-content:flex-end}
+.phero-b.mirror .phero-img{right:auto;left:0;object-position:left center}
+.phero-b.mirror .phero-ov{background:linear-gradient(270deg,rgba(4,22,40,.97) 0%,rgba(4,22,40,.93) 22%,rgba(4,22,40,.82) 38%,rgba(4,22,40,.62) 52%,rgba(4,22,40,.38) 64%,rgba(4,22,40,.18) 76%,rgba(4,22,40,.06) 88%,rgba(4,22,40,0) 100%)}
+.phero-adv6.phero-adv8{grid-template-columns:repeat(4,minmax(0,1fr));max-width:740px}
 .phero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,22,40,.97) 0%,rgba(4,22,40,.93) 22%,rgba(4,22,40,.82) 38%,rgba(4,22,40,.62) 52%,rgba(4,22,40,.38) 64%,rgba(4,22,40,.18) 76%,rgba(4,22,40,.06) 88%,rgba(4,22,40,0) 100%)}
 .phero-tx{position:relative;z-index:3;padding:18px 28px;max-width:640px;color:#fff}
 .phero-tx h1{font-size:1.48rem;line-height:1.17;margin:0 0 8px;color:#fff}
@@ -114,7 +118,7 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .phero-cta .btn.gh:hover{background:rgba(255,255,255,.12)}
 .phero-art{margin:9px 0 0;font-size:.84rem}.phero-art a{color:#bcd8f2}.phero-art .sep{opacity:.6;margin:0 5px}
 @media(max-width:900px){.phero-b{display:block;height:auto;min-height:0}.phero-vid{position:static;width:100%;height:auto;display:block}
-.phero-ov{display:none}.phero-tx{max-width:none;padding:16px 18px}.phero-adv6{grid-template-columns:1fr 1fr}.phero-img{position:static;width:100%;height:auto;display:block;object-position:center}}
+.phero-ov{display:none}.phero-tx{max-width:none;padding:16px 18px}.phero-adv6,.phero-adv6.phero-adv8{grid-template-columns:1fr 1fr}.phero-img{position:static;width:100%;height:auto;display:block;object-position:center}}
 @media(max-width:480px){.phero-adv6{grid-template-columns:1fr}.phero-adv6 li{min-height:36px;font-size:.76rem}}
 .steps{counter-reset:st;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .steps li{counter-increment:st;position:relative;padding:12px 16px 12px 54px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.93rem;color:#334155}
