@@ -204,6 +204,7 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .salebadge{position:absolute;bottom:8px;left:8px;display:inline-flex;align-items:baseline;gap:4px;background:#fff;color:#c81e3c;font-weight:800;font-size:.68rem;letter-spacing:.03em;text-transform:uppercase;padding:4px 8px;border-radius:8px;border:1.5px solid #e11d48;box-shadow:0 4px 10px rgba(11,60,110,.18);line-height:1.15;white-space:nowrap}
 .salebadge b{font-size:.8rem;letter-spacing:0;text-transform:none}
 @media(max-width:560px){.salebadge{font-size:.6rem;padding:3px 7px;bottom:6px;left:6px}.salebadge b{font-size:.72rem}}
+.sfree{margin:26px 0 8px}
 .ct-msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
 .ct-msg{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(11,60,110,.07);text-decoration:none;color:var(--txt);transition:.18s}
 .ct-msg:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,60,110,.14)}
