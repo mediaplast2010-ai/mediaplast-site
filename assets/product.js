@@ -7,7 +7,7 @@ const fmt2=n=>cur==='eur'?(Math.round(n*100)/100).toLocaleString('en-GB',{minimu
 function val(n){const el=conf.elements[n]; if(!el) return ''; if(el instanceof RadioNodeList) return el.value; if(el.type==='checkbox') return el.checked; return el.value;}
 function txt(n){const el=conf.elements[n]; return el&&el.selectedOptions?el.selectedOptions[0].text:'';}
 let last='', row={};
-fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
+if(!P.uah)fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
 function flipMain(){const im=document.querySelector('.prod-img>img');if(im)im.classList.toggle('flip',val('open')===conf.dataset.flip);}
 conf.addEventListener('change',flipMain);conf.addEventListener('input',flipMain);
 function calc(){
@@ -17,7 +17,8 @@ function calc(){
   if(P.variants){const v=P.variants[val('variant')];let gv=val('glass');
     conf.querySelectorAll('input[name="glass"]').forEach(r=>{if(r.value!=='none')r.disabled=!v[1];});
     if(gv!=='none'&&!v[1]){const n=conf.querySelector('input[name="glass"][value="none"]');if(n)n.checked=true;gv='none';}
-    base=(gv!=='none'?v[1]:v[0])+(P.color_eur?.[val('color')]||0);}
+    base=((gv&&gv!=='none'&&v[1])?v[1]:v[0])+(P.color_eur?.[val('color')]||0);}
+  if(P.handle_uah)base+=P.handle_uah[val('handle')]||0;
   const ww=Math.min(Math.max(w,P.wmin),P.wmax), hh=Math.min(Math.max(h,P.hmin),P.hmax);
   let leaves='single',k=1;
   if(ww>P.leaf15_max){leaves='double';k*=1+P.leaf2;}
@@ -40,7 +41,7 @@ function calc(){
   const opts=['o_vent','o_kick','o_closer'].filter(n=>val(n)).map(n=>conf.elements[n].parentNode.textContent.trim().replace(/\s*\(+[^)]*\)/,''));
   const extras=[val('casing')!=='0'?((lang==='uk'?'лиштва ':'architrave ')+txt('casing')):'',...opts].filter(Boolean).join(', ');
   row={model:conf.dataset.model+(P.variants?' '+val('variant'):'')+' ('+T[leaves]+')',glass:val('glass')==='none'?(lang==='uk'?'без скла':'solid'):((P.glass_names&&P.glass_names[val('glass')])||txt('glass').replace(/^(Зі склом |Glazed |Скло|Вузьке скло|Glass|Narrow glass) /,'')),
-       w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:(P.color_names&&P.color_names[val('color')])||(lang==='uk'?'білий':'white'),handle:lang==='uk'?'ручка':'handle',hcolor:T[val('handle')],
+       w:w,h:h,open:T[val('open')],thr:T[val('thr')==='1'?'yes':'no'],color:(P.color_names&&P.color_names[val('color')])||(lang==='uk'?'білий':'white'),handle:lang==='uk'?'ручка':'handle',hcolor:(P.handle_names&&P.handle_names[val('handle')])||T[val('handle')]||val('handle'),
        lock:val('lock')==='wc'?'WC':'PZ',extras:extras,qty:q,unit:unit+cas+ext,sum:(unit+cas+ext)*q};
 }
 conf.addEventListener('input',calc);conf.addEventListener('change',calc);
