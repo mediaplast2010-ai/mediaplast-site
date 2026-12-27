@@ -69,3 +69,35 @@ document.querySelectorAll('a[href^="tel:"],a[href^="viber:"],a[href^="mailto:"]'
     }
   });
 })();
+
+/* Випадаючі меню «Співпраця» / «Розпродаж»: працюють і по наведенню, і по кліку */
+(function(){
+  var grps = [].slice.call(document.querySelectorAll('.nav-grp'));
+  if(!grps.length) return;
+  function closeAll(except){
+    grps.forEach(function(g){ if(g !== except) g.classList.remove('open'); });
+  }
+  grps.forEach(function(g){
+    var btn = g.querySelector('.nav-b'), sub = g.querySelector('.nav-sub');
+    if(!btn || !sub) return;
+    btn.addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var willOpen = !g.classList.contains('open');
+      closeAll(g);
+      g.classList.toggle('open', willOpen);
+    });
+    sub.addEventListener('click', function(ev){
+      if(ev.target.closest('a')) g.classList.remove('open');
+    });
+    // мишка пішла з групи — знімаємо «залипле» open (лише для мишки, не для тачів)
+    g.addEventListener('pointerleave', function(ev){
+      if(ev.pointerType === 'mouse') g.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function(ev){
+    if(!ev.target.closest('.nav-grp')) closeAll(null);
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape') closeAll(null);
+  });
+})();
