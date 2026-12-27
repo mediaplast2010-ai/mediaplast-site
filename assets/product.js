@@ -317,7 +317,7 @@ F.querySelectorAll('input[name="pthick"]').forEach(r=>r.addEventListener('change
 F.querySelectorAll('input[name="pmodel"]').forEach(r=>r.addEventListener('change',()=>{glassChips();applyLimits();calc();}));
 F.querySelectorAll('input[name="pcolor"]').forEach(r=>r.addEventListener('change',()=>{applyLimits();calc();}));
 F.querySelector('[data-padd]').addEventListener('click',ev=>{calc();
-  if(window.mpAddPanel){window.mpAddPanel(Object.assign({},row));}
+  if(window.mpAddToBlank){window.mpAddToBlank(Object.assign({},row));}
   const b=ev.currentTarget, t0=b.textContent; b.textContent=F.dataset.lang==='ua'?'✓ Додано в бланк':'✓ Added';
   setTimeout(()=>b.textContent=t0,1600);
   document.querySelector('.ptabs').scrollIntoView({behavior:'smooth'});
