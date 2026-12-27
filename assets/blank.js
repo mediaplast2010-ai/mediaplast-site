@@ -15,8 +15,9 @@ function total(){return rows.reduce((s,r)=>s+(r.sum||0),0);}
 function render(){
   if(!rows.length && curNo){ curNo=0; localStorage.removeItem('mp_order_cur'); }
   const cols=T.cols; let body='';
-  rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td><input class="qin noprint" type="number" min="1" value="${r.qty}" data-q="${i}"><span class="qpr">${r.qty}</span></td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm cp noprint" data-dup="${i}" title="${esc(T.dup)}">⎘</button><button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
-  const blanks=Math.max(0,5-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
+  const PV=W.dataset.variant==='panels';
+  if(PV){ rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${esc(r.w)}</td><td>${esc(r.l)}</td><td>${esc(r.color)}</td><td>${esc(r.thick)}</td><td>${r.price!=null?fmt(r.price):''}<button type="button" class="rm noprint" data-rm="${i}">✕</button></td></tr>`;}); } else rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td><input class="qin noprint" type="number" min="1" value="${r.qty}" data-q="${i}"><span class="qpr">${r.qty}</span></td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm cp noprint" data-dup="${i}" title="${esc(T.dup)}">⎘</button><button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
+  const blanks=Math.max(0,(PV?10:5)-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
   const tot=total(), vat=lang==='ua'?` &nbsp;(${fmt(tot*1.2)} грн ${T.vat})`:'';
   W.querySelector('#blank').innerHTML=`<img class="bh" src="${W.dataset.header}" alt="">
 <div class="bt"><b>${esc(T.title).replace('__NO__', orderNo())}</b><span>${esc(T.annex).replace('__NO__', orderNo())}</span></div>
@@ -39,7 +40,10 @@ render();
 window.mpAddToBlank=function(row){rows.push(row);save(KEY,rows);render();};
 window.addEventListener('storage',ev=>{if(ev.key===KEY||ev.key===KC){rows=load(KEY)||[];cust=load(KC)||{};render();}});
 function text(){const L=lang==='ua';
-  const lines=rows.map((r,i)=>`${i+1}. ${r.model} — ${r.w}×${r.h} мм, ${r.open}, ${L?'скло':'glass'}: ${r.glass}, ${L?'поріг':'threshold'}: ${r.thr}, ${r.handle} ${r.hcolor}, ${r.lock}${r.extras?', '+r.extras:''} — ${r.qty} ${L?'шт.':'pcs'}${r.sum!=null?' = '+fmt(r.sum)+(L?' грн':' €'):''}`);
+  const PV=W.dataset.variant==='panels';
+  const lines=rows.map((r,i)=>PV
+    ? `${i+1}. ${r.model} — ${r.w}×${r.l} мм, ${L?'скло':'glass'}: ${r.glass}, ${L?'колір':'colour'}: ${r.color}, ${L?'товщина':'thickness'}: ${r.thick}${r.size?' мм':''}, ${r.variant||''} — ${r.qty||1} ${L?'шт.':'pcs'}${r.sum!=null?' = '+fmt(r.sum)+(L?' грн':' €'):''}`
+    : `${i+1}. ${r.model} — ${r.w}×${r.h} мм, ${r.open}, ${L?'скло':'glass'}: ${r.glass}, ${L?'поріг':'threshold'}: ${r.thr}, ${r.handle} ${r.hcolor}, ${r.lock}${r.extras?', '+r.extras:''} — ${r.qty} ${L?'шт.':'pcs'}${r.sum!=null?' = '+fmt(r.sum)+(L?' грн':' €'):''}`);
   return [(L?'ЗАМОВЛЕННЯ (бланк з сайту)':'ORDER (website form)'),'',...lines,'',(L?'Сума: ':'Total: ')+fmt(total())+(L?' грн без ПДВ / '+fmt(total()*1.2)+' грн з ПДВ':' € excl. VAT'),'',
    T.customer+': '+(cust.customer||''),T.phones+': '+(cust.phones||''),cust.email?'E-mail: '+cust.email:'',[cust.city,cust.region,cust.street].filter(Boolean).join(', '),cust.consignee?T.consignee+': '+cust.consignee:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');}
 function docHTML(){const b=W.querySelector('#blank').cloneNode(true);
