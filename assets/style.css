@@ -185,6 +185,9 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .ly-row ul{margin:0;padding-left:18px;font-size:.9rem;color:#374151;display:grid;gap:5px}
 @media(max-width:900px){.ly-ban,.ly-row{grid-template-columns:1fr}.ly-sw{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:560px){.ly-sw{grid-template-columns:1fr 1fr}.ly-ban{padding:20px 18px}.ly-ban h2{font-size:1.4rem}}
+.sale-card .ci{position:relative;display:block}
+.salebadge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.01em;padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(190,18,60,.38);line-height:1.15}
+@media(max-width:560px){.salebadge{font-size:.82rem;padding:4px 9px}}
 .ct-msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
 .ct-msg{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(11,60,110,.07);text-decoration:none;color:var(--txt);transition:.18s}
 .ct-msg:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,60,110,.14)}
