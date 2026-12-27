@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сендвіч-панелі ПВХ — перший блок: 3 варіанти з 6 перевагами</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#fff}
+.wrapd{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1.pg{font-size:1.12rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.9rem;margin:0 0 8px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);font-weight:800;margin:30px 0 10px}
+/* спільне: 6 переваг — 2 рядки по 3, прозорі кнопки */
+.adv6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.adv6 li{display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:44px;padding:8px 10px;
+  border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.10);color:#fff;
+  font-size:.82rem;font-weight:600;line-height:1.2;backdrop-filter:blur(3px);transition:.18s;cursor:default}
+.adv6 li:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.adv6 li b{font-weight:800}
+
+/* ===== Варіант 1: split screen з відео (як зараз), темна підкладка тексту ===== */
+.v1 .phero-b{position:relative;display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:0;align-items:center;
+  border-radius:18px;overflow:hidden;background:#041626;min-height:430px}
+.v1 .phero-vid{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover}
+.v1 .phero-ov{position:absolute;inset:0;background:linear-gradient(90deg,#041626 0%,#041626 34%,rgba(4,22,38,.86) 52%,rgba(4,22,38,.15) 78%,rgba(4,22,38,0) 100%)}
+.v1 .phero-tx{position:relative;z-index:2;padding:22px 26px;color:#fff;max-width:640px}
+.v1 h2{margin:0 0 8px;font-size:1.62rem;line-height:1.15;color:#fff}
+.v1 .sub{margin:0 0 12px;font-size:.93rem;color:#cfe2f5}
+.v1 .phero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.v1 .btn.gh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.v1 .btn.gh:hover{background:rgba(255,255,255,.14)}
+
+/* ===== Варіант 2: світлий банер (без відео), переваги — прозорі кнопки на градієнті ===== */
+.v2 .bn{position:relative;border-radius:20px;overflow:hidden;padding:26px 28px;color:#fff;
+  background:linear-gradient(120deg,#0a3f73,#0b5fa5 46%,#16a34a)}
+.v2 .bn:after{content:"";position:absolute;left:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.v2 .bn:before{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.09)}
+.v2 .in{position:relative;z-index:2;max-width:820px;margin:0 auto;text-align:center}
+.v2 h2{margin:0 0 8px;font-size:1.7rem;line-height:1.15;color:#fff}
+.v2 .sub{margin:0 0 14px;font-size:.96rem;opacity:.93}
+.v2 .adv6{margin:0 0 18px}
+.v2 .phero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.v2 .btn{background:#fff;color:var(--b)}
+.v2 .btn.gh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.v2 .btn.gh:hover{background:rgba(255,255,255,.15)}
+
+/* ===== Варіант 3: відео зверху (16:9), під ним текст + переваги ===== */
+.v3 .phero-b{position:relative;border-radius:18px;overflow:hidden;background:#041626}
+.v3 .phero-vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.v3 .tx{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 22px;color:#fff;
+  background:linear-gradient(0deg,rgba(4,22,38,.94) 0%,rgba(4,22,38,.78) 45%,rgba(4,22,38,.15) 100%)}
+.v3 h2{margin:0 0 6px;font-size:1.55rem;line-height:1.15;color:#fff;max-width:760px}
+.v3 .sub{margin:0 0 10px;font-size:.92rem;color:#cfe2f5;max-width:720px}
+.v3 .adv6{margin:0 0 14px;max-width:760px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.v3 .phero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.v3 .btn.gh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.v3 .btn.gh:hover{background:rgba(255,255,255,.14)}
+
+@media(max-width:900px){
+ .adv6{grid-template-columns:1fr 1fr}
+ .v1 .phero-b{display:block;min-height:0}
+ .v1 .phero-vid{position:static;width:100%;height:auto;display:block}
+ .v1 .phero-ov{display:none}
+ .v1 .phero-tx{max-width:none;background:#041626;padding:16px 18px}
+ .v1 h2,.v2 h2,.v3 h2{font-size:1.3rem}
+ .v3 .tx{position:relative;background:#041626;padding:16px 18px}
+}
+@media(max-width:480px){.adv6{grid-template-columns:1fr}.adv6 li{min-height:38px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="wrapd">
+<h1 class="pg">Сендвіч-панелі ПВХ — перший блок: 6 переваг у 2 рядки по 3 (прозорі кнопки) + кнопка «Замовити зразки безкоштовно»</h1>
+<p class="note">Замість перших двох текстових блоків. Переваги: безкоштовна доставка · товщина 24–48 мм · кольори RAL RENOLIT · виготовлення 5 роб. днів · сертифікати МОЗ · гарантія 5 років. Кнопка «Детальніше» → «Замовити зразки безкоштовно» (веде на форму <b>/samples/</b>).</p>
+
+<!-- ================= V1 ================= -->
+<h2 class="lbl">Варіант 1 — split screen: текст і 6 переваг ліворуч, відео праворуч (як зараз, але з розширеним блоком переваг)</h2>
+<section class="phero v1">
+  <div class="phero-b">
+    <video class="phero-vid" autoplay muted loop playsinline preload="metadata" poster="video/pan-rolik-poster.jpg"><source src="video/pan-rolik.mp4" type="video/mp4"></video>
+    <div class="phero-ov"></div>
+    <div class="phero-tx">
+      <h2>Вхідні ПВХ-двері з сендвіч-панелями для приватних будинків</h2>
+      <p class="sub">Герметичність і звукоізоляція: зберігають тепло взимку, не деформуються від вологи та монтуються за один день.</p>
+      <ul class="adv6">
+        <li>Безкоштовна доставка</li>
+        <li>Товщина <b>24–48 мм</b></li>
+        <li>Кольори <b>RAL RENOLIT</b></li>
+        <li>Виготовлення <b>5 роб. днів</b></li>
+        <li>Сертифікати <b>МОЗ</b></li>
+        <li>Гарантія <b>5 років</b></li>
+      </ul>
+      <div class="phero-cta">
+        <a class="btn" href="#classic">Підібрати модель</a>
+        <a class="btn gh" href="samples/index.html">Замовити зразки безкоштовно</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V2 ================= -->
+<h2 class="lbl">Варіант 2 — світлий градієнтний банер: текст і 6 прозорих кнопок по центру, 2 рядки по 3</h2>
+<section class="v2">
+  <div class="bn">
+    <div class="in">
+      <h2>Вхідні ПВХ-двері з сендвіч-панелями для приватних будинків</h2>
+      <p class="sub">Герметичність і звукоізоляція: зберігають тепло взимку, не деформуються від вологи та монтуються за один день.</p>
+      <ul class="adv6">
+        <li>Безкоштовна доставка</li>
+        <li>Товщина <b>24–48 мм</b></li>
+        <li>Кольори <b>RAL RENOLIT</b></li>
+        <li>Виготовлення <b>5 роб. днів</b></li>
+        <li>Сертифікати <b>МОЗ</b></li>
+        <li>Гарантія <b>5 років</b></li>
+      </ul>
+      <div class="phero-cta">
+        <a class="btn" href="#classic">Підібрати модель</a>
+        <a class="btn gh" href="samples/index.html">Замовити зразки безкоштовно</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V3 ================= -->
+<h2 class="lbl">Варіант 3 — відео 16:9 зверху, текст і 6 переваг поверх нижньої частини відео</h2>
+<section class="phero v3">
+  <div class="phero-b">
+    <video class="phero-vid" autoplay muted loop playsinline preload="metadata" poster="video/pan-rolik-poster.jpg"><source src="video/pan-rolik.mp4" type="video/mp4"></video>
+    <div class="tx">
+      <h2>Вхідні ПВХ-двері з сендвіч-панелями для приватних будинків</h2>
+      <p class="sub">Герметичність і звукоізоляція: зберігають тепло взимку, не деформуються від вологи та монтуються за один день.</p>
+      <ul class="adv6">
+        <li>Безкоштовна доставка</li>
+        <li>Товщина <b>24–48 мм</b></li>
+        <li>Кольори <b>RAL RENOLIT</b></li>
+        <li>Виготовлення <b>5 роб. днів</b></li>
+        <li>Сертифікати <b>МОЗ</b></li>
+        <li>Гарантія <b>5 років</b></li>
+      </ul>
+      <div class="phero-cta">
+        <a class="btn" href="#classic">Підібрати модель</a>
+        <a class="btn gh" href="samples/index.html">Замовити зразки безкоштовно</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
