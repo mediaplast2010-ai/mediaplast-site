@@ -420,3 +420,12 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .sp-card h2{margin:0 0 6px;font-size:1.05rem}
 .sp-shop{font-size:.8rem;color:var(--mu);margin:10px 0 0}
 .sp-shop a{color:var(--b)}
+
+
+.stamp-x{position:relative}
+.stamp-x:hover .xcell{border-color:#c81e3c;background:#fff5f6}
+.stamp-x input:checked+.xcell{border-color:#c81e3c}
+@keyframes stshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.stamp.shake{animation:stshake .5s ease}
+.stamp.shake .xcell{border-color:#c81e3c;box-shadow:0 0 0 4px rgba(200,30,60,.18)}
+@media print{.stamp-x input{display:none}}
