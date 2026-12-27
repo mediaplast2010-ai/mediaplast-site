@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Плашка «ЗНИЖКА −50%» на фото товару — 3 варіанти</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#fff}
+.wrapd{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1.pg{font-size:1.12rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.9rem;margin:0 0 8px}
+.lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);font-weight:800;margin:30px 0 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;max-width:960px}
+
+/* ===== спільна основа ===== */
+.sale-card .ci{position:relative;display:block}
+
+/* ---- Варіант 1: червона плашка, білий текст ---- */
+.sb1{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;
+    font-weight:800;font-size:.82rem;letter-spacing:.02em;padding:6px 10px;border-radius:9px;line-height:1.1;
+    box-shadow:0 6px 16px rgba(190,18,60,.38);text-transform:uppercase;white-space:nowrap}
+.sb1 b{font-size:1.02rem;letter-spacing:0}
+
+/* ---- Варіант 2: біла з червоною рамкою і червоним текстом ---- */
+.sb2{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#c81e3c;
+    font-weight:800;font-size:.82rem;letter-spacing:.02em;padding:6px 10px;border-radius:9px;line-height:1.1;
+    border:1.5px solid #e11d48;box-shadow:0 6px 16px rgba(11,60,110,.16);text-transform:uppercase;white-space:nowrap}
+.sb2 b{font-size:1.02rem;letter-spacing:0}
+
+/* ---- Варіант 3: діагональна стрічка в кутку ---- */
+.sb3{position:absolute;top:0;left:0;width:104px;height:104px;overflow:hidden;pointer-events:none}
+.sb3 span{position:absolute;top:20px;left:-32px;width:150px;text-align:center;transform:rotate(-45deg);background:linear-gradient(135deg,#e11d48,#be123c);
+         color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.03em;padding:5px 0;text-transform:uppercase;
+         box-shadow:0 4px 12px rgba(190,18,60,.35)}
+.sb3 span b{font-size:.92rem;letter-spacing:0}
+
+@media(max-width:560px){.sb1,.sb2{font-size:.74rem;padding:5px 8px}.sb1 b,.sb2 b{font-size:.9rem}.sb3{width:88px;height:88px}.sb3 span{top:16px;left:-38px;font-size:.68rem}.sb3 span b{font-size:.84rem}}
+</style>
+</head>
+<body>
+<div class="wrapd">
+<h1 class="pg">Знижка на фото товару: «ЗНИЖКА −…%» червоним у верхньому лівому кутку — 3 варіанти</h1>
+<p class="note">Ті самі картки розпродажу (сітка /sale-panels/, /sale-doors/): фото з плашкою у верхньому лівому кутку, далі назва, ціна, кнопка.</p>
+
+<h2 class="lbl">Варіант 1 — червона плашка, білий текст «ЗНИЖКА −50%»</h2>
+<div class="dgrid">
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-1.webp" alt=""><span class="sb1">Знижка <b>−50%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Рубін -Р-06 ГЛУХА</h3><p class="sprice"><b>1 201</b> грн <s>2 402</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-18.webp" alt=""><span class="sb1">Знижка <b>−69%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Бірюза Б-03</h3><p class="sprice"><b>3 987</b> грн <s>12 969</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-6.webp" alt=""><span class="sb1">Знижка <b>−45%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Кремінь КР-01</h3><p class="sprice"><b>2 882</b> грн <s>5 283</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-2.webp" alt=""><span class="sb1">Знижка <b>−49%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Діамант Д-01/Д-04</h3><p class="sprice"><b>2 017</b> грн <s>3 987</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+</div>
+
+<h2 class="lbl">Варіант 2 — біла плашка з червоною рамкою, червоний текст</h2>
+<div class="dgrid">
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-1.webp" alt=""><span class="sb2">Знижка <b>−50%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Рубін -Р-06 ГЛУХА</h3><p class="sprice"><b>1 201</b> грн <s>2 402</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-18.webp" alt=""><span class="sb2">Знижка <b>−69%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Бірюза Б-03</h3><p class="sprice"><b>3 987</b> грн <s>12 969</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-6.webp" alt=""><span class="sb2">Знижка <b>−45%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Кремінь КР-01</h3><p class="sprice"><b>2 882</b> грн <s>5 283</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-2.webp" alt=""><span class="sb2">Знижка <b>−49%</b></span></a>
+    <div class="card-b"><h3>Сендвіч панель Діамант Д-01/Д-04</h3><p class="sprice"><b>2 017</b> грн <s>3 987</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+</div>
+
+<h2 class="lbl">Варіант 3 — червона стрічка по діагоналі в кутку</h2>
+<div class="dgrid">
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-1.webp" alt=""><span class="sb3"><span>Знижка <b>−50%</b></span></span></a>
+    <div class="card-b"><h3>Сендвіч панель Рубін -Р-06 ГЛУХА</h3><p class="sprice"><b>1 201</b> грн <s>2 402</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-18.webp" alt=""><span class="sb3"><span>Знижка <b>−69%</b></span></span></a>
+    <div class="card-b"><h3>Сендвіч панель Бірюза Б-03</h3><p class="sprice"><b>3 987</b> грн <s>12 969</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-6.webp" alt=""><span class="sb3"><span>Знижка <b>−45%</b></span></span></a>
+    <div class="card-b"><h3>Сендвіч панель Кремінь КР-01</h3><p class="sprice"><b>2 882</b> грн <s>5 283</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+  <article class="card sale-card"><a class="ci" href="#"><img src="img/sale-2.webp" alt=""><span class="sb3"><span>Знижка <b>−49%</b></span></span></a>
+    <div class="card-b"><h3>Сендвіч панель Діамант Д-01/Д-04</h3><p class="sprice"><b>2 017</b> грн <s>3 987</s></p><a class="btn btn-sm" href="#">Замовити в магазині</a></div></article>
+</div>
+
+</div>
+</body>
+</html>
