@@ -6,17 +6,20 @@ const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('uk-UA',{minimumFractionDigits:lang==='en'?2:0,maximumFractionDigits:2}).replace(/\u00a0/g,' ');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let rows=load(KEY)||[], cust=load(KC)||{};
+let ordNo=+(localStorage.getItem('mp_order_no')||0), curNo=+(localStorage.getItem('mp_order_cur')||0);
+function orderNo(){ if(!curNo && rows.length){ curNo=ordNo+1; ordNo=curNo; localStorage.setItem('mp_order_no',ordNo); localStorage.setItem('mp_order_cur',curNo); } return curNo? (curNo+(lang==='ua'?'Д':'D')) : '______'; }
 const F=[['customer',T.customer,'w60'],['phones',T.phones,'w40'],['email',T.email,'w30'],['city',T.city,'w25'],['region',T.region,'w20'],['street',T.street,'w25'],
- ['ready',T.date_ready,'w20'],['person',T.sign,'w40'],['date',T.date,'w20'],['docno',T.doc,'w20'],['consignee',T.consignee,'w30'],['caddr',T.addr,'w30'],['cmob',T.mob,'w20']];
+ ['ready',T.date_ready,'w20'],['person',T.sign,'w40'],['date',T.date,'w20'],['docno',T.obj,'w40'],['consignee',T.consignee,'w30'],['caddr',T.addr,'w30'],['cmob',T.mob,'w20']];
 const inp=(k)=>{const f=F.find(x=>x[0]===k);return `<label class="bf ${f[2]}"><span>${esc(f[1])}:</span><input data-c="${k}" value="${esc(cust[k]||'')}"></label>`;};
 function total(){return rows.reduce((s,r)=>s+(r.sum||0),0);}
 function render(){
+  if(!rows.length && curNo){ curNo=0; localStorage.removeItem('mp_order_cur'); }
   const cols=T.cols; let body='';
   rows.forEach((r,i)=>{body+=`<tr><td>${i+1}</td><td>${esc(r.model)}</td><td>${esc(r.glass)}</td><td>${r.w}</td><td>${r.h}</td><td>${esc(r.open)}</td><td>${esc(r.thr)}</td><td>${esc(r.color)}</td><td>${esc(r.handle)}</td><td>${esc(r.hcolor)}</td><td>${esc(r.lock)}</td><td>${esc(r.extras)}</td><td><input class="qin noprint" type="number" min="1" value="${r.qty}" data-q="${i}"><span class="qpr">${r.qty}</span></td><td>${r.unit!=null?fmt(r.unit):''}</td><td>${r.sum!=null?fmt(r.sum):''}<button type="button" class="rm cp noprint" data-dup="${i}" title="${esc(T.dup)}">⎘</button><button type="button" class="rm noprint" data-rm="${i}" title="${esc(T.del)}">✕</button></td></tr>`;});
   const blanks=Math.max(0,5-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
   const tot=total(), vat=lang==='ua'?` &nbsp;(${fmt(tot*1.2)} грн ${T.vat})`:'';
   W.querySelector('#blank').innerHTML=`<img class="bh" src="${W.dataset.header}" alt="">
-<div class="bt"><b>${esc(T.title)}</b><span>${esc(T.annex)}</span></div>
+<div class="bt"><b>${esc(T.title).replace('__NO__', orderNo())}</b><span>${esc(T.annex).replace('__NO__', orderNo())}</span></div>
 <div class="brow">${inp('customer')}${inp('phones')}</div>
 <div class="brow">${inp('city')}${inp('region')}${inp('street')}${inp('email')}<span class="bf w15">${esc(T.naryad)}</span></div>
 <table class="bt-tab"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>
@@ -57,7 +60,7 @@ W.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:T.file,text:text()});}catch(e){}}
     else{W.querySelector('[data-act=word]').click();}}
   if(a==='go'){const v=W.querySelector('.mpick').value;if(v)location.href=v;return;}
-  if(a==='clear'&&confirm(T.confirm_clear)){rows=[];save(KEY,rows);render();}
+  if(a==='clear'&&confirm(T.confirm_clear)){rows=[];save(KEY,rows);curNo=0;localStorage.removeItem('mp_order_cur');render();}
   if(window.gtag)gtag('event','order_blank_'+a);
 }));
 W.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',async()=>{
