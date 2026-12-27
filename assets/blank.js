@@ -13,7 +13,7 @@ function needConfirm(){ if(isConf()) return true; const st=W.querySelector('#sta
   alert(T.stamp_need); return false; }
 function orderNo(){ if(!curNo && rows.length){ curNo=ordNo+1; ordNo=curNo; localStorage.setItem('mp_order_no',ordNo); localStorage.setItem('mp_order_cur',curNo); } return curNo? (curNo+(lang==='ua'?'Д':'D')) : '______'; }
 const F=[['customer',T.customer,'w60'],['phones',T.phones,'w40'],['email',T.email,'w30'],['city',T.city,'w25'],['region',T.region,'w20'],['street',T.street,'w25'],
- ['ready',T.date_ready,'w20'],['person',T.sign,'w40'],['date',T.date,'w20'],['docno',T.obj,'w40'],['consignee',T.consignee,'w30'],['caddr',T.addr,'w30'],['cmob',T.mob,'w20']];
+ ['ready',T.date_ready,'w20'],['person',T.sign,'w40'],['date',T.date,'w20'],['docno',T.obj,'w40'],['consignee',T.consignee,'w30'],['caddr',T.addr,'w30'],['cmob',T.mob,'w100']];
 const inp=(k)=>{const f=F.find(x=>x[0]===k);return `<label class="bf ${f[2]}"><span>${esc(f[1])}:</span><input data-c="${k}" value="${esc(cust[k]||'')}"></label>`;};
 function total(){return rows.reduce((s,r)=>s+(r.sum||0),0);}
 function render(){
@@ -24,15 +24,16 @@ function render(){
   const blanks=Math.max(0,(PV?10:5)-rows.length); for(let k=0;k<blanks;k++) body+=`<tr class="er"><td>${rows.length+k+1}</td>${'<td></td>'.repeat(cols.length-1)}</tr>`;
   const tot=total(), vat=lang==='ua'?` &nbsp;(${fmt(tot*1.2)} грн ${T.vat})`:'';
   W.querySelector('#blank').innerHTML=`<img class="bh" src="${W.dataset.header}" alt="">
-<div class="bt"><b>${esc(T.title).replace('__NO__', orderNo())}</b><span>${esc(T.annex).replace('__NO__', orderNo())}</span></div>
+<div class="bt"><b>${esc(T.title).replace('__NO__', orderNo())}</b><span class="bt-a">${esc(T.annex).replace('__NO__', orderNo())}</span><span class="bt-n">${esc(T.naryad)}</span></div>
 <div class="brow">${inp('customer')}${inp('phones')}</div>
-<div class="brow">${inp('city')}${inp('region')}${inp('street')}${inp('email')}<span class="bf w15">${esc(T.naryad)}</span></div>
+<div class="brow">${inp('city')}${inp('region')}${inp('street')}${inp('email')}</div>
 <table class="bt-tab"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>
 ${rows.length?'':`<p class="empty noprint">${esc(T.empty)}</p>`}
 <div class="brow"><span class="bf w60"><span>${esc(T.sum)}:</span><b class="sumv">${tot?fmt(tot)+(lang==='ua'?' грн без ПДВ':' € excl. VAT')+vat:''}</b></span>${inp('ready')}</div>
 <ol class="terms">${T.terms.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-<div class="brow sign">${inp('person')}<span class="bf w20"><span>${esc(T.signature)}:</span><i class="line"></i></span>${inp('date')}<span class="bf w10">${esc(T.mp)}</span></div>
-<div class="brow">${inp('docno')}${inp('consignee')}${inp('caddr')}${inp('cmob')}</div>
+<div class="brow sign">${inp('person')}${inp('date')}<span class="bf w10">${esc(T.mp)}</span></div>
+<div class="brow">${inp('docno')}${inp('consignee')}${inp('caddr')}</div>
+<div class="brow">${inp('cmob')}</div>
 <div class="stamp" id="stamp" style="margin:12px 0 0;display:flex;gap:16px;align-items:flex-start;border:2px solid #0b5fa5;border-radius:10px;padding:10px 14px;background:#f2f8ff">
  <div style="flex:0 0 auto;text-align:center">
   <div style="font:800 13pt Arial;letter-spacing:.1em;color:#0b5fa5">${esc(T.stamp_h)}</div>
@@ -62,17 +63,17 @@ function text(){const L=lang==='ua';
   return [(L?'ЗАМОВЛЕННЯ (бланк з сайту)':'ORDER (website form)'),'',...lines,'',(L?'Сума: ':'Total: ')+fmt(total())+(L?' грн без ПДВ / '+fmt(total()*1.2)+' грн з ПДВ':' € excl. VAT'),'',
    T.customer+': '+(cust.customer||''),T.phones+': '+(cust.phones||''),cust.email?'E-mail: '+cust.email:'',[cust.city,cust.region,cust.street].filter(Boolean).join(', '),cust.consignee?T.consignee+': '+cust.consignee:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');}
 function docHTML(){const b=W.querySelector('#blank').cloneNode(true);
-  b.querySelectorAll('.noprint').forEach(x=>x.remove());b.querySelectorAll('.qpr').forEach(x=>x.style.display='');
+  b.querySelectorAll('.noprint').forEach(x=>x.remove());b.querySelectorAll('tr.er').forEach(x=>x.remove());b.querySelectorAll('.qpr').forEach(x=>x.style.display='');
   b.querySelectorAll('input[type=checkbox]').forEach(x=>{const s=document.createElement('u');s.textContent=x.checked?'Х':'____';x.replaceWith(s);});
   b.querySelectorAll('input').forEach(x=>{const s=document.createElement('u');s.textContent=x.value||'\u00a0'.repeat(20);x.replaceWith(s);});
   b.querySelector('.bh').src=new URL(W.dataset.header,location.href).href; b.querySelector('.bh').setAttribute('width','1000');
-  return `<html><head><meta charset="utf-8"><style>@page{size:29.7cm 21cm;margin:1cm}body{font:10pt Arial}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:3px;font-size:8.5pt;vertical-align:top}th{background:#eee}.bt{text-align:center;margin:6px 0}.bt span{display:block;text-align:right}.brow{margin:5px 0}.bf{margin-right:14px}.terms{font-size:8.5pt}</style></head><body>${b.innerHTML}</body></html>`;}
+  return `<html><head><meta charset="utf-8"><style>@page{size:29.7cm 21cm;margin:8mm}html,body{margin:0;padding:0}body{font:8pt Arial}img.bh{max-height:52px;width:auto!important}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:1.5px 3px;font-size:7.4pt;line-height:1.15;vertical-align:top}th{background:#eee}.bt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:3px 0;text-align:left;font-size:9pt}.bt b{font-size:9.5pt}.bt span{display:inline;text-align:left;white-space:nowrap}.brow{margin:2.5px 0}.bf{margin-right:12px}.terms{font-size:7.2pt;margin:3px 0 3px 16px;padding:0}.terms li{margin:0 0 1px}.stamp{margin-top:4px!important;padding:5px 10px!important}.stamp div[style*="13pt"]{font-size:9pt!important}.sumv{font-size:8pt}</style></head><body>${b.innerHTML}</body></html>`;}
 function fname(ext){return T.file+'_'+new Date().toISOString().slice(0,10)+ext;}
 function docBlob(){return new Blob(['\ufeff',docHTML()],{type:'application/msword'});}
 W.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>{const a=b.dataset.act;
   if((a==='print'||a==='word'||a==='share') && !needConfirm()) return;
   if(a==='print'){let pr=document.getElementById('print-root');if(!pr){pr=document.createElement('div');pr.id='print-root';document.body.appendChild(pr);}
-    pr.innerHTML='';const c=W.querySelector('#blank').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.noprint').forEach(x=>x.remove());
+    pr.innerHTML='';const c=W.querySelector('#blank').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.noprint').forEach(x=>x.remove());c.querySelectorAll('tr.er').forEach(x=>x.remove());
     c.querySelectorAll('input[type=checkbox]').forEach(x=>{const s=document.createElement('span');s.className='pv';s.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #0b5fa5;border-radius:6px;font:800 22pt/1 Arial;color:#c81e3c';s.textContent=x.checked?'Х':' ';x.replaceWith(s);});
     c.querySelectorAll('input').forEach(x=>{const s=document.createElement('span');s.className='pv';s.textContent=x.value||'\u00a0';x.replaceWith(s);});pr.appendChild(c);
     document.body.classList.add('print-blank');const done=()=>{document.body.classList.remove('print-blank');pr.innerHTML='';window.removeEventListener('afterprint',done);};

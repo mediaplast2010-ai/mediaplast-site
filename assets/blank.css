@@ -1,6 +1,8 @@
 .blank{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-size:13px}
 .blank .bh{width:100%;max-width:1100px;height:auto;display:block;margin-bottom:6px}
-.blank .bt{text-align:center;margin:6px 0 10px}.blank .bt b{font-size:15px}.blank .bt span{display:block;text-align:right;font-size:12px}
+.blank .bt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;justify-content:space-between;margin:4px 0 8px;text-align:left}
+.blank .bt b{font-size:15px}.blank .bt span{display:inline;text-align:left;font-size:12.5px;white-space:nowrap}
+.blank .bt .bt-a{flex:1 1 auto}.w100{flex-basis:100%}
 .brow{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;align-items:flex-end}
 .bf{display:flex;gap:6px;align-items:flex-end;flex:1 1 auto}.bf>span{white-space:nowrap;font-weight:600}
 .bf input{flex:1;min-width:80px;border:0;border-bottom:1px solid #333;padding:2px 4px;font:inherit;background:transparent;border-radius:0}
@@ -26,5 +28,15 @@
   body.print-blank #print-root{display:block}
   #print-root .blank{border:0;padding:0;overflow:visible}
   #print-root .bt-tab{min-width:0}#print-root .bt-tab th,#print-root .bt-tab td{font-size:9.5px;padding:2px 3px}
-  #print-root .terms{font-size:9.5px}#print-root .blank{font-size:11px}
+  #print-root .terms{font-size:8px;margin:3px 0 3px 15px}#print-root .blank{font-size:10px}
+  #print-root .blank .bh{max-height:48px;width:auto;margin-bottom:3px}
+  #print-root .blank .bt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:2px 0 4px}
+  #print-root .blank .bt span{display:inline;white-space:nowrap}
+  #print-root .brow{margin:2.5px 0}
+  #print-root .bt-tab tr.er{display:none}
+  #print-root .bt-tab th,#print-root .bt-tab td{font-size:8.2px;padding:1.5px 3px;line-height:1.15}
+  #print-root .stamp{margin-top:5px!important;padding:5px 10px!important}
+  #print-root .stamp div[style*="13pt"]{font-size:10px!important}
+  #print-root .stamp div[style*="9pt"]{font-size:8px!important;line-height:1.25!important}
+  #print-root .stamp .xcell{width:26px!important;height:26px!important;font-size:16pt!important}
 }
