@@ -53,7 +53,7 @@ ${rows.length?'':`<p class="empty noprint">${esc(T.empty)}</p>`}
 }
 render();
 // add from configurator
-window.mpAddToBlank=function(row){rows.push(row);save(KEY,rows);render();};
+window.mpAddToBlank=function(row){rows.push(row);save(KEY,rows);render();(window.dataLayer=window.dataLayer||[]).push({event:'order_blank_add'});};
 window.addEventListener('storage',ev=>{if(ev.key===KEY||ev.key===KC){rows=load(KEY)||[];cust=load(KC)||{};render();}});
 function text(){const L=lang==='ua';
   const PV=W.dataset.variant==='panels';
@@ -72,6 +72,7 @@ function fname(ext){return T.file+'_'+new Date().toISOString().slice(0,10)+ext;}
 function docBlob(){return new Blob(['\ufeff',docHTML()],{type:'application/msword'});}
 W.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>{const a=b.dataset.act;
   if((a==='print'||a==='word'||a==='share') && !needConfirm()) return;
+  if(a==='print'||a==='word'||a==='share'){(window.dataLayer=window.dataLayer||[]).push({event:'order_blank_'+a});}
   if(a==='print'){let pr=document.getElementById('print-root');if(!pr){pr=document.createElement('div');pr.id='print-root';document.body.appendChild(pr);}
     pr.innerHTML='';const c=W.querySelector('#blank').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.noprint').forEach(x=>x.remove());    c.querySelectorAll('input[type=checkbox]').forEach(x=>{const xc=x.closest('label')?.querySelector('.xcell');if(xc)xc.remove();const s=document.createElement('span');s.className='pv';s.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #0b5fa5;border-radius:6px;font:800 22pt/1 Arial;color:#c81e3c';s.textContent=x.checked?'Х':' ';x.replaceWith(s);});
     c.querySelectorAll('input').forEach(x=>{const s=document.createElement('span');s.className='pv';s.textContent=x.value||'\u00a0';x.replaceWith(s);});pr.appendChild(c);
@@ -93,6 +94,7 @@ W.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',async()=>
   if(window.gtag)gtag('event','generate_lead',{method:via});
   const u={viber:'viber://chat?number=%2B'+ph+'&draft='+enc,telegram:'https://t.me/'+W.dataset.tg+'?text='+enc,
    whatsapp:'https://wa.me/'+ph+'?text='+enc,email:'mailto:'+W.dataset.email+'?subject='+encodeURIComponent(T.file)+'&body='+enc}[via];
+  (window.dataLayer=window.dataLayer||[]).push({event:'order_blank_sent',method:via});
   if(via==='telegram'||via==='viber')alert(T.pasted);
   if(via==='email'||via==='viber')location.href=u;else window.open(u,'_blank','noopener');}));
 })();
