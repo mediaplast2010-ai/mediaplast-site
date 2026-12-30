@@ -96,7 +96,7 @@ img{max-width:100%;height:auto;display:block}a{color:var(--b)}h1,h2,h3{line-heig
 .phero-b{position:relative;border-radius:18px;overflow:hidden;min-height:376px;display:flex;align-items:center;background:#041626}
 .phero-vid{position:absolute;top:0;right:0;height:100%;width:auto;aspect-ratio:16/9;object-fit:cover;z-index:0;pointer-events:none}
 .phero-img{position:absolute;top:0;right:0;height:100%;width:56%;max-width:none;object-fit:cover;object-position:right center;z-index:0;pointer-events:none}
-.phero-video{position:absolute;left:0;top:0;width:56%;height:100%;z-index:0;background:#041626;overflow:hidden}
+.phero-video{position:absolute;left:-5mm;top:0;width:56%;height:100%;z-index:0;background:#041626;overflow:hidden}
 .phero-video iframe{width:100%;height:100%;border:0;display:block;transform:scale(1.32);transform-origin:center}
 .phero-video::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#041626 0%,rgba(4,22,40,.55) 12%,rgba(4,22,40,0) 26%,rgba(4,22,40,0) 74%,rgba(4,22,40,.45) 90%,#041626 100%)}
 .phero-video iframe{pointer-events:none}
