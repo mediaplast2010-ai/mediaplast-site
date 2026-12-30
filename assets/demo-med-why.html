@@ -1,0 +1,179 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чому лікарні обирають медичні двері — 3 варіанти</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#1f2937}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px}
+h1{font-size:1.2rem;margin:0 0 4px}
+.note{color:#64748b;font-size:.86rem;margin:0 0 6px}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:26px 0 10px;font-weight:700}
+.demo{background:#f4f8fc;border:1px solid #d9e6f2;border-radius:16px;padding:18px;position:relative}
+.mw-h{font-size:1.35rem;font-weight:800;color:#041626;margin:0 0 14px;letter-spacing:-.01em}
+.mw-h span{color:#0b5fa5}
+.ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#2f8ada,#0b5fa5);box-shadow:0 5px 10px rgba(11,95,165,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.ico svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico.g{background:linear-gradient(150deg,#2fb98a,#0f7a52)}
+.ico.o{background:linear-gradient(150deg,#ffb84d,#c9760a)}
+.ico.v{background:linear-gradient(150deg,#a684ff,#5b37cf)}
+.ico.r{background:linear-gradient(150deg,#ff7a68,#c22a1d)}
+.ico.t{background:linear-gradient(150deg,#3fc6d6,#0e7f92)}
+
+/* ---------- Варіант 1: сітка-акордеон ---------- */
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acc-item{background:#fff;border:1px solid #d6e3f0;border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc-item.open{border-color:#8fc0ea;box-shadow:0 8px 20px rgba(11,95,165,.12)}
+.acc-btn{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:11px 12px;cursor:pointer;text-align:left;font:inherit;color:#041626}
+.acc-btn b{font-size:.92rem;font-weight:700;flex:1;line-height:1.25}
+.acc-btn .ar{width:18px;height:18px;flex:0 0 18px;stroke:#0b5fa5;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.acc-item.open .ar{transform:rotate(180deg)}
+.acc-tx{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:.82rem;color:#4b5563;line-height:1.4}
+.acc-item.open .acc-tx{max-height:120px}
+.acc-tx p{margin:0;padding:0 12px 12px 60px}
+
+/* ---------- Варіант 2: пігулки + панель ---------- */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #d6e3f0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;cursor:pointer;font:inherit;font-size:.84rem;font-weight:600;color:#1f2937;transition:.18s}
+.pill .ico{width:26px;height:26px;flex:0 0 26px;border-radius:8px;box-shadow:none}
+.pill .ico svg{width:15px;height:15px;stroke-width:2}
+.pill:hover{border-color:#8fc0ea}
+.pill.on{background:#0b5fa5;border-color:#0b5fa5;color:#fff;box-shadow:0 6px 14px rgba(11,95,165,.28)}
+.panel{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #d6e3f0;border-radius:12px;padding:14px 16px;min-height:86px;opacity:1;transform:translateY(0);transition:opacity .22s,transform .22s}
+.panel.swap{opacity:0;transform:translateY(6px)}
+.panel .ico{width:44px;height:44px;flex:0 0 44px;border-radius:13px}
+.panel .ico svg{width:24px;height:24px}
+.panel h3{margin:0 0 4px;font-size:1rem;color:#041626}
+.panel p{margin:0;font-size:.86rem;color:#4b5563;line-height:1.4}
+.panel .num{margin-left:auto;font-size:1.6rem;font-weight:800;color:#e3edf7;line-height:1}
+
+/* ---------- Варіант 3: слайдер-стрічка ---------- */
+.sl{position:relative}
+.sl-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-card{flex:0 0 258px;scroll-snap-align:start;background:#fff;border:1px solid #d6e3f0;border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:9px;transition:border-color .2s,box-shadow .2s}
+.sl-card:hover{border-color:#8fc0ea;box-shadow:0 8px 18px rgba(11,95,165,.1)}
+.sl-card b{font-size:.93rem;color:#041626;line-height:1.25}
+.sl-card span{font-size:.81rem;color:#4b5563;line-height:1.4}
+.sl-nav{position:absolute;top:-42px;right:0;display:flex;gap:6px}
+.sl-btn{width:32px;height:32px;border-radius:50%;border:1px solid #cfddeb;background:#fff;display:grid;place-items:center;cursor:pointer;transition:.18s}
+.sl-btn:hover{background:#0b5fa5;border-color:#0b5fa5}
+.sl-btn svg{width:16px;height:16px;stroke:#0b5fa5;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sl-btn:hover svg{stroke:#fff}
+/* ---------- Варіант 4: компактний рядок-перемикач (бонус) ---------- */
+@media(max-width:900px){
+ .acc{grid-template-columns:repeat(2,1fr)}
+ .mw-h{font-size:1.15rem}
+}
+@media(max-width:560px){
+ .acc{grid-template-columns:1fr}
+ .acc-tx p{padding-left:12px}
+ .pill{font-size:.8rem}
+ .sl-card{flex-basis:82%}
+}
+</style></head><body><div class="wrap">
+<h1>«Чому лікарні обирають медичні двері» — 3 інтерактивні компактні варіанти</h1>
+<p class="note">Текст — з розділу «Медичні двері» сайту (6 причин із блоку «Чому лікарні обирають двері ПВХ»). Усі варіанти клікабельні.</p>
+
+<!-- ===== ВАРІАНТ 1 -->
+<div class="lbl">Варіант 1 — «Сітка-акордеон»</div>
+<section class="demo">
+<h2 class="mw-h">Чому лікарні обирають <span>медичні двері ПВХ</span></h2>
+<div class="acc" id="acc1">
+  <div class="acc-item open">
+    <button class="acc-btn" type="button"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6l7-3z"/><path d="M9.5 12.2l1.9 1.9 3.4-3.6"/></svg></span><b>Стійкість до дезінфекції</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Поверхня не боїться агресивної хімії та щоденного вологого прибирання.</p></div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-btn" type="button"><span class="ico g"><svg viewBox="0 0 24 24"><path d="M4 8h16M6 8v10h12V8M9 8V5h6v3"/><path d="M12 12v3M10.5 13.5h3"/></svg></span><b>Міцність до ударів каталок</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Стійкі до ударів каталок і візків, не розбухають і не гниють, як МДФ чи дерево.</p></div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-btn" type="button"><span class="ico o"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 100 16 8 8 0 000-16z"/><path d="M12 8v4l2.6 1.6"/></svg></span><b>Легка стулка — близько 12 кг</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Петлі не провисають роками, двері легко відчиняють навіть діти й літні пацієнти.</p></div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-btn" type="button"><span class="ico v"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span><b>Розширені розміри — до 1200 / 2200 мм</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Одностулкові до 1200 мм і подвійні до 2200 мм — вільний проїзд каталок і колясок.</p></div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-btn" type="button"><span class="ico t"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg></span><b>Схвалені МОЗ України</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Матеріали схвалені МОЗ України, є висновок санітарно-епідеміологічної експертизи.</p></div>
+  </div>
+  <div class="acc-item">
+    <button class="acc-btn" type="button"><span class="ico r"><svg viewBox="0 0 24 24"><path d="M5 20V5h9l1.5 3H19v12z"/><path d="M8 11h8M8 14.5h5"/></svg></span><b>Відповідність ДБН В.2.2-10-2001</b><svg class="ar" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="acc-tx"><p>Відповідають ДБН В.2.2-10-2001 «Заклади охорони здоров'я».</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== ВАРІАНТ 2 -->
+<div class="lbl">Варіант 2 — «Пігулки + панель»</div>
+<section class="demo">
+<h2 class="mw-h">Чому лікарні обирають <span>медичні двері ПВХ</span></h2>
+<div class="pills" id="pills2"></div>
+<div class="panel" id="panel2"><span class="ico" id="p2i"></span><div><h3 id="p2t"></h3><p id="p2x"></p></div><span class="num" id="p2n"></span></div>
+</section>
+
+<!-- ===== ВАРІАНТ 3 -->
+<div class="lbl">Варіант 3 — «Стрічка-слайдер»</div>
+<section class="demo">
+<h2 class="mw-h">Чому лікарні обирають <span>медичні двері ПВХ</span></h2>
+<div class="sl">
+<div class="sl-nav"><button class="sl-btn" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sl-btn" type="button" data-dir="1" aria-label="Вперед"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="sl-track" id="sl3"></div>
+</div>
+</section>
+
+</div>
+<script>
+var REASONS=[
+ ["<path d=\"M12 3l7 3v5c0 4.3-2.9 7.9-7 9-4.1-1.1-7-4.7-7-9V6l7-3z\"/><path d=\"M9.5 12.2l1.9 1.9 3.4-3.6\"/>","","Стійкість до дезінфекції","Поверхня не боїться агресивної хімії та щодового вологого прибирання."],
+ ["<path d=\"M4 8h16M6 8v10h12V8M9 8V5h6v3\"/><path d=\"M12 12v3M10.5 13.5h3\"/>","g","Міцність до ударів каталок","Стійкі до ударів каталок і візків, не розбухають і не гниють, як МДФ чи дерево."],
+ ["<path d=\"M12 4a8 8 0 100 16 8 8 0 000-16z\"/><path d=\"M12 8v4l2.6 1.6\"/>","o","Легка стулка — близько 12 кг","Петлі не провисають роками, двері легко відчиняють навіть діти й літні пацієнти."],
+ ["<path d=\"M4 20V9l8-5 8 5v11\"/><path d=\"M9 20v-6h6v6\"/>","v","Розширені розміри — до 1200 / 2200 мм","Одностулкові до 1200 мм і подвійні до 2200 мм — вільний проїзд каталок і колясок."],
+ ["<path d=\"M7 4h10v16H7z\"/><path d=\"M9.5 8h5M9.5 12h5M9.5 16h3\"/>","t","Схвалені МОЗ України","Матеріали схвалені МОЗ України, є висновок санітарно-епідеміологічної експертизи."],
+ ["<path d=\"M5 20V5h9l1.5 3H19v12z\"/><path d=\"M8 11h8M8 14.5h5\"/>","r","Відповідність ДБН В.2.2-10-2001","Відповідають ДБН В.2.2-10-2001 «Заклади охорони здоров'я»."]
+];
+/* Варіант 1: акордеон */
+var _acc=document.querySelectorAll('#acc1 .acc-item');_acc.forEach(function(it){
+  it.querySelector('.acc-btn').addEventListener('click',function(){
+    var was=it.classList.contains('open');
+    document.querySelectorAll('#acc1 .acc-item').forEach(function(o){o.classList.remove('open');});
+    if(!was) it.classList.add('open');
+  });
+});
+/* Варіант 2: пігулки */
+var pills=document.getElementById('pills2'),panel=document.getElementById('panel2');
+if(pills)REASONS.forEach(function(r,i){
+  var b=document.createElement('button'); b.type='button'; b.className='pill'+(i===0?' on':'');
+  b.innerHTML='<span class="ico '+r[1]+'"><svg viewBox="0 0 24 24">'+r[0]+'</svg></span>'+r[2].split(' — ')[0];
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#pills2 .pill').forEach(function(p){p.classList.remove('on');});
+    b.classList.add('on');
+    panel.classList.add('swap');
+    setTimeout(function(){
+      document.getElementById('p2i').className='ico '+r[1];
+      document.getElementById('p2i').innerHTML='<svg viewBox="0 0 24 24">'+r[0]+'</svg>';
+      document.getElementById('p2t').textContent=r[2];
+      document.getElementById('p2x').textContent=r[3];
+      document.getElementById('p2n').textContent='0'+(i+1);
+      panel.classList.remove('swap');
+    },160);
+  });
+  pills.appendChild(b);
+});
+if(pills&&pills.querySelector('.pill'))pills.querySelector('.pill').click();
+/* Варіант 3: слайдер */
+var tr=document.getElementById('sl3');
+if(tr)REASONS.forEach(function(r){
+  var c=document.createElement('div'); c.className='sl-card';
+  c.innerHTML='<span class="ico '+r[1]+'"><svg viewBox="0 0 24 24">'+r[0]+'</svg></span><b>'+r[2]+'</b><span>'+r[3]+'</span>';
+  tr.appendChild(c);
+});
+document.querySelectorAll('.sl-btn').forEach(function(b){if(!tr)return;
+  b.addEventListener('click',function(){
+    var old=tr.scrollLeft, target=old+(+b.dataset.dir)*270;
+    try{tr.scrollTo({left:target,behavior:'smooth'});}catch(e){tr.scrollLeft=target;}
+    setTimeout(function(){ if(Math.abs(tr.scrollLeft-old)<5) tr.scrollLeft=target; },320);
+  });
+});
+</script>
+</body></html>
