@@ -21,7 +21,6 @@
       },
       "options": { "activate": true }
     },
-    { "step": "setSiteOptions", "options": { "blogname": "Медіа-Пласт Україна" } },
-    { "step": "setPermalinkStructure", "permalinkStructure": "/%postname%/" }
+    { "step": "setSiteOptions", "options": { "blogname": "Медіа-Пласт Україна" } }
   ]
 }
