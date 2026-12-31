@@ -2,16 +2,29 @@
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "landingPage": "/",
   "login": true,
-  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
   "steps": [
-    { "step": "login", "username": "admin", "password": "mediaplast" },
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "mediaplast"
+    },
+    {
+      "step": "setSiteLanguage",
+      "language": "uk"
+    },
     {
       "step": "installTheme",
       "themeData": {
         "resource": "url",
         "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-wp-theme.zip"
       },
-      "options": { "activate": true }
+      "options": {
+        "activate": true
+      }
     },
     {
       "step": "installPlugin",
@@ -19,8 +32,15 @@
         "resource": "url",
         "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-sale.zip"
       },
-      "options": { "activate": true }
+      "options": {
+        "activate": true
+      }
     },
-    { "step": "setSiteOptions", "options": { "blogname": "Медіа-Пласт Україна" } }
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Медіа-Пласт Україна"
+      }
+    }
   ]
 }
