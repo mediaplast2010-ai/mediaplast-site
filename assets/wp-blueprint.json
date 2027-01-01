@@ -20,7 +20,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-wp-theme.zip"
+        "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-wp-theme.zip?v=20270101b"
       },
       "options": {
         "activate": true
@@ -30,7 +30,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-sale.zip"
+        "url": "https://mediaplast2010-ai.github.io/mediaplast-site/assets/files/mediaplast-sale.zip?v=20270101b"
       },
       "options": {
         "activate": true
