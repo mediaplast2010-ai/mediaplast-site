@@ -41,6 +41,14 @@
       "options": {
         "blogname": "Медіа-Пласт Україна"
       }
+    },
+    {
+      "step": "runPHP",
+      "progress": {
+        "weight": 2,
+        "caption": "Копіюю фото сайту в медіабібліотеку…"
+      },
+      "code": "<?php if (function_exists('mp_media_import')) { mp_media_import(); }"
     }
   ]
 }
