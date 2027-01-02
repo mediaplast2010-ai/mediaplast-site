@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Варіант 3 — мінімал — підбір за 3 кроки</title>
+<style>
+:root{--paper:#fbfaf7;--ink:#121820;--mu:#5d6a79;--line:#e6e2d9;--acc:#c2410c;--teal:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,serif;overflow-x:hidden}
+.wrap{max-width:940px;margin:0 auto;padding:clamp(18px,3vw,44px) clamp(14px,3vw,22px)}
+.demo{display:inline-block;background:var(--ink);color:#fff;font-family:system-ui,sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+h2{font-family:system-ui,sans-serif;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.03;letter-spacing:-.03em;margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 22px;font-size:clamp(.95rem,1.25vw,1.05rem);max-width:62ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.6vw,34px)}
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--mu)}
+.qbar i{flex:1;height:3px;background:#eee9df;position:relative;overflow:hidden}
+.qfill{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.qstep{display:none}.qstep.is-active{display:block}
+.qq{font-family:system-ui,sans-serif;font-weight:800;font-size:clamp(1rem,1.6vw,1.2rem);margin:0 0 14px;letter-spacing:-.01em}
+.qq span{color:var(--acc);margin-right:8px}
+.qopts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line)}
+.qopts-2{display:grid;grid-template-columns:1fr 1fr;border:0;gap:12px}
+@media(max-width:600px){.qopts-2{grid-template-columns:1fr}}
+.qopt{font-family:system-ui,sans-serif;min-height:52px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;font-weight:600;font-size:.95rem;cursor:pointer;color:var(--ink);text-align:left;flex:1 1 150px}
+.qopt:hover{background:#f6f2ea}
+.qopt.is-on{background:var(--ink);color:#fff}
+.qbig{font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;text-align:left;padding:18px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;min-height:92px;border-radius:4px}
+.qbig b{font-size:1.12rem}
+.qbig small{color:var(--mu);font-size:.8rem;line-height:1.4}
+.qbig:hover{background:#f6f2ea}
+.qbig.is-on{background:var(--ink);color:#fff}
+.qbig.is-on small{color:#c9d3dd}
+.qlabel{font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:800;margin:18px 0 0;padding-bottom:6px}
+.qhint{color:var(--mu);font-size:.9rem;padding:14px 0}
+.qback{font-family:system-ui,sans-serif;margin-top:12px;background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;min-height:36px}
+.qresult{margin-top:20px;padding-top:18px;border-top:2px solid var(--ink)}
+.qsum{font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin-bottom:14px}
+.qsum b{color:var(--acc)}
+.qsendrow{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-family:system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:.88rem;text-decoration:none;border:1.5px solid transparent;transition:.2s}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:#9a3412}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.qside{display:none}
+@media (prefers-reduced-motion:reduce){.qfill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="demo">Варіант 3 · Мінімал · рядки-варіанти на всю ширину</span>
+  <h2>Підбір за 3 кроки</h2>
+  <p class="lead">Спокійний редакційний стиль: варіанти — рядками на всю ширину, фінальний крок — кількість і розмір, у результаті — кнопки месенджерів.</p>
+  <div class="qz">
+    <div class="card">
+      <div class="qbar"><span>крок <b class="qnum">1</b> з 3</span><i><span class="qfill"></span></i></div>
+      <div class="qsteps"></div>
+      <div class="qresult" hidden>
+        <div class="qsum"><span>Тип: <b class="r-kind">—</b></span><span>Приміщення: <b class="r-room">—</b></span><span>Кількість: <b class="r-qty">—</b></span><span>Розмір: <b class="r-size">—</b></span></div>
+        <div class="qsendrow"><a class="btn btn-primary qsend" data-base="viber://forward?text=" href="viber://chat?number=%2B380997279037">Viber</a>
+<a class="btn btn-primary qsend" data-base="https://t.me/Media_Plast?text=" href="https://t.me/Media_Plast" target="_blank" rel="noopener">Telegram</a>
+<a class="btn btn-primary qsend" data-base="https://wa.me/380997279037?text=" href="https://wa.me/380997279037" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn btn-ghost qmail" href="mailto:mediaplast2000@gmail.com">Поштою</a>
+<a class="btn btn-ghost" href="tel:+380997279037">+38 (099) 727-90-37</a></div>
+        <button type="button" class="qback qrestart">↻ Пройти підбір ще раз</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.querySelector('.qz'); if(!root) return;
+  var st={kind:'',room:'',qty:'',size:''}, step=0;
+  var out={indoor:["Санвузол","Офіс","Кабінет","Майстерня","Гараж","Медична палата","Коридор"],outdoor:["Будинок","Балкон","Коридор","Таунхаус"]};
+  function el(id){return root.querySelector(id)}
+  function buttons(list,key,active){
+    return list.map(function(v){
+      return '<button type="button" class="qopt'+(v===active?' is-on':'')+'" data-key="'+key+'" data-val="'+v+'">'+v+'</button>';
+    }).join('');
+  }
+  function render(){
+    var steps=[];
+    // step 1 — тип дверей
+    steps.push('<div class="qstep'+(step===0?' is-active':'')+'" data-step="0">'+
+      '<p class="qq"><span>1</span> Які двері вам потрібні?</p>'+
+      '<div class="qopts qopts-2">'+
+        '<button type="button" class="qbig'+(st.kind==='Внутрішні'?' is-on':'')+'" data-key="kind" data-val="Внутрішні"><b>Внутрішні</b><small>санвузол, офіс, кабінет, майстерня, гараж, медична палата, коридор</small></button>'+
+        '<button type="button" class="qbig'+(st.kind==='Зовнішні'?' is-on':'')+'" data-key="kind" data-val="Зовнішні"><b>Зовнішні</b><small>будинок, балкон, коридор, таунхаус</small></button>'+
+      '</div></div>');
+    // step 2 — приміщення
+    var rooms=st.kind==='Зовнішні'?out.outdoor:(st.kind==='Внутрішні'?out.indoor:[]);
+    steps.push('<div class="qstep'+(step===1?' is-active':'')+'" data-step="1">'+
+      '<p class="qq"><span>2</span> '+(st.kind==='Зовнішні'?'Де стоятимуть зовнішні двері?':(st.kind==='Внутрішні'?'Де стоятимуть двері?':'Де стоятимуть двері?'))+'</p>'+
+      (rooms.length?'<div class="qopts">'+buttons(rooms,'room',st.room)+'</div>':'<p class="qhint">Спочатку оберіть тип дверей — внутрішні або зовнішні.</p>')+
+      '<button type="button" class="qback">← Назад</button></div>');
+    // step 3 — кількість + розмір
+    steps.push('<div class="qstep'+(step===2?' is-active':'')+'" data-step="2">'+
+      '<p class="qq"><span>3</span> Скільки дверей і який розмір?</p>'+
+      '<div class="qlabel">Кількість</div><div class="qopts">'+buttons(["1 шт","2–5 шт","6–10 шт","Опт від 10 шт"],'qty',st.qty)+'</div>'+
+      '<div class="qlabel">Розмір</div><div class="qopts">'+buttons(["Стандарт","Нестандарт"],'size',st.size)+'</div>'+
+      '<button type="button" class="qback">← Назад</button></div>');
+    root.querySelector('.qsteps').innerHTML=steps.join('');
+    // прогрес
+    var done=[st.kind,st.room,st.size].filter(Boolean).length;
+    var fill=el('.qfill'); if(fill) fill.style.width=Math.round(done/3*100)+'%';
+    var num=el('.qnum'); if(num) num.textContent=Math.min(step+1,3);
+    // результат
+    var res=el('.qresult');
+    if(st.kind&&st.room&&st.qty&&st.size){
+      if(res){
+        res.hidden=false;
+        el('.r-kind').textContent=st.kind; el('.r-room').textContent=st.room; el('.r-qty').textContent=st.qty; el('.r-size').textContent=st.size;
+        var msg='Вітаю! Підбір з сайту: '+st.kind+' двері, приміщення — '+st.room+', кількість — '+st.qty+', розмір — '+st.size+'. Надішліть, будь ласка, ціну та наявність.';
+        root.querySelectorAll('.qsend').forEach(function(a){a.href=a.dataset.base+encodeURIComponent(msg)});
+        var m=el('.qmail'); if(m) m.href='mailto:mediaplast2000@gmail.com?subject='+encodeURIComponent('Підбір дверей з сайту')+'&body='+encodeURIComponent(msg);
+      }
+      // підсумок у правій колонці (якщо є)
+      var s=el('.qside'); if(s){s.hidden=false; s.querySelectorAll('[data-o]').forEach(function(x){x.textContent=st[x.dataset.o]||'—'});}
+    }else if(res){res.hidden=true; var s2=el('.qside'); if(s2) s2.hidden=true;}
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('[data-key]');
+    if(b){ st[b.dataset.key]=b.dataset.val;
+      if(b.dataset.key==='kind'){ st.room=''; step=1; }
+      else if(b.dataset.key==='room'){ step=2; }
+      render(); return; }
+    if(e.target.closest('.qback')){ step=Math.max(0,step-1); render(); return; }
+    if(e.target.closest('.qrestart')){ st={kind:'',room:'',qty:'',size:''}; step=0; render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
