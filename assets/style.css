@@ -463,6 +463,26 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .sp-shop a{color:var(--b)}
 
 
+/* компактний квіз + кнопка «Готові двері на складі» у правому нижньому куті */
+.hp-quiz{position:relative;padding:clamp(14px,2vw,28px) clamp(16px,2.4vw,34px) clamp(62px,5.4vw,74px);gap:clamp(12px,1.6vw,20px)}
+.hp-quiz .hp-h2{font-size:clamp(1.25rem,2.5vw,1.85rem);line-height:1.08}
+.hp-quiz .hp-lead{font-size:.92rem;margin-top:8px}
+.hp-bar{margin-top:12px;height:5px}
+.hp-q{margin-bottom:8px;font-size:.95rem}
+.hp-opts{gap:8px}
+.hp-opt{min-height:44px;padding:9px 14px;border-radius:12px;font-size:.9rem}
+.hp-back{margin-top:4px;min-height:34px;font-size:.85rem}
+.hp-result{margin-top:12px;padding-top:12px}
+.hp-sum{margin-bottom:10px;font-size:.82rem;gap:6px}
+.hp-sum span{padding:5px 10px}
+.hp-send{gap:8px}
+.hp-quiz .btn{min-height:44px;padding:10px 18px}
+#hp-quiz.is-result .hp-quiz{padding-bottom:clamp(104px,9vw,118px)}
+.hp-stock{position:absolute;right:clamp(14px,2.2vw,28px);bottom:clamp(12px,1.6vw,20px);margin:0;z-index:2}
+.hp-stock-a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.94);color:#0b3a63;font-weight:700;font-size:.86rem;text-decoration:none;border:1px solid rgba(255,255,255,.6);transition:.2s;white-space:nowrap}
+.hp-stock-a:hover,.hp-stock-a:focus-visible{background:#fff;color:#0b5fa5;transform:translateY(-1px)}
+@media(max-width:560px){.hp-quiz{padding-bottom:clamp(60px,14vw,72px)}.hp-stock-a{font-size:.8rem;padding:8px 13px}}
+
 /* ---- Що ви отримуєте (двері / панелі) ---- */
 .hp-get-blk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,34px);margin-bottom:18px}
 .hp-get-grid{display:grid;gap:18px}
