@@ -503,8 +503,9 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .hp-sec{padding:clamp(38px,5.4vw,80px) 0}
 .hp-h2{font-size:clamp(1.5rem,3.3vw,2.35rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
 .hp-bento{display:grid;gap:14px;margin-top:24px;grid-template-columns:1fr}
-@media(min-width:820px){.hp-bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"a a b b" "c d d e"}}
-.hp-c-med{grid-area:a}.hp-c-spec{grid-area:b}.hp-c-int{grid-area:c}.hp-c-pan{grid-area:d}.hp-c-sale{grid-area:e}
+@media(min-width:961px){.hp-bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:561px) and (max-width:960px){.hp-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hp-num{position:absolute;top:12px;left:12px;z-index:2;font-size:.74rem;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.92);color:#0b5fa5;border-radius:999px;padding:4px 10px}
 .hp-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(240px,29vw,320px);border-radius:16px;overflow:hidden;background:#0b1f31;color:#fff;isolation:isolate;transition:transform .25s,box-shadow .25s}
 .hp-card-img{position:absolute;inset:0;z-index:-2;display:block}
 .hp-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -519,7 +520,7 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .hp-card p{font-size:.88rem;opacity:.92;margin:8px 0 0;max-width:46ch}
 .hp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .hp-chips span{font-size:.73rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
-@media(max-width:819px){.hp-bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.hp-card{flex:0 0 82%;scroll-snap-align:start;min-height:290px}}
+@media(max-width:560px){.hp-bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.hp-card{flex:0 0 82%;scroll-snap-align:start;min-height:290px}}
 
 .hp-quiz{background:linear-gradient(155deg,#041626,#0b3357 70%,#0b5fa5);color:#fff;border-radius:clamp(18px,2.4vw,26px);padding:clamp(18px,3.2vw,42px);display:grid;gap:22px}
 @media(min-width:980px){.hp-quiz{grid-template-columns:1fr 1fr;align-items:start}}
