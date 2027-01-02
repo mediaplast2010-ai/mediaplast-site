@@ -662,6 +662,11 @@ body.hp-home .nav a,body.hp-home .nav-b{min-height:40px;display:inline-flex;alig
 .hp-get-head .hp-lead{font-size:clamp(.98rem,1.25vw,1.1rem);line-height:1.5;color:#12314f;font-weight:600;border-left:3px solid var(--b);padding-left:14px}
 @media(max-width:899px){.hp-get-head .hp-lead{padding-left:12px}}
 
+.hp-gal-bar{margin-top:14px}
+.hp-filter-main{margin-top:0}
+.hp-sub{margin-top:8px}
+.hp-sub[hidden]{display:none}
+
 
 .stamp-x{position:relative}
 .stamp-x:hover .xcell{border-color:#c81e3c;background:#fff5f6}
