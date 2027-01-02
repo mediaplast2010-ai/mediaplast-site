@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Варіант 3 — Темні акцентні картки 4 в ряд — напрямки виробництва Медіа-Пласт</title>
+<style>
+:root{--navy:#041626;--blue:#0b5fa5;--cyan:#38bdf8;--tx:#e8f1f9;--mu:#9fb4c8;--line:rgba(148,197,233,.16)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 70% at 15% 0%,#0d2b46,#041626 62%) fixed;color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(14px,3vw,20px)}
+.demo-lbl{display:inline-block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#04202f;background:var(--cyan);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:800;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px;color:#fff;text-wrap:balance}
+.lead{color:var(--mu);margin:0 0 26px;font-size:clamp(.95rem,1.3vw,1.05rem);max-width:60ch}
+.cat-grid{display:grid;gap:clamp(10px,1.4vw,16px);grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cat-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cat-card{flex:0 0 80%;scroll-snap-align:start}}
+.cat-card{position:relative;display:flex;flex-direction:column;background:rgba(148,197,233,.06);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+.cat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),transparent);opacity:0;transition:opacity .22s}
+.cat-card:hover,.cat-card:focus-within{transform:translateY(-4px);border-color:rgba(56,189,248,.5);background:rgba(148,197,233,.12)}
+.cat-card:hover::before,.cat-card:focus-within::before{opacity:1}
+.cat-card:focus-within{outline:3px solid var(--cyan);outline-offset:2px}
+.ghost{position:absolute;right:10px;top:4px;font-size:3.4rem;font-weight:900;letter-spacing:-.04em;color:rgba(148,197,233,.14);line-height:1;pointer-events:none}
+.thumb{border-radius:12px;overflow:hidden;aspect-ratio:16/11;background:#0c2236}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cat-card:hover .thumb img{transform:scale(1.06)}
+.cb{display:flex;flex-direction:column;flex:1;padding:14px 4px 4px}
+.k{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.cat-card h3{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.16;margin:6px 0 0;color:#fff;letter-spacing:-.02em}
+.cat-card h3 a::after{content:"";position:absolute;inset:0}
+.cat-card p{font-size:.87rem;color:var(--mu);margin:8px 0 0}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ch span{font-size:.72rem;padding:4px 9px;border-radius:999px;border:1px solid rgba(56,189,248,.35);color:#bfeaff}
+.more{margin-top:auto;padding-top:14px;font-weight:750;font-size:.87rem;color:var(--cyan);display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.cat-card:hover .more{gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="demo-lbl">Варіант 3 · Темні акцентні картки</span>
+  <p class="eyebrow">Каталог</p>
+  <h2>Чотири напрямки виробництва</h2>
+  <p class="lead">Темна тема: напівпрозорі картки, фото у рамці 16:11, великий «примарний» номер і блакитна лінія при наведенні. Виглядає преміально й добре поєднується з темними блоками нижче.</p>
+  <div class="cat-grid">
+    <article class="cat-card">
+      <span class="ghost">01</span>
+      <div class="thumb"><img src="img/scene-med-dveri-medycni-med-02-bili-sklo-prozore.webp" alt="Медичні двері ПВХ" loading="lazy" decoding="async" width="800" height="600"></div>
+      <div class="cb"><div class="k">Для клінік, лабораторій, палат</div>
+        <h3><a href="../medical-doors/">Медичні двері ПВХ</a></h3>
+        <p>Антибактеріальна поверхня, стійка до дезінфекції, розширені стулки до 1200 мм.</p>
+        <div class="ch"><span>9 моделей</span><span>МЕД-01…05</span></div>
+        <span class="more">Детальніше →</span></div>
+    </article>
+    <article class="cat-card">
+      <span class="ghost">02</span>
+      <div class="thumb"><img src="img/scene-spec-dveri-sluzbovi-sl-01-bili-hluhi.webp" alt="Спеціальні та технічні двері" loading="lazy" decoding="async" width="800" height="600"></div>
+      <div class="cb"><div class="k">СЛ · Т · ОФ · ПР</div>
+        <h3><a href="../special-doors/">Спеціальні та технічні двері</a></h3>
+        <p>Для шкіл, готелів, офісів і виробництв: службові, технічні, офісні, промислові.</p>
+        <div class="ch"><span>14 моделей</span><span>до 2200 мм</span></div>
+        <span class="more">Детальніше →</span></div>
+    </article>
+    <article class="cat-card">
+      <span class="ghost">03</span>
+      <div class="thumb"><img src="img/scene-int-diamant.webp" alt="Міжкімнатні вологостійкі двері ПВХ" loading="lazy" decoding="async" width="800" height="600"></div>
+      <div class="cb"><div class="k">Вологі приміщення</div>
+        <h3><a href="../interior-doors/">Міжкімнатні вологостійкі двері</a></h3>
+        <p>ПВХ-полотно з тепло- і звукоізоляцією: не розбухає, легко миється.</p>
+        <div class="ch"><span>17 моделей</span><span>від 5 днів</span></div>
+        <span class="more">Детальніше →</span></div>
+    </article>
+    <article class="cat-card">
+      <span class="ghost">04</span>
+      <div class="thumb"><img src="img/hitec-dveri-na-terasu.webp" alt="Сендвіч-панелі ПВХ та панелі Hi-TEC" loading="lazy" decoding="async" width="800" height="600"></div>
+      <div class="cb"><div class="k">PVC та Hi-TEC</div>
+        <h3><a href="../sandwich-panels/">Сендвіч-панелі ПВХ та Hi-TEC</a></h3>
+        <p>17 моделей сендвіч-панелей і 42 колекції Hi-TEC для дверей і фасадів.</p>
+        <div class="ch"><span>51 модель</span><span>до 2050 мм</span></div>
+        <span class="more">Детальніше →</span></div>
+    </article>
+  </div>
+</div>
+</body>
+</html>

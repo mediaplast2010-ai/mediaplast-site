@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Варіант 1 — Фото-картки 4 в ряд — напрямки виробництва Медіа-Пласт</title>
+<style>
+:root{--b:#0b5fa5;--b2:#0a4a80;--tx:#1f2937;--mu:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f5f8fb;color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(14px,3vw,20px)}
+.demo-lbl{display:inline-block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#fff;background:#0b5fa5;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.eyebrow{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--b);font-weight:800;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,3.3vw,2.3rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mu);margin:0 0 24px;font-size:clamp(.95rem,1.3vw,1.05rem);max-width:60ch}
+.cat-grid{display:grid;gap:clamp(10px,1.4vw,16px);grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cat-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cat-card{flex:0 0 80%;scroll-snap-align:start}}
+.cat-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(260px,26vw,340px);border-radius:16px;overflow:hidden;background:#0b1f31;color:#fff;isolation:isolate;transition:transform .25s,box-shadow .25s}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.cat-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,30,55,.05),rgba(8,30,55,.55) 55%,rgba(8,30,55,.93))}
+.cat-card:hover,.cat-card:focus-within{transform:translateY(-4px);box-shadow:0 14px 34px rgba(8,30,55,.22)}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card:focus-within{outline:3px solid #38bdf8;outline-offset:2px}
+.cb{padding:clamp(14px,1.6vw,20px)}
+.k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.86;font-weight:700}
+.cat-card h3{font-size:clamp(1rem,1.5vw,1.24rem);line-height:1.15;margin:6px 0 0;letter-spacing:-.02em}
+.cat-card h3 a::after{content:"";position:absolute;inset:0}
+.cat-card p{font-size:.86rem;opacity:.92;margin:8px 0 0}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ch span{font-size:.72rem;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.16)}
+.num{position:absolute;top:12px;left:14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.9);color:#0b5fa5;border-radius:999px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="demo-lbl">Варіант 1 · Фото-картки 4 в ряд</span>
+  <p class="eyebrow">Каталог</p>
+  <h2>Чотири напрямки виробництва</h2>
+  <p class="lead">Класичні фото-картки на весь блок: темний градієнт, підписи, чипси. Без розпродажу. На планшеті 2 колонки, на телефоні — свайп.</p>
+  <div class="cat-grid">
+    <article class="cat-card">
+      <span class="num">01</span>
+      <img src="img/scene-med-dveri-medycni-med-02-bili-sklo-prozore.webp" alt="Медичні двері ПВХ" loading="lazy" decoding="async" width="800" height="600">
+      <div class="cb"><div class="k">Для клінік, лабораторій, палат</div>
+        <h3><a href="../medical-doors/">Медичні двері ПВХ</a></h3>
+        <p>Антибактеріальна поверхня, стійка до дезінфекції, розширені стулки до 1200 мм.</p>
+        <div class="ch"><span>9 моделей</span><span>МЕД-01…05</span><span>від 5 днів</span></div></div>
+    </article>
+    <article class="cat-card">
+      <span class="num">02</span>
+      <img src="img/scene-spec-dveri-sluzbovi-sl-01-bili-hluhi.webp" alt="Спеціальні та технічні двері" loading="lazy" decoding="async" width="800" height="600">
+      <div class="cb"><div class="k">СЛ · Т · ОФ · ПР</div>
+        <h3><a href="../special-doors/">Спеціальні та технічні двері</a></h3>
+        <p>Для шкіл, готелів, офісів і виробництв: службові, технічні, офісні та промислові.</p>
+        <div class="ch"><span>14 моделей</span><span>до 2200 мм</span></div></div>
+    </article>
+    <article class="cat-card">
+      <span class="num">03</span>
+      <img src="img/scene-int-diamant.webp" alt="Міжкімнатні вологостійкі двері ПВХ" loading="lazy" decoding="async" width="800" height="600">
+      <div class="cb"><div class="k">Вологі приміщення</div>
+        <h3><a href="../interior-doors/">Міжкімнатні вологостійкі двері</a></h3>
+        <p>ПВХ-полотно з тепло- і звукоізоляцією: не розбухає, легко миється.</p>
+        <div class="ch"><span>17 моделей</span><span>від 5 днів</span></div></div>
+    </article>
+    <article class="cat-card">
+      <span class="num">04</span>
+      <img src="img/hitec-dveri-na-terasu.webp" alt="Сендвіч-панелі ПВХ та панелі Hi-TEC" loading="lazy" decoding="async" width="800" height="600">
+      <div class="cb"><div class="k">PVC та Hi-TEC</div>
+        <h3><a href="../sandwich-panels/">Сендвіч-панелі ПВХ та Hi-TEC</a></h3>
+        <p>17 моделей сендвіч-панелей і 42 колекції Hi-TEC для дверей, перегородок і фасадів.</p>
+        <div class="ch"><span>51 модель</span><span>до 2050 мм</span></div></div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
