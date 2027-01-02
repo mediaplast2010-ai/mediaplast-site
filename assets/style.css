@@ -578,6 +578,7 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 body.hp-home .hp-hdr-cta{white-space:nowrap}
 .hp-hero a:focus-visible,.hp-sec a:focus-visible,.hp-sec button:focus-visible,.hp-mbar a:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.hp-slide,.hp-card,.hp-card-img img,.hp-gal-item img,.hp-fill{transition:none!important}}
+.hp-stock{margin:18px 0 0}
 @media(max-width:700px){
  body.hp-home .top-r .soc{display:none}
  body.hp-home .top-r .tel2{display:none}
