@@ -559,7 +559,7 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .hp-lb-close,.hp-lb-prev,.hp-lb-next{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;display:grid;place-items:center;cursor:pointer}
 .hp-lb-close{top:10px;right:10px}.hp-lb-prev{left:10px;top:50%;transform:translateY(-50%)}.hp-lb-next{right:10px;top:50%;transform:translateY(-50%)}
 
-.hp-b2b{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+.hp-ptiles .ptiles{margin:22px 0 0}
 .hp-dl{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:140px;text-decoration:none;color:var(--tx);transition:.2s}
 .hp-dl:hover,.hp-dl:focus-visible{border-color:var(--b);box-shadow:0 10px 26px rgba(11,95,165,.12);transform:translateY(-2px)}
 .hp-dl b{font-size:1rem}.hp-dl small{color:var(--mu);font-size:.86rem;line-height:1.45}.hp-dl i{font-style:normal;margin-top:auto;color:var(--b);font-weight:700;font-size:.86rem}
