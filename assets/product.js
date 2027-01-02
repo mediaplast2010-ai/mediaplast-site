@@ -9,7 +9,12 @@ function txt(n){const el=conf.elements[n]; return el&&el.selectedOptions?el.sele
 let last='', row={};
 if(!P.uah)fetch(new URL('rate.json',document.querySelector('link[href*="assets/style.css"]').href),{cache:'no-store'}).then(r=>r.json()).then(j=>{const rr=j&&(j.eur_rate||j.eur_sale);if(rr>20){P.rate=rr;P.rate_date=j.date||'';calc();}}).catch(()=>{});
 function flipMain(){const im=document.querySelector('.prod-img>img');if(im)im.classList.toggle('flip',val('open')===conf.dataset.flip);
-  const pm=document.querySelector('.prod-img>img.pmain'); if(pm&&pm.dataset.gmap){const g=val('glass'), kick=val('o_kick'), gm=JSON.parse(pm.dataset.kmap&&kick&&pm.dataset.kmap.length>5?pm.dataset.kmap:pm.dataset.gmap), want=gm[g]||gm.none; if(pm.dataset.shown!==want){pm.dataset.shown=want; pm.src=want;}}}
+  const pm=document.querySelector('.prod-img>img.pmain'); if(pm&&pm.dataset.gmap){
+    const g=val('glass'), kick=!!val('o_kick'), cas=(val('casing')&&val('casing')!=='0');
+    const gm=JSON.parse(pm.dataset.gmap), base=gm[g]||gm.none;
+    const want=base.replace(/\.webp$/, (kick?'-kick':'')+(cas?'-lyshtva':'')+'.webp');
+    if(pm.dataset.shown!==want){pm.dataset.shown=want; pm.src=want;}
+  }}
 conf.addEventListener('change',flipMain);conf.addEventListener('input',flipMain);
 function calc(){
   flipMain();
