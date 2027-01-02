@@ -667,6 +667,10 @@ body.hp-home .nav a,body.hp-home .nav-b{min-height:40px;display:inline-flex;alig
 .hp-sub{margin-top:8px}
 .hp-sub[hidden]{display:none}
 
+.hp-pdf{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.55);color:#7dd3fc;font-weight:700;font-size:.84rem;text-decoration:none}
+.hp-pdf:hover,.hp-pdf:focus-visible{background:rgba(56,189,248,.24);color:#fff}
+.hp-pdf[hidden]{display:none}
+
 
 .stamp-x{position:relative}
 .stamp-x:hover .xcell{border-color:#c81e3c;background:#fff5f6}
