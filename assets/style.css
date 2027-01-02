@@ -463,6 +463,7 @@ details.faq .faq-a{margin-top:8px;color:var(--tx)}
 .sp-shop a{color:var(--b)}
 
 
+
 /* компактний квіз + кнопка «Готові двері на складі» у правому нижньому куті */
 .hp-quiz{position:relative;padding:clamp(14px,2vw,28px) clamp(16px,2.4vw,34px) clamp(62px,5.4vw,74px);gap:clamp(12px,1.6vw,20px)}
 .hp-quiz .hp-h2{font-size:clamp(1.25rem,2.5vw,1.85rem);line-height:1.08}
@@ -638,6 +639,25 @@ body.hp-home .nav a,body.hp-home .nav-b{min-height:40px;display:inline-flex;alig
  body.hp-home .nav{flex-wrap:wrap}
  body.hp-home.menu .top{position:static}
 }
+
+/* компактніше + текст праворуч від заголовка */
+.hp-get-head{display:grid;gap:8px 28px;align-items:end}
+@media(min-width:900px){.hp-get-head{grid-template-columns:1fr 1fr}}
+.hp-get-head .hp-lead{font-size:.92rem;line-height:1.45;margin:0}
+.hp-get-blk{padding:clamp(14px,2vw,24px);margin-bottom:14px}
+.hp-get-cols{margin-top:14px;gap:12px}
+.hp-get-box{padding:12px 14px}
+.hp-get-box h3{margin-bottom:9px;font-size:.95rem}
+.hp-ticks{gap:7px}.hp-ticks li{font-size:.88rem;line-height:1.4;padding-left:26px}
+.hp-ticks li::before{width:18px;height:18px;background-size:12px}
+.hp-adv{gap:7px}.hp-adv li{font-size:.88rem;line-height:1.4}
+.hp-uc-h{margin:16px 0 0;font-size:.96rem}
+.hp-uc{margin-top:10px;gap:8px}
+.hp-uc-card{min-height:150px}
+.hp-uc-card div{padding:10px 12px}
+.hp-uc-card b{font-size:.9rem}
+.hp-uc-card small{font-size:.72rem;margin-top:3px}
+@media(max-width:540px){.hp-uc-card{min-height:170px}}
 
 
 .stamp-x{position:relative}
