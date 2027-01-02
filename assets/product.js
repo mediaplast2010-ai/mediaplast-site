@@ -20,14 +20,14 @@ function calc(){
     base=((gv&&gv!=='none'&&v[1])?v[1]:v[0])+(P.color_eur?.[val('color')]||0);}
   if(P.handle_uah)base+=P.handle_uah[val('handle')]||0;
   const ww=Math.min(Math.max(w,P.wmin),P.wmax), hh=Math.min(Math.max(h,P.hmin),P.hmax);
-  let leaves='single',k=1;
+  let leaves='single',k=1,add=0;
   if(ww>P.leaf15_max){leaves='double';k*=1+P.leaf2;}
   else if(ww>P.single_max){leaves='l15';k*=1+P.leaf15;}
-  else{for(const [lim,pct] of P.width){if(ww<=lim){k*=1+pct;break;}}}
-  if(hh>P.height_max)k*=1+P.height_extra;
+  else{for(const [lim,pct] of P.width){if(ww<=lim){if(pct>1)add+=pct;else k*=1+pct;break;}}}
+  if(hh>P.height_max){if(P.height_extra>1)add+=P.height_extra;else k*=1+P.height_extra;}
   k*=1+(P.glass[val('glass')]||0);
   const conv=cur==='eur'?1:P.rate;
-  const unit=Math.round(base*k*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
+  const unit=Math.round((base*k+add)*conv*100)/100, cas=Math.round((P.casing_eur[val('casing')]||0)*conv*100)/100;
   const lf={single:1,l15:1.5,double:2}[leaves];
   const ext=Math.round(Object.entries(P.extras_eur).reduce((s,[n,v])=>s+(val(n)?v:0),0)*lf*conv*100)/100;
   const totNet=(unit+cas+ext)*q, totGross=totNet*(1+P.vat);
